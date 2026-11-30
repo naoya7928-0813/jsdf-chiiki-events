@@ -1,6 +1,74 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "events": [
+    {
+      "id": "ai-20261130-5imll",
+      "pref": "aichi",
+      "office": "",
+      "date": "2026-11-30",
+      "endDate": "",
+      "weekday": "月",
+      "title": "豊田所｜自衛隊制度説明会",
+      "place": "豊田合同庁舎",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdomGqRoJho3yDh-o6P02IAfMI7Ig49m0i2sA9zIITSsu1dyg/viewform?usp=header",
+      "notes": "自衛隊制度\n保護者同伴可。募集種目年齢制限あり。",
+      "ageRequirement": "18歳以上55歳未満",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-09-16",
+      "weatherLocation": {
+        "latitude": 35.083,
+        "longitude": 137.156,
+        "label": "愛知県豊田市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-09-16T21:55:41.810+09:00"
+      },
+      "archivedAt": "2026-12-01"
+    },
+    {
+      "id": "eh-office-20261130-rwduq",
+      "pref": "ehime",
+      "office": "",
+      "date": "2026-11-30",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛隊奨学生",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "学生向け",
+      "url": "https://www.mod.go.jp/pco/ehime/event/2026/syogakusei.jpg",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-10-28",
+      "weatherLocation": {
+        "latitude": 33.842,
+        "longitude": 132.766,
+        "label": "愛媛県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-10-08T10:36:15.062+09:00"
+      },
+      "archivedAt": "2026-12-01"
+    },
     {
       "id": "ak-20261129-yt726",
       "pref": "akita",
@@ -509,7 +577,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-10T02:56:45.527+09:00"
       },
-      "archivedAt": "2026-11-30"
+      "archivedAt": "2026-12-01"
     },
     {
       "id": "ya-20261128-o0yup",
@@ -747,7 +815,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T09:55:46.068+09:00"
       },
-      "archivedAt": "2026-11-30"
+      "archivedAt": "2026-12-01"
     },
     {
       "id": "ka-office-20261128-khz1y",
@@ -781,7 +849,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-20T22:00:44.056+09:00"
       },
-      "archivedAt": "2026-11-30"
+      "archivedAt": "2026-12-01"
     },
     {
       "id": "ym-20261128-yckad",
@@ -1042,10 +1110,10 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-11-30",
+      "statusUpdatedAt": "2026-12-01",
       "source_type": "office_html",
       "firstSeen": "2026-11-05",
-      "archivedAt": "2026-11-30"
+      "archivedAt": "2026-12-01"
     },
     {
       "id": "to-office-20261125-fftds",
@@ -1623,7 +1691,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-14T19:08:36.311+09:00"
       },
-      "archivedAt": "2026-11-30"
+      "archivedAt": "2026-12-01"
     },
     {
       "id": "hi-20261123-bu1o8",
