@@ -1,6 +1,74 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "events": [
+    {
+      "id": "wa-office-20261201-1b4p2",
+      "pref": "wakayama",
+      "office": "",
+      "date": "2026-12-01",
+      "endDate": "",
+      "weekday": "火",
+      "title": "SNSプレゼント企画",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/wakayama/9162-2/",
+      "notes": "掲載元: 有田募集案内所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_html",
+      "firstSeen": "2026-12-01",
+      "weatherLocation": {
+        "latitude": 34.226,
+        "longitude": 135.167,
+        "label": "和歌山県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-07-13T07:58:35.433+09:00"
+      },
+      "archivedAt": "2026-12-02"
+    },
+    {
+      "id": "ng-20261201-5awte",
+      "pref": "nagasaki",
+      "office": "",
+      "date": "2026-12-01",
+      "endDate": "",
+      "weekday": "火",
+      "title": "島原城壁清掃歓迎セレモニー",
+      "place": "島原城天守閣前広場",
+      "address": "",
+      "time": "07:45",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/nagasaki/event/index.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-27",
+      "weatherLocation": {
+        "latitude": 32.788,
+        "longitude": 130.37,
+        "label": "長崎県島原市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-27T13:09:06.254+09:00"
+      },
+      "archivedAt": "2026-12-02"
+    },
     {
       "id": "ai-20261130-5imll",
       "pref": "aichi",
@@ -67,7 +135,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-08T10:36:15.062+09:00"
       },
-      "archivedAt": "2026-12-01"
+      "archivedAt": "2026-12-02"
     },
     {
       "id": "ak-20261129-yt726",
@@ -815,7 +883,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T09:55:46.068+09:00"
       },
-      "archivedAt": "2026-12-01"
+      "archivedAt": "2026-12-02"
     },
     {
       "id": "ka-office-20261128-khz1y",
@@ -849,7 +917,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-20T22:00:44.056+09:00"
       },
-      "archivedAt": "2026-12-01"
+      "archivedAt": "2026-12-02"
     },
     {
       "id": "ym-20261128-yckad",
@@ -1110,10 +1178,10 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-12-01",
+      "statusUpdatedAt": "2026-12-02",
       "source_type": "office_html",
       "firstSeen": "2026-11-05",
-      "archivedAt": "2026-12-01"
+      "archivedAt": "2026-12-02"
     },
     {
       "id": "to-office-20261125-fftds",
