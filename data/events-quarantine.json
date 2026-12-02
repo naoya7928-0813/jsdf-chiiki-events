@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-12-02",
-  "count": 3,
+  "updatedAt": "2026-12-03",
+  "count": 4,
   "events": [
+    {
+      "id": "ha-office-20270208-1i43l",
+      "pref": "hakodate",
+      "date": "2027-02-08",
+      "endDate": "",
+      "title": "函館地本就職援護広報",
+      "place": "県の航空自衛隊三沢基地",
+      "url": "https://www.mod.go.jp/pco/hakodate/news/img/R7syuusyokuengo20260216.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-03",
+      "reason": "非イベント文書の疑い"
+    },
     {
       "id": "mi-office-20270128-o4a4d",
       "pref": "miyagi",
@@ -11,31 +23,31 @@
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-02",
+      "quarantinedAt": "2026-12-03",
       "reason": "日付がタイトルになっている"
     },
     {
-      "id": "mi-off-20270128-ke8x2",
-      "pref": "miyagi",
+      "id": "mi-off-20270128-u7giv",
+      "pref": "mie",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用試験案内",
+      "title": "令和8年度自衛官等採用案内はこちら",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
+      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-02",
+      "quarantinedAt": "2026-12-03",
       "reason": "日付がタイトルになっている"
     },
     {
-      "id": "mi-off-20270128-ke8x2",
-      "pref": "miyagi",
+      "id": "ka-off-20270128-d6sn5",
+      "pref": "kagawa",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用試験案内",
+      "title": "令和8年度自衛官等募集案内はこちら",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
+      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-02",
+      "quarantinedAt": "2026-12-03",
       "reason": "日付がタイトルになっている"
     }
   ]

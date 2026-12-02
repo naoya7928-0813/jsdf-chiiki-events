@@ -1,6 +1,74 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "events": [
+    {
+      "id": "ai-20261202-eo2j0",
+      "pref": "aichi",
+      "office": "",
+      "date": "2026-12-02",
+      "endDate": "",
+      "weekday": "水",
+      "title": "名古屋所｜自衛隊夜間説明会",
+      "place": "自衛隊愛知地方協力本部名古屋出張所",
+      "address": "",
+      "time": "19:00～20:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://forms.gle/jUq4HszktngKzpsbA",
+      "notes": "自衛隊制度\n保護者の参加可",
+      "ageRequirement": "高校3年生～33歳未満",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-04",
+      "weatherLocation": {
+        "latitude": 35.18,
+        "longitude": 136.907,
+        "label": "愛知県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-04T08:54:42.848+09:00"
+      },
+      "archivedAt": "2026-12-03"
+    },
+    {
+      "id": "eh-office-20261202-zbskc",
+      "pref": "ehime",
+      "office": "",
+      "date": "2026-12-02",
+      "endDate": "",
+      "weekday": "水",
+      "title": "自衛官採用説明会",
+      "place": "ハローワーク松山",
+      "address": "",
+      "time": "10:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/ehime/briefing/img/matsu/harowamatu1202.jpg",
+      "notes": "掲載元: 募集案内所・地域事務所\n事前予約不要",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 33.842,
+        "longitude": 132.766,
+        "label": "愛媛県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-23T08:54:03.555+09:00"
+      },
+      "archivedAt": "2026-12-03"
+    },
     {
       "id": "wa-office-20261201-1b4p2",
       "pref": "wakayama",
@@ -33,7 +101,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.433+09:00"
       },
-      "archivedAt": "2026-12-02"
+      "archivedAt": "2026-12-03"
     },
     {
       "id": "ng-20261201-5awte",
@@ -135,7 +203,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-08T10:36:15.062+09:00"
       },
-      "archivedAt": "2026-12-02"
+      "archivedAt": "2026-12-03"
     },
     {
       "id": "ak-20261129-yt726",
@@ -883,7 +951,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T09:55:46.068+09:00"
       },
-      "archivedAt": "2026-12-02"
+      "archivedAt": "2026-12-03"
     },
     {
       "id": "ka-office-20261128-khz1y",
@@ -917,7 +985,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-20T22:00:44.056+09:00"
       },
-      "archivedAt": "2026-12-02"
+      "archivedAt": "2026-12-03"
     },
     {
       "id": "ym-20261128-yckad",
@@ -1181,7 +1249,7 @@
       "statusUpdatedAt": "2026-12-02",
       "source_type": "office_html",
       "firstSeen": "2026-11-05",
-      "archivedAt": "2026-12-02"
+      "archivedAt": "2026-12-03"
     },
     {
       "id": "to-office-20261125-fftds",
