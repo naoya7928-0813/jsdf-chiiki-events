@@ -3,10 +3,10 @@
   "limit": 30,
   "summary": {
     "checked": 226,
-    "flagged": 8,
-    "attempted": 5,
+    "flagged": 10,
+    "attempted": 7,
     "corrected": 1,
-    "unverified": 3,
+    "unverified": 5,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,27 +16,37 @@
   },
   "corrections": [
     {
-      "id": "eh-off-20270123-516jb",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
+      "id": "mi-off-20261216-9i16q",
+      "pref": "miyagi",
+      "source": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/8.12.16tome.pdf",
       "reasons": [
-        "日付がタイトルになっている"
+        "イベント語が無く非イベントの兆候がある"
       ],
       "changes": [
         {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
+          "field": "title",
+          "from": "自衛隊宮城地方協力本部",
+          "to": "自衛隊説明会"
+        },
+        {
+          "field": "place",
+          "from": "登米地域事務所",
+          "to": "ハローワーク迫 / ハローワーク気仙沼"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "説明会"
         },
         {
           "field": "tag",
-          "from": "学生向け",
-          "to": null
+          "from": null,
+          "to": "入場無料"
         },
         {
           "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
+          "from": null,
+          "to": "二会場同時開催"
         }
       ]
     }
