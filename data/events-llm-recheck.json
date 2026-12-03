@@ -2,15 +2,15 @@
   "updatedAt": "2026-12-03",
   "limit": 30,
   "summary": {
-    "checked": 226,
+    "checked": 229,
     "flagged": 10,
-    "attempted": 7,
+    "attempted": 6,
     "corrected": 1,
-    "unverified": 5,
+    "unverified": 4,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
-    "skippedNotEligible": 3,
+    "skippedNotEligible": 4,
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
@@ -52,6 +52,11 @@
     }
   ],
   "skipped": [
+    {
+      "id": "em-20270226-5oqvl",
+      "pref": "ehime",
+      "reason": "not_eligible"
+    },
     {
       "id": "eh-office-20270102-uve5r",
       "pref": "ehime",
