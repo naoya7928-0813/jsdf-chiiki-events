@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "events": [
+    {
+      "id": "sa-office-20261203-ayanj",
+      "pref": "saitama",
+      "office": "",
+      "date": "2026-12-03",
+      "endDate": "",
+      "weekday": "木",
+      "title": "自衛隊職業相談会 in ハローワーク川口",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/saitama/",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_html",
+      "firstSeen": "2026-12-03",
+      "weatherLocation": {
+        "latitude": 35.857,
+        "longitude": 139.649,
+        "label": "埼玉県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:19.230+09:00"
+      },
+      "archivedAt": "2026-12-04"
+    },
     {
       "id": "ai-20261202-eo2j0",
       "pref": "aichi",
@@ -101,7 +135,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.433+09:00"
       },
-      "archivedAt": "2026-12-03"
+      "archivedAt": "2026-12-04"
     },
     {
       "id": "ng-20261201-5awte",
@@ -203,7 +237,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-08T10:36:15.062+09:00"
       },
-      "archivedAt": "2026-12-03"
+      "archivedAt": "2026-12-04"
     },
     {
       "id": "ak-20261129-yt726",
@@ -951,7 +985,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T09:55:46.068+09:00"
       },
-      "archivedAt": "2026-12-03"
+      "archivedAt": "2026-12-04"
     },
     {
       "id": "ka-office-20261128-khz1y",
@@ -985,7 +1019,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-20T22:00:44.056+09:00"
       },
-      "archivedAt": "2026-12-03"
+      "archivedAt": "2026-12-04"
     },
     {
       "id": "ym-20261128-yckad",

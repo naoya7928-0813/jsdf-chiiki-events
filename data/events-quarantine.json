@@ -1,7 +1,31 @@
 {
-  "updatedAt": "2026-12-03",
-  "count": 4,
+  "updatedAt": "2026-12-04",
+  "count": 6,
   "events": [
+    {
+      "id": "as-off-20270128-tr87l",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-04",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "as-off-20270128-i34vl",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-04",
+      "reason": "日付がタイトルになっている"
+    },
     {
       "id": "mi-office-20270128-o4a4d",
       "pref": "miyagi",
@@ -11,7 +35,7 @@
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-03",
+      "quarantinedAt": "2026-12-04",
       "reason": "日付がタイトルになっている"
     },
     {
@@ -23,7 +47,7 @@
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-03",
+      "quarantinedAt": "2026-12-04",
       "reason": "日付がタイトルになっている"
     },
     {
@@ -35,19 +59,19 @@
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-03",
+      "quarantinedAt": "2026-12-04",
       "reason": "日付がタイトルになっている"
     },
     {
-      "id": "fu-office-20270610-8rquy",
-      "pref": "fukuoka",
-      "date": "2027-06-10",
+      "id": "ai-office-20270411-44e7n",
+      "pref": "aichi",
+      "date": "2027-04-11",
       "endDate": "",
-      "title": "令和8年度第1回予備自衛官補",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/fukuoka/recruit/results/images/2024/8.6.10yobiho.pdf",
+      "title": "令和8年度自衛官等採用案内 ＋",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/aichi/event/r8saiyouannai.jpg",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-03",
+      "quarantinedAt": "2026-12-04",
       "reason": "日付がタイトルになっている"
     }
   ]
