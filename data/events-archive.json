@@ -1,6 +1,176 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "events": [
+    {
+      "id": "s-20261204-gwagc",
+      "pref": "saitama",
+      "office": "",
+      "date": "2026-12-04",
+      "endDate": "",
+      "weekday": "金",
+      "title": "大宮アルシェにて自衛官体験イベント開催！",
+      "place": "大宮アルシェ１階イベントステージ",
+      "address": "",
+      "time": "",
+      "category": "体験",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/saitama/event/img/8.12.4sateraito.jpg",
+      "notes": "ガチャガチャ抽選会あり",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-09",
+      "weatherLocation": {
+        "latitude": 35.857,
+        "longitude": 139.649,
+        "label": "埼玉県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-11-09T11:11:02.911+09:00"
+      },
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "id": "na-20261204-iyqmu",
+      "pref": "nagano",
+      "office": "",
+      "date": "2026-12-04",
+      "endDate": "",
+      "weekday": "金",
+      "title": "【諏訪市】公務員合同説明会",
+      "place": "",
+      "address": "諏訪市",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://calendar.google.com/calendar/embed?src=naganopcohp%40gmail.com&ctz=Asia%2FTokyo",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-09-28",
+      "weatherLocation": {
+        "latitude": 36.039,
+        "longitude": 138.114,
+        "label": "長野県諏訪市",
+        "accuracy": "municipality",
+        "source": "gsi",
+        "geocodedAt": "2026-09-28T15:46:15.310+09:00"
+      },
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "id": "ai-20261204-zflsn",
+      "pref": "aichi",
+      "office": "",
+      "date": "2026-12-04",
+      "endDate": "",
+      "weekday": "金",
+      "title": "金山所｜自衛隊制度説明会",
+      "place": "自衛隊愛知地方協力本部金山募集案内所",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://docs.google.com/forms/d/1UPGttH-kc2XbauS9G97BTdif-DnJ9_FJAOATH5HmfGE/edit?usp=drivesdk",
+      "notes": "自衛隊制度",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-04",
+      "weatherLocation": {
+        "latitude": 35.18,
+        "longitude": 136.907,
+        "label": "愛知県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-14T00:44:31.101+09:00"
+      },
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "id": "hy-20261204-6o4p5",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-04",
+      "endDate": "",
+      "weekday": "金",
+      "title": "自衛隊が姫路駅にやってくる",
+      "place": "姫路駅北にぎわい交流広場(地下)",
+      "address": "",
+      "time": "10:00～16:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/event/index.html",
+      "notes": "ブリクラコーナーは5日・6日のみ",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-03",
+      "weatherLocation": {
+        "latitude": 34.815,
+        "longitude": 134.686,
+        "label": "兵庫県姫路市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-21T22:13:53.925+09:00"
+      },
+      "archivedAt": "2026-12-05"
+    },
+    {
+      "id": "fu-off-20261204-19ial",
+      "pref": "fukuoka",
+      "office": "",
+      "date": "2026-12-04",
+      "endDate": "",
+      "weekday": "金",
+      "title": "北部方面隊 東北方面隊 東部方面隊 中部方面隊",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/fukuoka/recruit/results/images/2024/8.12.4hosei.pdf",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-04",
+      "weatherLocation": {
+        "latitude": 33.606,
+        "longitude": 130.418,
+        "label": "福岡県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:36.993+09:00"
+      },
+      "archivedAt": "2026-12-05"
+    },
     {
       "id": "sa-office-20261203-ayanj",
       "pref": "saitama",
@@ -135,7 +305,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.433+09:00"
       },
-      "archivedAt": "2026-12-04"
+      "archivedAt": "2026-12-05"
     },
     {
       "id": "ng-20261201-5awte",
@@ -237,7 +407,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-08T10:36:15.062+09:00"
       },
-      "archivedAt": "2026-12-04"
+      "archivedAt": "2026-12-05"
     },
     {
       "id": "ak-20261129-yt726",
@@ -985,7 +1155,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T09:55:46.068+09:00"
       },
-      "archivedAt": "2026-12-04"
+      "archivedAt": "2026-12-05"
     },
     {
       "id": "ka-office-20261128-khz1y",
@@ -1019,7 +1189,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-20T22:00:44.056+09:00"
       },
-      "archivedAt": "2026-12-04"
+      "archivedAt": "2026-12-05"
     },
     {
       "id": "ym-20261128-yckad",
