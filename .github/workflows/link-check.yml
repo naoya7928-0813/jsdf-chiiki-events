@@ -40,7 +40,7 @@ jobs:
         run: |
           BN=$(node -e "try{console.log(require('./scraper/link-check-report.json').summary.broken)}catch{console.log(0)}")
           if [ "$BN" -gt 0 ] && [ -n "$NTFY_ADMIN_TOPIC" ]; then
-            curl -sS --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: 公式リンク切れ ${BN} 件" \
               -H "Tags: link" \
               -H "Content-Type: text/plain; charset=utf-8" \

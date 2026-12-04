@@ -42,7 +42,7 @@ jobs:
             echo "::warning::NTFY_ADMIN_TOPIC が未設定のため通知しません"
             exit 0
           fi
-          curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+          curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
             -H "Title: 🛡 依存パッケージに未対応の脆弱性があります" \
             -H "Tags: shield" \
             -H "Priority: default" \
