@@ -2333,7 +2333,7 @@
     "label": "広島県広島市",
     "accuracy": "venue",
     "source": "gsi",
-    "geocodedAt": "2026-12-05T01:19:57.520+09:00"
+    "geocodedAt": "2026-12-05T02:29:15.604+09:00"
   },
   "hiroshima||広島商船高等専門学校(豊田郡大崎上島町)": {
     "latitude": 34.385,
@@ -2453,7 +2453,7 @@
     "label": "広島県",
     "accuracy": "venue",
     "source": "gsi",
-    "geocodedAt": "2026-12-05T01:19:57.218+09:00"
+    "geocodedAt": "2026-12-05T02:29:14.897+09:00"
   },
   "hiroshima||江田島第1術科学校(江田島市江田島町)": {
     "latitude": 34.175,
@@ -5063,6 +5063,14 @@
     "source": "gsi",
     "geocodedAt": "2026-09-18T21:37:37.956+09:00"
   },
+  "nagasaki||出島メッセ長崎2F コンベンションホール": {
+    "latitude": 32.75,
+    "longitude": 129.867,
+    "label": "長崎県",
+    "accuracy": "venue",
+    "source": "gsi",
+    "geocodedAt": "2026-12-05T02:29:15.957+09:00"
+  },
   "nagasaki||出島メッセ長崎2F コンベンションホール事前申し込み不要": {
     "latitude": 32.75,
     "longitude": 129.867,
@@ -5166,6 +5174,14 @@
     "accuracy": "venue",
     "source": "gsi",
     "geocodedAt": "2026-06-28T22:18:37.954+09:00"
+  },
+  "nagasaki||長崎松が枝国際ターミナル イベントホール": {
+    "latitude": 32.75,
+    "longitude": 129.88,
+    "label": "長崎県長崎市",
+    "accuracy": "venue",
+    "source": "gsi",
+    "geocodedAt": "2026-12-05T02:29:16.305+09:00"
   },
   "nagasaki||長崎松が枝国際ターミナル イベントホール事前申し込み必要": {
     "latitude": 32.75,
@@ -7743,14 +7759,6 @@
     "source": "gsi",
     "geocodedAt": "2026-10-15T08:54:02.696+09:00"
   },
-  "tochigi||那珂川町馬頭商店街": {
-    "latitude": 36.734,
-    "longitude": 140.171,
-    "label": "栃木県那珂川町",
-    "accuracy": "venue",
-    "source": "gsi",
-    "geocodedAt": "2026-12-05T01:19:56.897+09:00"
-  },
   "tochigi||那珂川町馬頭商店街(那珂川町)": {
     "latitude": 36.734,
     "longitude": 140.171,
@@ -7830,14 +7838,6 @@
     "accuracy": "venue",
     "source": "gsi",
     "geocodedAt": "2026-12-04T11:33:40.216+09:00"
-  },
-  "tochigi||鹿沼市民情報センター": {
-    "latitude": 36.567,
-    "longitude": 139.745,
-    "label": "栃木県鹿沼市",
-    "accuracy": "venue",
-    "source": "gsi",
-    "geocodedAt": "2026-12-05T01:19:56.404+09:00"
   },
   "tochigi|栃木県|栃木県立小山北桜高等学校": {
     "latitude": 36.566,

@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-05",
-  "count": 1,
+  "count": 7,
   "events": [
     {
       "id": "mi-office-20270128-o4a4d",
@@ -10,6 +10,78 @@
       "title": "令和8年度自衛官等採用試験案内",
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-05",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "gu-office-20261205-bn0pv",
+      "pref": "gunma",
+      "date": "2026-12-05",
+      "endDate": "",
+      "title": "ヤクルトグリーンアリーナ南側駐車場 3・1",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/gunma/event.html?id=mhw",
+      "source_type": "office_html",
+      "quarantinedAt": "2026-12-05",
+      "reason": ""
+    },
+    {
+      "id": "mi-off-20270128-u7giv",
+      "pref": "mie",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用案内はこちら",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-05",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "eh-office-20270102-uve5r",
+      "pref": "ehime",
+      "date": "2027-01-02",
+      "endDate": "",
+      "title": "自衛隊コーナー tトラックの展示/ 自衛隊の制服試着体験/ デジタルサイネージ・パネル展示",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/ehime/event.html",
+      "source_type": "office_html",
+      "quarantinedAt": "2026-12-05",
+      "reason": ""
+    },
+    {
+      "id": "eh-office-20270102-codfy",
+      "pref": "ehime",
+      "date": "2027-01-02",
+      "endDate": "",
+      "title": "自衛隊コーナー tトラックの展示/ 自衛隊の制服試着体験/ 説明ブース/ デジタルサイネージやパネル展示",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/ehime/event.html",
+      "source_type": "office_html",
+      "quarantinedAt": "2026-12-05",
+      "reason": ""
+    },
+    {
+      "id": "eh-office-20261210-228d6",
+      "pref": "ehime",
+      "date": "2026-12-10",
+      "endDate": "",
+      "title": "高等工科に興味のある方ならどなたでも参加出来ます！ ※申込は締切・事前予約制 学校紹介/ 施設見学/ 部活見学",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/ehime/event.html",
+      "source_type": "office_html",
+      "quarantinedAt": "2026-12-05",
+      "reason": ""
+    },
+    {
+      "id": "ka-off-20270128-d6sn5",
+      "pref": "kagawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等募集案内はこちら",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-05",
       "reason": "日付がタイトルになっている"
