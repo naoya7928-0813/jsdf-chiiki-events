@@ -16,6 +16,7 @@ import { REGIONS } from '../src/data/regionMap.js';
 import { JSDF_FACILITIES } from '../src/data/jsdfFacilities.js';
 import { siteUrl, DEFAULT_SITE_URL } from '../shared/siteUrl.cjs';
 import { isEligibleForStructuredEvent } from '../shared/titleQuality.cjs';
+import { isNewlyListed } from '../shared/eventStatus.cjs';
 import { createHash } from 'node:crypto';
 import {
   PREF_LABELS, eventPath, isEventIndexable, isSitemapEvent, isEventSchemaEligible, eventLastmod, isEnded,
@@ -68,10 +69,9 @@ const linkable = (ev) => !!ev.id && ldEligible(ev);
 const weekend = weekendRange(today);
 const weekendEvents = allEvents.filter(ev => isWeekendEvent(ev, today));
 // 新着: 初回掲載が直近3日以内で、まだ終わっていないもの（更新性の見出し。件数が無ければ出さない）
-const addDaysIso = (s, n) => { const d = new Date(`${s}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const NEW_SINCE = addDaysIso(today, -3);
+// 判定はアプリの「新着」の印・絞り込みと同じ shared/eventStatus.cjs の isNewlyListed
 const newEvents = allEvents
-  .filter(ev => typeof ev.firstSeen === 'string' && ev.firstSeen >= NEW_SINCE && !isEnded(ev, today))
+  .filter(ev => isNewlyListed(ev, today) && !isEnded(ev, today))
   .slice(0, 20);
 const jaMd = (s) => `${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
 

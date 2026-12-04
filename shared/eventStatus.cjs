@@ -326,7 +326,25 @@ function applicationState(ev, today) {
   return days <= DEADLINE_SOON_DAYS ? 'soon' : 'open';
 }
 
+/**
+ * 新着（初回掲載から日が浅い）か（2026-12-05 追加）。一覧の「新着」の印・絞り込みと、events.html の「新着」見出しで共有する。
+ * 初回掲載日（firstSeen＝スクレイパーが初めて公開データに載せた日）が今日を含む直近 NEW_LISTING_DAYS 日以内で、
+ * まだ終わっていない・中止や下書きでないもの。firstSeen を持たないもの（手動登録など）は新着にしない（推測しない）。
+ */
+const NEW_LISTING_DAYS = 3;
+function isNewlyListed(ev, today) {
+  if (!ev || !today || typeof ev.firstSeen !== 'string') return false;
+  const fs = ev.firstSeen.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fs) || fs > today) return false;
+  if (['cancelled', 'draft'].includes(ev.status)) return false;
+  const end = ev.endDate || ev.date;
+  if (typeof end === 'string' && end < today) return false;
+  const days = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${fs}T00:00:00Z`)) / 86400000;
+  return days <= NEW_LISTING_DAYS;
+}
+
 module.exports = {
+  isNewlyListed, NEW_LISTING_DAYS,
   applicationState, DEADLINE_SOON_DAYS,
   STATUS, STATUS_VALUES, PUBLIC_STATUS_VALUES, ENDED_KEEP_DAYS,
   normalizeText, detectCancelled, detectClosedText,
