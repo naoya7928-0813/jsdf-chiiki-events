@@ -62,3 +62,17 @@ test('OCR 用パッケージのスクリプトは導入できなくても成功�
   // timeout 0 は「上限なし」になる
   assert.match(sh, /\[ "\$r" -lt 1 \] && r=1/);
 });
+
+// 2026-12-03 05:33 JST の定期スクレイプは、ntfy の1日の送信上限（429）に当たった管理者通知で
+// curl が Retry-After（数時間）に従って待ち続け、ジョブの上限180分で打ち切られた（取得結果は公開されず失われた）。
+// 通知は付随処理なので、再試行の合計時間を --retry-max-time で必ず区切る。
+test('ワークフローの curl の再試行は --retry-max-time で合計時間を区切っている', () => {
+  for (const { name, text } of workflows) {
+    for (const line of text.split('\n')) {
+      if (/\bcurl\b[^\n]*--retry\s/.test(line)) {
+        assert.ok(/--retry-max-time\s+\d+/.test(line),
+          `${name}: curl の --retry には --retry-max-time を付けること（Retry-After で何時間も待つ）: ${line.trim()}`);
+      }
+    }
+  }
+});

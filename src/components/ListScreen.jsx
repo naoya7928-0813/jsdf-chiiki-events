@@ -5,11 +5,12 @@ import { sortByDistance, distanceLabel, RADIUS_OPTIONS_KM } from '../../shared/e
 import { parseQuery, matchesSearch, MAX_QUERY_LENGTH } from '../../shared/eventSearch.cjs';
 import { Emblem, BottomTabBar, F, splitDate, parseYM, Spinner, ErrorBanner, iconBtnStyle, StatusBadge } from './Shared';
 import { ChangeFlags } from './EventChanges';
-import FilterBar, { STANDARD_CATEGORIES, calcPeriodCounts, weekendRange, matchesTag, matchesBranch, APPLIED_TAG_ID, ENDED_TAG_ID, OPEN_TAG_ID, SOON_TAG_ID, matchesApplication } from './FilterBar';
+import FilterBar, { STANDARD_CATEGORIES, calcPeriodCounts, weekendRange, matchesTag, matchesBranch, APPLIED_TAG_ID, ENDED_TAG_ID, OPEN_TAG_ID, SOON_TAG_ID, NEW_TAG_ID, matchesApplication } from './FilterBar';
 import { lazyWithRecovery } from '../utils/lazyChunk';
 // カレンダー表示を選んだときだけ読む
 const CalendarView = lazyWithRecovery(() => import('./CalendarView'));
 import { daysUntil, deadlineDaysUntil, daysLabel, daysColor, daysFgColor, jstTodayStr } from '../utils/date';
+import { isNewlyListed } from '../../shared/eventStatus.cjs';
 import { REGIONS, SUPPORTED_PREFECTURES, PREFECTURE_INFO, NEIGHBORS } from '../data/regionMap';
 
 // ── 地方タブ（第1段）─────────────────────────────────────────
@@ -259,7 +260,7 @@ export default function ListScreen({
           || (activeCategory === 'その他' ? !STANDARD_CATEGORIES.includes(ev.category) : ev.category === activeCategory);
         const tagOk = activeTag === 'all' || isEndedFilter
           || (activeTag === APPLIED_TAG_ID ? (applied?.has(ev.id) ?? false)
-            : (activeTag === OPEN_TAG_ID || activeTag === SOON_TAG_ID) ? matchesApplication(ev, activeTag, tStr)
+            : (activeTag === OPEN_TAG_ID || activeTag === SOON_TAG_ID || activeTag === NEW_TAG_ID) ? matchesApplication(ev, activeTag, tStr)
             : matchesTag(ev, activeTag));
         // 陸・海・空。判定できないイベントは種別を選ぶと外れる（推測で見せない）
         const branchOk = matchesBranch(ev, activeBranch);
@@ -797,6 +798,10 @@ export default function ListScreen({
                             <StatusBadge status={ev.status} size="sm" />
                             {/* 日時変更・会場変更・重要なお知らせ（運営が公開した変更） */}
                             <ChangeFlags ev={ev} />
+                            {/* 新着（初回掲載から3日以内。絞り込みの「新着」と同じ判定） */}
+                            {isNewlyListed(ev, todayStr) && (
+                              <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 3, background: 'var(--tag-bg)', color: 'var(--accent-fg)', border: '1px solid currentColor', letterSpacing: 0.5, flexShrink: 0 }}>新着</span>
+                            )}
                             {ev.ended && (
                               <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 3, background: '#6b7280', color: '#fff', letterSpacing: 0.5, flexShrink: 0 }}>終了済み</span>
                             )}

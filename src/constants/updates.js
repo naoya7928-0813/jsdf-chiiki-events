@@ -11,6 +11,19 @@
  */
 export const UPDATE_NOTES = [
   {
+    date:    '2026-12-05',
+    version: '1.51.42',
+    type:    'feature',
+    content: 'イベント一覧に「新着」の印と絞り込みを追加しました。',
+    note:    '掲載から3日以内のイベントが対象です。',
+  },
+  {
+    date:    '2026-12-05',
+    version: '1.50.42',
+    type:    'fix',
+    content: 'イベント情報を修正しました。',
+  },
+  {
     date:    '2026-11-27',
     version: '1.50.41',
     type:    'fix',

@@ -401,3 +401,30 @@ test('scraper: 個別リンクの無いイベントに取得元ページを残�
   // ev.url を詳細ページとして開く地本があるため、取得直後の ev.url は書き換えない
   assert.match(src, /if \(ev && !ev\.url && !ev\.source_page\) ev\.source_page = url;/);
 });
+
+test('個別ページ: 見出し（h1）はイベント名の1つだけ（index.html の noscript の h1 を見出しでなくする。2026-12-05）', () => {
+  const page = P.buildEventPage(data(), 't-20261205-abc', { siteUrl: SITE, today: TODAY });
+  const out = P.injectEventPage(fs.readFileSync(root('index.html'), 'utf8'), page, {});
+  assert.strictEqual((out.match(/<h1[\s>]/g) || []).length, 1);
+  assert.ok(out.includes('<noscript>'));
+});
+
+test('タイトル: 同じ地本・同じ日の同名イベントは会場を添えて見分ける／中止・延期は先頭に表示（2026-12-05）', () => {
+  const ev = { id: 'a', title: '自衛官 就職・進学説明会', date: '2026-12-21', place: '京丹後地域事務所' };
+  assert.strictEqual(P.eventTitleTag(ev, 'kyoto'), '自衛官 就職・進学説明会（12/21）｜京都の自衛隊イベント【非公式】');
+  assert.strictEqual(P.eventTitleTag(ev, 'kyoto', { distinguishPlace: true }), '自衛官 就職・進学説明会（12/21・京丹後地域事務所）｜京都の自衛隊イベント【非公式】');
+  const d = { kyoto: [ev, { ...ev, id: 'b', place: '亀岡募集案内所' }, { ...ev, id: 'c', date: '2026-12-22' }] };
+  assert.strictEqual(P.hasSameTitleSameDay(d, ev, 'kyoto'), true);
+  assert.strictEqual(P.hasSameTitleSameDay(d, d.kyoto[2], 'kyoto'), false);
+  assert.ok(P.eventTitleTag({ ...ev, status: 'cancelled' }, 'kyoto').startsWith('【中止】'));
+  assert.ok(P.eventTitleTag({ ...ev, status: 'postponed' }, 'kyoto').startsWith('【延期】'));
+});
+
+test('説明文: 会場が無いときはイベント名を入れて、同じ日・同じ種目のイベントと同じ文にしない（2026-12-05）', () => {
+  const a = P.eventDescription({ title: 'みどり市環境フェア2026', date: '2026-12-05', category: '広報活動' }, { prefKey: 'gunma' });
+  const b = P.eventDescription({ title: '茂呂地区自主防災組織訓練', date: '2026-12-05', category: '広報活動' }, { prefKey: 'gunma' });
+  assert.notStrictEqual(a, b);
+  assert.ok(a.startsWith('「みどり市環境フェア2026」'));
+  const c = P.eventDescription({ title: '説明会', date: '2026-12-05', place: '防衛省長崎合同庁舎' }, { prefKey: 'nagasaki' });
+  assert.ok(!c.startsWith('「'));
+});

@@ -5,7 +5,7 @@ import { BRANCH_DEFS, matchesBranch } from '../../shared/branch.cjs';
 import { TAG_DEFS, matchesTag } from '../../shared/tags.cjs';
 import { jstTodayStr } from '../utils/date';
 import { weekendRange } from '../../shared/eventPage.cjs';
-import { applicationState } from '../../shared/eventStatus.cjs';
+import { applicationState, isNewlyListed } from '../../shared/eventStatus.cjs';
 
 export { BRANCH_DEFS, matchesBranch };
 
@@ -93,8 +93,11 @@ export const ENDED_TAG_ID = '終了済み';
 // 申込の受付状況（締切日が分かっているイベントだけ。shared/eventStatus.cjs の applicationState）
 export const OPEN_TAG_ID = '申込受付中';
 export const SOON_TAG_ID = '締切間近';
-/** 受付状況の絞り込みに当たるか（OPEN は締切間近も含む） */
+// 新着（初回掲載から3日以内。shared/eventStatus.cjs の isNewlyListed。久しぶりに開いた人が増えた分を探せるように）
+export const NEW_TAG_ID = '新着';
+/** 受付状況・新着の絞り込みに当たるか（OPEN は締切間近も含む） */
 export function matchesApplication(ev, tagId, today = jstTodayStr()) {
+  if (tagId === NEW_TAG_ID) return isNewlyListed(ev, today);
   const st = applicationState(ev, today);
   if (tagId === OPEN_TAG_ID) return st === 'open' || st === 'soon';
   if (tagId === SOON_TAG_ID) return st === 'soon';
@@ -102,6 +105,7 @@ export function matchesApplication(ev, tagId, today = jstTodayStr()) {
 }
 
 const APPLICATION_CHIPS = [
+  { id: NEW_TAG_ID, label: '新着' },
   { id: OPEN_TAG_ID, label: '申込受付中' },
   { id: SOON_TAG_ID, label: '締切間近' },
 ];

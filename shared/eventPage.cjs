@@ -496,16 +496,35 @@ function eventDescription(ev, { prefKey, updatedAt } = {}) {
   if (ev.deadline) parts.push(`申込締切 ${ev.deadline}`);
   if (ev.ageRequirement) parts.push(`対象 ${ev.ageRequirement}`);
   let s = parts.join('。');
+  // 会場が無いと同じ日・同じ種目のイベントで説明文が同一になる（検索結果で見分けられない）ため、イベント名を先頭に入れる
+  if (!(ev.place && !isPlaceholderPlace(ev)) && ev.title) {
+    const t = String(ev.title);
+    s = `「${t.length > 30 ? `${t.slice(0, 29)}…` : t}」${s}`;
+  }
   if (label) s += `。${label}地方協力本部の公開情報をもとに掲載${updatedAt ? `（${updatedAt}確認）` : ''}`;
   s += '。参加前に公式ページで最新情報をご確認ください。';
   return s.length > 160 ? `${s.slice(0, 159)}…` : s;
 }
 
-/** <title> */
-function eventTitleTag(ev, prefKey) {
+/**
+ * <title>。
+ *   - 中止・延期は先頭に【中止】【延期】（検索結果だけを見て出かける人がいるため）
+ *   - 同じ地本・同じ日に同名のイベントがあるとき（例: 京都の「自衛官 就職・進学説明会」×2）は会場を添えて見分けられるようにする
+ */
+function eventTitleTag(ev, prefKey, { distinguishPlace = false } = {}) {
   const label = PREF_LABELS[prefKey] || '';
   const when = shortDate(ev.date);
-  return `${ev.title}${when ? `（${when}）` : ''}｜${label}の自衛隊イベント【非公式】`;
+  const flag = ev.status === 'cancelled' ? '【中止】' : ev.status === 'postponed' ? '【延期】' : '';
+  const place = distinguishPlace && ev.place && !isPlaceholderPlace(ev)
+    ? String(ev.place).replace(/[（(].*$/, '').trim().slice(0, 14) : '';
+  const paren = [when, place].filter(Boolean).join('・');
+  return `${flag}${ev.title}${paren ? `（${paren}）` : ''}｜${label}の自衛隊イベント【非公式】`;
+}
+
+/** 同じ地本・同じ日に同名のイベントがほかにもあるか（タイトルの重複を避けるため） */
+function hasSameTitleSameDay(data, ev, prefKey) {
+  const arr = data && Array.isArray(data[prefKey]) ? data[prefKey] : [];
+  return arr.some(e => e && e.id !== ev.id && e.date === ev.date && e.title === ev.title);
 }
 
 /** 関連イベント（同じ地本 → 同じ種目の順。終了済み・自分自身は除く） */
@@ -611,7 +630,7 @@ function buildEventPage(data, id, { siteUrl, today, hqUrlByPref = {}, facilities
   const related = relatedEvents(data, ev, prefKey, today);
   return {
     ev, prefKey,
-    title: eventTitleTag(ev, prefKey),
+    title: eventTitleTag(ev, prefKey, { distinguishPlace: hasSameTitleSameDay(data, ev, prefKey) }),
     description: eventDescription(ev, { prefKey, updatedAt }),
     canonical,
     robots: indexable ? 'index, follow' : 'noindex, follow',
@@ -642,6 +661,8 @@ function injectEventPage(html, page, { ogBlock } = {}) {
   const ld = `<script type="application/ld+json">${jsonLdSafe(page.jsonLd)}</script>`;
   out = out.replace('</head>', `${ld}${ARTICLE_STYLE}</head>`);
   out = out.replace('<div id="root">', `${page.article}<div id="root">`);
+  // index.html の <noscript> にあるサイト全体の h1 は、個別ページではイベント名の h1 と重なるため見出しでなくする
+  out = out.replace(/(<noscript>[\s\S]*?)<h1( [^>]*)?>([\s\S]*?)<\/h1>/, '$1<p$2><strong>$3</strong></p>');
   return out;
 }
 
@@ -666,6 +687,6 @@ module.exports = {
   isEnded, parseTimeRange, isConfirmedFree, explicitPerformers, explicitOrganizer, explicitPaidPrice,
   isSitemapEvent, LEGACY_EVENT_ID_ALIASES, legacyEventRedirect, isUnverifiedFarFuture, eventAddress, venuePrefecture, facilityRegion, hasDateStampConflict,
   isEventSchemaEligible, isEventIndexable, eventPath, buildEventSchema, buildBreadcrumb,
-  eventDescription, eventTitleTag, relatedEvents, mapsUrl, renderEventArticle,
+  eventDescription, eventTitleTag, hasSameTitleSameDay, relatedEvents, mapsUrl, renderEventArticle,
   buildEventPage, injectEventPage, injectNotFound, eventLastmod, statusLabel, ARTICLE_STYLE,
 };

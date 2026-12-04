@@ -10,6 +10,8 @@ import { useBreakpoint, LayoutModeContext, isPhoneSized } from './hooks/useBreak
 import { applyOrientationPreference } from './utils/orientation';
 import { consentStateFor, loadAcceptedLegalVersion } from './constants/legal';
 import { foregroundOnDark } from '../shared/brandColors.cjs';
+import { eventTitleTag, hasSameTitleSameDay } from '../shared/eventPage.cjs';
+import { HOME_TITLE } from '../shared/siteMeta.cjs';
 // PWA（ホーム画面アプリ）の配色・manifest・アイコンは shared/pwaTheme.cjs が唯一の出どころ
 import { themeColorFor, manifestPathFor, appleTouchIconFor, splashColorFor } from '../shared/pwaTheme.cjs';
 import { decideDomainNotice, isLegacyHost, NOTICE_KEY, NOTICE_VERSION } from '../shared/domainNotice.cjs';
@@ -459,10 +461,17 @@ export default function App({ operator = false }) {
   // 画面タイトル（共有・履歴・タブ表示用）
   useEffect(() => {
     if (operator) return;
-    const base = '地本イベントナビ（非公式）';
+    // 検索エンジンは描画後のタイトルを読むため、サーバーが返すタイトル（index.html・middleware.js）と同じものにする
     const showingDetail = screen === 'detail' || (isWide && screen === 'list' && detailEvent);
-    document.title = (showingDetail && detailEvent?.title) ? `${detailEvent.title} | ${base}` : base;
-  }, [screen, detailEvent, operator, isWide]);
+    if (showingDetail && detailEvent?.title) {
+      const d = detailEvent;
+      // events は都道府県キーのオブジェクト。サーバー（middleware.js）と同じ判定関数を使う
+      const dup = hasSameTitleSameDay(events, d, d.pref);
+      document.title = eventTitleTag(d, d.pref, { distinguishPlace: dup });
+    } else {
+      document.title = HOME_TITLE;
+    }
+  }, [screen, detailEvent, operator, isWide, events]);
 
   // ── お気に入り ────────────────────────────────────────────
   const [favorites, setFavorites] = useState(loadFavorites);

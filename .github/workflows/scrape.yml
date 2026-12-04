@@ -262,6 +262,16 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
 
+      # パーサー失敗の疑いがあった地本のページ HTML（構造変更へ追従するための材料。公開サイトには出さない）
+      - name: パーサー失敗ページの HTML を保存
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: parser-failures-${{ github.run_id }}
+          path: scraper/parser-failures/
+          retention-days: 7
+          if-no-files-found: ignore
+
       # ── カットオフ（時間切れ打ち切り）の結果を読む ──────────────
       # 配信スロットに間に合わせるため、間に合わない地本は取得を見送っている。
       # 見送った地本は前回データのままなので公開データは壊れないが、
@@ -287,7 +297,7 @@ jobs:
           if [ "$HIT" = "true" ]; then
             echo "::warning::配信スロットに間に合わせるため ${COUNT} 地本の取得を見送りました（${SKIPPED}）。見送った地本は前回データのままです"
             echo "CUTOFF_RESULT=打ち切りあり（${COUNT} 地本を見送り: ${SKIPPED}）" >> "$GITHUB_ENV"
-            curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: ⏱ スクレイプを時間内で打ち切りました" \
               -H "Tags: hourglass" \
               -H "Priority: default" \
@@ -319,7 +329,7 @@ jobs:
           if [ -n "$ALERT" ]; then
             echo "::warning::${ALERT}"
             echo "HEALTH_ALERT=${ALERT}" >> "$GITHUB_ENV"
-            curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: ⚠️ データ健全性アラート" \
               -H "Tags: warning" \
               -H "Priority: high" \
@@ -338,7 +348,7 @@ jobs:
             echo "::warning::イベント名に要確認項目があります"
             WARN=$(printf '%s\n' "$OUTPUT" | grep -ciE "確認|warning|要|⚠" || true)
             echo "TITLE_WARNINGS=${WARN:-0}" >> "$GITHUB_ENV"
-            curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: 📝 イベント名 要確認" \
               -H "Tags: memo" \
               -H "Priority: default" \
@@ -363,7 +373,7 @@ jobs:
             LIST=$(node -e "const q=require('./data/events-quarantine.json');q.events.slice(0,10).forEach(e=>console.log(\`[\${e.pref}] \${e.date} \${e.title}\`))")
             echo "::warning::疑わしいタイトル ${QN} 件を公開保留（検疫）にしました"
             printf '%s\n' "$LIST"
-            curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: 🔒 イベント ${QN} 件を公開保留（検疫）" \
               -H "Tags: lock" \
               -H "Priority: high" \
@@ -387,7 +397,7 @@ jobs:
           MN=$(node -e "try{console.log(require('./scraper/major-events-report.json').missing.length)}catch{console.log(0)}")
           if [ "$MN" -gt 0 ] && [ "$(TZ=Asia/Tokyo date +%-H)" -lt 10 ] && [ "${{ github.event_name }}" = "schedule" ] && [ -n "${{ secrets.NTFY_ADMIN_TOPIC }}" ]; then
             LIST=$(node -e "require('./scraper/major-events-report.json').missing.forEach(m=>console.log('・'+m.name+(m.status==='related_only'?'（ツアー等のみ掲載）':'')))")
-            curl -sS --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: 主要イベント ${MN} 件が未掲載の可能性" \
               -H "Tags: mag" \
               -H "Content-Type: text/plain; charset=utf-8" \
@@ -406,7 +416,7 @@ jobs:
             LIST=$(node -e "const r=require('./data/events-llm-recheck.json');r.corrections.slice(0,10).forEach(c=>console.log(\`[\${c.pref}] \${c.changes.map(x=>\`\${x.field}: \${x.from??'なし'} → \${x.to??'なし'}\`).join(' / ')}\`))")
             echo "::warning::一次ソース再検査により ${CN} 件を自動修正しました"
             printf '%s\n' "$LIST"
-            curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: 🔍 一次ソース再検査で ${CN} 件を自動修正" \
               -H "Tags: mag" \
               -H "Content-Type: text/plain; charset=utf-8" \
@@ -742,7 +752,7 @@ jobs:
             # 全地区トピックへ送信（push/deploy は成功済み。通知の一時失敗で
             # ジョブ全体を失敗させ誤った失敗メールを出さないよう、失敗は警告に留める）
             NOTIFY_WARN=0
-            curl -sS --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+            curl -sS --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
               -H "Title: 自衛隊地本イベント情報 新着" \
               -H "Tags: mega,jp" \
               -H "Priority: default" \
@@ -758,7 +768,7 @@ jobs:
                 process.stdout.write(id + '\t' + r.label + '\t' + r.count + '\t' + r.sample + '\n');
               }
             " | while IFS=$'\t' read -r REGION_ID REGION_LABEL COUNT SAMPLE; do
-              curl -sS --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+              curl -sS --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
                 -H "Title: 自衛隊地本イベント情報 新着（${REGION_LABEL}）" \
                 -H "Tags: mega,jp" \
                 -H "Priority: default" \
@@ -794,7 +804,7 @@ jobs:
           fi
           echo "[WebPush] 新着 ${CNT} 件を購読者へ送信します（デプロイ反映後）"
           BODY=$(node -e "const p=require('./scraper/push-payload.json');process.stdout.write(JSON.stringify({title:p.title,body:p.body,url:p.url||'/',events:p.events||[],count:p.count||0,batchId:p.batchId||''}))")
-          curl -sS --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+          curl -sS --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
             -X POST \
             -H "Content-Type: application/json" \
             -H "x-notify-secret: ${{ secrets.NOTIFY_SECRET }}" \
@@ -823,7 +833,7 @@ jobs:
           esac
           RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           echo "::error::失敗段階: ${STAGE:-unknown}（${LABEL}）"
-          curl -sS --fail-with-body --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 \
+          curl -sS --fail-with-body --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
             -H "Title: ⚠️ 自動更新ジョブ失敗: ${LABEL}" \
             -H "Tags: warning" \
             -H "Priority: high" \

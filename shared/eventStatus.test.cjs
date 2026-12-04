@@ -257,3 +257,19 @@ test('mergeStatus: 前回の受付終了の根拠を今の規則で判定し直�
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'scraper', 'index.js'), 'utf8');
   assert.match(src, /mergeStatus\(prevStatusById\.get\(ev\.id\) \|\| '', derived,\s*\{ prevReason: prevMeta\.reason, prevEvidence: prevMeta\.evidence \}\)/);
 });
+
+test('isNewlyListed: 初回掲載から3日以内・未終了だけを新着にする（2026-12-05）', () => {
+  const { isNewlyListed, NEW_LISTING_DAYS } = require('./eventStatus.cjs');
+  const today = '2026-12-05';
+  assert.equal(NEW_LISTING_DAYS, 3);
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-05', date: '2026-12-20' }, today), true);
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-02', date: '2026-12-20' }, today), true);   // 3日前まで
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-01', date: '2026-12-20' }, today), false);  // 4日前
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-04T09:00:00+09:00', date: '2026-12-20' }, today), true);
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-04', date: '2026-12-03' }, today), false);  // 終了済み
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-04', date: '2026-12-03', endDate: '2026-12-06' }, today), true); // 開催中
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-04', date: '2026-12-20', status: 'cancelled' }, today), false);
+  assert.equal(isNewlyListed({ date: '2026-12-20' }, today), false);                           // 初回掲載日が無ければ推測しない
+  assert.equal(isNewlyListed({ firstSeen: '2026-12-09', date: '2026-12-20' }, today), false);  // 未来の初回掲載日は不正
+  assert.equal(isNewlyListed(null, today), false);
+});

@@ -895,3 +895,31 @@ test('非イベント: 資料の種類だけのタイトル・採用案内の資
   // 正式タイトルにイベント語があれば救済（採用説明会のチラシ名がたまたま saiyouannai でも消さない）
   assert.strictEqual(tq.isNonEventDocument({ title: '採用説明会', url: 'https://www.mod.go.jp/pco/x/saiyouannai.pdf' }), false);
 });
+
+test('isSuspiciousTitle: OCR の文字化け（英字＋小さいカナ）と区画番号付きの会場行を検疫（2026-12-05）', () => {
+  assert.equal(isSuspiciousTitle('列スマスキッズJェスク2026'), true);
+  assert.equal(isSuspiciousTitle('ヤクルトグリーンアリーナ南側駐車場 3・1'), true);
+  // 正規のタイトルは通す（英字＋普通のカナ・英字を含むイベント名・駐車場を含むイベント名）
+  for (const ok of ['Tシャツ配布イベント', 'eスポーツ体験会', 'NAGASAKIしごとみらい博2026', 'クリスマスキッズフェスタ',
+    'JASDF航空祭', '駐車場で車両展示（自衛隊車両の展示）', 'こどもシゴト博2026in長崎']) {
+    assert.equal(isSuspiciousTitle(ok), false, ok);
+  }
+});
+
+test('愛媛の一次ソース照合（2026-12-05）: 募集種目名だけのチラシ・催しの内容を並べた一覧はイベント名にしない', () => {
+  // 受験案内（試験日・受付締切）と学資金貸与の受付期間のチラシ。チラシ実物で確認済み
+  for (const t of ['高等工科学校生徒', '陸上自衛隊高等工科学校生徒', '自衛隊奨学生', '航空学生', '防衛医科大学校看護学科学生']) {
+    assert.equal(isJunkOrStubTitle(t), true, t);
+  }
+  for (const ok of ['陸上自衛隊高等工科学校 12月学校見学会', '高等工科学校生徒による展示', '航空学生説明会', '自衛隊奨学生説明会']) {
+    assert.equal(isJunkOrStubTitle(ok), false, ok);
+  }
+  for (const t of ['自衛隊コーナー tトラックの展示/ 自衛隊の制服試着体験/ デジタルサイネージ・パネル展示',
+    '高等工科に興味のある方ならどなたでも参加出来ます！ ※申込は締切・事前予約制 学校紹介/ 施設見学/ 部活見学']) {
+    assert.equal(isSuspiciousTitle(t), true, t);
+  }
+  // 日付の区切り・1つだけの「/」は数えない
+  for (const ok of ['合同説明会 12/5・12/6', '「さがみ野ひばり祭」に参加（12/1）', '陸・海・空 自衛隊フェア 2026/12/6', '体験搭乗/見学会']) {
+    assert.equal(isSuspiciousTitle(ok), false, ok);
+  }
+});
