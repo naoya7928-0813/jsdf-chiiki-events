@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-04",
   "limit": 30,
   "summary": {
-    "checked": 187,
-    "flagged": 11,
-    "attempted": 6,
-    "corrected": 1,
-    "unverified": 5,
+    "checked": 240,
+    "flagged": 12,
+    "attempted": 8,
+    "corrected": 2,
+    "unverified": 6,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
-    "skippedNotEligible": 5,
+    "skippedNotEligible": 4,
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
@@ -49,16 +49,46 @@
           "to": "筆記(Web)試験は、スマートフォンでの受験が可能です。"
         }
       ]
+    },
+    {
+      "id": "mi-off-20261216-9i16q",
+      "pref": "miyagi",
+      "source": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/8.12.16tome.pdf",
+      "reasons": [
+        "イベント語が無く非イベントの兆候がある"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "自衛隊宮城地方協力本部",
+          "to": "自衛隊説明会"
+        },
+        {
+          "field": "place",
+          "from": "登米地域事務所",
+          "to": "ハローワーク迫 / ハローワーク気仙沼"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "説明会"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "入場無料"
+        },
+        {
+          "field": "notes",
+          "from": null,
+          "to": "二会場同時開催"
+        }
+      ]
     }
   ],
   "skipped": [
     {
-      "id": "to-office-20261128-ofqv0",
-      "pref": "tochigi",
-      "reason": "not_eligible"
-    },
-    {
-      "id": "em-20261129-mlxjy",
+      "id": "em-20270226-5oqvl",
       "pref": "ehime",
       "reason": "not_eligible"
     },

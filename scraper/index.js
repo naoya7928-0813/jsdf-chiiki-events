@@ -52,6 +52,8 @@ const { officeIsJunk, cleanOfficeTitle, cleanOfficePlace, stripTrailingCta, offi
 // 配信スロットに間に合わせる打ち切り（カットオフ）と、実行ごとの開始位置ずらし
 const { resolveDeadline, rotationOffset, keysNeedingCarryOver } = require('../shared/scrapeDeadline.cjs');
 const parserHealth = require('../shared/parserHealth.cjs');
+// イベントIDの引き継ぎ（取得経路・表記ゆれで ID＝個別ページの URL が変わるのを防ぐ）
+const { carryOverEventIds } = require('../shared/eventIdContinuity.cjs');
 // イベント名の品質管理（検証済み修正・整形・junk判定・年ズレ判定・重複統合）。最終出力の防御に使う
 const { applyVerifiedOverrides, cleanEventTitle, cleanEventTitleWithPlace, cleanPlaceText, splitPlaceAddress, cleanTimeText, cleanDeadlineText, isJunkOrStubTitle, isSuspiciousTitle, isStaleDatedEvent, dedupEvents, isArchivableEvent, safeUrl, isNonEventDocument, suspiciousFutureDate, isLikelySameEvent } = require('../shared/titleQuality.cjs');
 const eventRegression = require('../shared/eventRegression.cjs');
@@ -125,7 +127,7 @@ const { parseOita }      = require('./parsers/oita');
 const { parseMiyazaki }  = require('./parsers/miyazaki');
 const { parseKagoshima } = require('./parsers/kagoshima');
 const { parseOkinawa }   = require('./parsers/okinawa');
-const { toHalfWidth, reiwaToAD, reiwaNum, resolveYearByWeekday, HEISEI_BASE, padTwo, isPast, guessCategory, guessTag, calcWeekday, titleHash, absPcoUrl } = require('./parsers/utils');
+const { toHalfWidth, reiwaToAD, reiwaNum, resolveYearByWeekday, HEISEI_BASE, padTwo, isPast, guessCategory, guessTag, calcWeekday, titleHash, absPcoUrl, googleCalendarPageUrl } = require('./parsers/utils');
 
 // ── 設定 ─────────────────────────────────────────────────────
 const OUTPUT_PATH = path.join(__dirname, '../public/data/events.json');
@@ -2357,7 +2359,7 @@ async function fetchHtmlPref(context, prefLabel, url, parserFn) {
     const events = parserFn($);
     console.log(`[${prefLabel}] ${events.length} 件取得 (Playwright)`);
     assertParseHealthy(prefLabel, $, events);
-    return events;
+    return markSourcePage(events, url);
   } catch (err) {
     console.warn(`[${prefLabel}] Playwright 失敗: ${err.message} → fetch にフォールバック`);
   } finally {
@@ -2378,6 +2380,18 @@ async function fetchHtmlPref(context, prefLabel, url, parserFn) {
   const events = parserFn($);
   console.log(`[${prefLabel}] ${events.length} 件取得 (fetch fallback)`);
   assertParseHealthy(prefLabel, $, events);
+  return markSourcePage(events, url);
+}
+
+/**
+ * 個別のリンクが無いイベントに、そのイベントを読み取ったページ（取得元）の URL を source_page として残す（2026-11-27）。
+ * writeOutput が「url が空のときだけ」url に入れる。url に直接入れないのは、取得後に ev.url を詳細ページとして
+ * 開きに行く地本（愛知）があり、一覧ページを詳細として読んでしまうため。
+ * 公式URLが無いと個別ページが検索対象外（noindex）・Event 構造化データの対象外になり、正規のイベントが検索に出なかった。
+ */
+function markSourcePage(events, url) {
+  if (!Array.isArray(events) || !/^https?:\/\//.test(String(url || ''))) return events;
+  for (const ev of events) if (ev && !ev.url && !ev.source_page) ev.source_page = url;
   return events;
 }
 
@@ -2584,6 +2598,10 @@ async function fetchAkita() {
     fetchIcal(URLS.akita_ical2),
   ]);
   const events = parseAkita(ics1, ics2);
+  // 取得元はそのイベントを載せていたカレンダーの公開ページ（読めたカレンダーだけ。2つ目は 2026-11 時点で非公開）
+  const fromCal1 = new Set(parseAkita(ics1).map(e => e.id));
+  markSourcePage(events.filter(e => fromCal1.has(e.id)), googleCalendarPageUrl(URLS.akita_ical1));
+  if (ics2) markSourcePage(events.filter(e => !fromCal1.has(e.id)), googleCalendarPageUrl(URLS.akita_ical2));
   console.log(`[秋田] ${events.length} 件取得 (iCal)`);
   return events;
 }
@@ -2604,7 +2622,8 @@ async function fetchNagano() {
   const icsText = await res.text();
   const events  = parseNagano(icsText);
   console.log(`[長野] ${events.length} 件取得 (iCal)`);
-  return events;
+  // 取得元は長野地本の公開 Google カレンダーのページ
+  return markSourcePage(events, googleCalendarPageUrl(URLS.nagano));
 }
 
 /**
@@ -3623,6 +3642,9 @@ function makeOfficeEvent({ meta, parsed, title, place, url, notes, sourceType, t
     ageRequirement,
     deadline,
     source_type:    sourceType,
+    // 取得経路の印。ID は前回のものを引き継ぐことがある（shared/eventIdContinuity.cjs）ため、
+    // 経路の判定に ID の接頭辞（-off-/-office-）を使わない
+    source_path:    'office',
   };
 }
 
@@ -4040,6 +4062,7 @@ async function scrapeOfficeAssets(withFreshContext, cutoff) {
             ageRequirement: safeStr(ocr.ageRequirement) || null,
             deadline:       safeStr(ocr.deadline)       || null,
             source_type:    'office_ocr',
+            source_path:    'hq_flyer', // 地本HQのチラシ探索由来（前回データ維持の判定に使う）
           });
           foundAtLeastOne = true;
           console.log(`    ✓ ${parsed.dateStr} ${title.slice(0, 30)}`);
@@ -4380,7 +4403,7 @@ async function main() {
   // 前回の office イベント（office_notice除く）は、その情報源（ページ/チラシURL）を
   // 今回読み直した場合に限って最新の巡回結果に置き換え、読み直せなかったものは維持する
   // （「巡回された回だけイベントが現れる」ちらつき・途中打ち切りによる消失を防ぐ）。
-  // 例外: HQ探索由来のチラシ（id に -off- を含む office_ocr）は、その地本のHQを探索した回は
+  // 例外: HQ探索由来のチラシ（source_path: 'hq_flyer' の office_ocr。印の無い古いデータは id の -off-）は、その地本のHQを探索した回は
   // 最新の探索結果を正とする（掲載から外れたチラシはページを読んでも URL が出てこないため）。
   // 過去日付・不正タイトルは writeOutput の最終フィルタで除外される。
   {
@@ -4393,7 +4416,10 @@ async function main() {
         if (!st.startsWith('office_') || st === 'office_notice') continue;
         if (!e.date || !e.id || officeIds.has(e.id)) continue;
         if (wasRevisited(e.url)) continue; // 今回読み直した情報源 → 最新の巡回結果が正
-        const hqFlyer = st === 'office_ocr' && String(e.id).includes('-off-');
+        // 取得経路の印（source_path）で判定する。ID は前回のものを引き継ぐことがあり接頭辞では決められない。
+        // 印の無い古いデータだけ従来どおり ID の -off- で判定する
+        const hqFlyer = st === 'office_ocr'
+          && (e.source_path ? e.source_path === 'hq_flyer' : String(e.id).includes('-off-'));
         if (hqFlyer && hqExploredPrefs.has(key)) continue;
         officeEvents.push(e);
         officeIds.add(e.id);
@@ -4733,8 +4759,10 @@ async function writeOutput(data, timeCutoff = null) {
         address:  address || fixed.address || '',
         time:     cleanTimeText(fixed.time),
         deadline: cleanDeadlineText(fixed.deadline) || null,
-        // http(s) 以外の URL は公開データに載せない（javascript: 等の混入防止）
-        url:      safeUrl(fixed.url),
+        // http(s) 以外の URL は公開データに載せない（javascript: 等の混入防止）。
+        // 個別のリンクが無いときは、イベントを読み取った取得元ページ（markSourcePage）を公式の掲載ページとする
+        url:      safeUrl(fixed.url) || safeUrl(fixed.source_page),
+        source_page: undefined, // 内部用（公開データに出さない）
         imageUrl: safeUrl(fixed.imageUrl) || undefined,
       };
     });
@@ -4786,6 +4814,18 @@ async function writeOutput(data, timeCutoff = null) {
     });
   }
   if (removedCount > 0) console.log(`[フィルタ] 過去イベント ${removedCount} 件を削除`);
+
+  // ── イベントIDの引き継ぎ ── shared/eventIdContinuity.cjs ─────────────────
+  // 取得経路（-off-/-office-）やタイトルの読み方の違いで同じイベントの ID が変わると、個別ページの URL が変わり
+  // 旧 URL が 404 になる（お気に入り・運営の上書き・閲覧数も切れる）。前回公開していた同じイベントと
+  // 1対1で確かめられたときだけ前回の ID を使い続ける。前回値の保護・status・firstSeen が ID で前回を引くため、その前に行う
+  {
+    const idChanges = carryOverEventIds(prevData, data);
+    if (idChanges.length) {
+      console.log(`[ID] 前回と同じイベントの ID を ${idChanges.length} 件引き継ぎました（URL を変えない）`);
+      for (const c of idChanges.slice(0, 40)) console.log(`  - [${c.pref}] ${c.date} ${c.title}: ${c.from} → ${c.to}`);
+    }
+  }
 
   // ── 前回値の保護（非退行）── shared/eventRegression.cjs ─────────────────
   // 原則: 取れなかった ≠ 公式が消した。整形・除外・検疫・重複統合の後、status 導出の前に行う
@@ -4884,7 +4924,7 @@ async function writeOutput(data, timeCutoff = null) {
     for (const e of prevData[k]) {
       if (!e || !e.id) continue;
       if (e.status) prevStatusById.set(e.id, e.status);
-      if (e.statusEvidence || e.statusConfidence) prevStatusMetaById.set(e.id, { evidence: e.statusEvidence, confidence: e.statusConfidence });
+      if (e.statusEvidence || e.statusConfidence) prevStatusMetaById.set(e.id, { evidence: e.statusEvidence, confidence: e.statusConfidence, reason: e.statusReason });
       if (/^\d{4}-\d{2}-\d{2}$/.test(String(e.firstSeen ?? ''))) prevFirstSeenById.set(e.id, e.firstSeen);
     }
   }
@@ -4910,7 +4950,10 @@ async function writeOutput(data, timeCutoff = null) {
       // 機械判定可能な締切日（原文 deadline は保持）
       if (derived.deadlineDate) { ev.deadlineDate = derived.deadlineDate; deadlineDateCount++; }
       // 前回状態との統合（cancelled/closed は復活させない）
-      const merged = eventStatus.mergeStatus(prevStatusById.get(ev.id) || '', derived);
+      // 前回の判定理由・根拠も渡す（誤判定だった受付終了を、規則を直した後まで引き継がないため）
+      const prevMeta = prevStatusMetaById.get(ev.id) || {};
+      const merged = eventStatus.mergeStatus(prevStatusById.get(ev.id) || '', derived,
+        { prevReason: prevMeta.reason, prevEvidence: prevMeta.evidence });
       if (merged.status === 'closed' || merged.status === 'cancelled') {
         ev.status = merged.status;
         ev.statusReason = merged.statusReason || derived.statusReason || '';

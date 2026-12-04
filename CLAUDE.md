@@ -257,7 +257,7 @@ LLM（段1・段3）とイベント名の整形（`cleanEventTitle`）が**同�
 | `branch` | — | `['ground'\|'maritime'\|'air']` | 陸海空の種別（下記）。**手動入力のみ保存**。スクレイプ品は持たず表示側で推定。 |
 | `ageRequirement` | — | 対象（下記） | 「対象」欄。 |
 | `deadline` | — | `M月D日（曜）` | 申込締切（例 `7月10日（金）`）。 |
-| `url` | — | URL | 公式ページ/チラシ。 |
+| `url` | — | URL | 公式ページ/チラシ。個別のリンクが無いときは取得元ページ（内部用 `source_page`。公開データには出さない）。 |
 | `notes` | — | 文字列 | 備考。 |
 | `weekday`/`endWeekday` | 自動 | 曜日漢字 | 日付から `calcWeekday()` で自動。 |
 | `source_type` | 自動 | `office_html`/`office_ocr`/`office_notice` 等 | 取得経路。 |
@@ -396,6 +396,10 @@ LLM（段1・段3）とイベント名の整形（`cleanEventTitle`）が**同�
 1. イベントの `url` / `imageUrl` からチラシを取得（画像はそのまま、PDFは `pdf-parse` v2 の `PDFParse#getScreenshot({first:1})` でPNG化）
 2. 画像を目視し、登録データ（タイトル・日付・年号・場所・複数日開催）と突き合わせる
 3. 典型的なOCR誤り: 脱字（「てんりゅう」→「てんゆう」）、チラシ最上部の部隊名だけ拾う（「海上自衛隊」のみ等）、名称後半の欠落、ファイル名からの場所誤推定、複数日開催の終了日漏れ
+4. ⚠️ **茨城地本のイベントは、防衛省など公式の情報だけを根拠に取得・修正する**（会場・報道・まとめサイト等の第三者のサイトを根拠にしない。
+   2026-11-27 運営の指示）。地本ページが Cloudflare の確認画面で読めないときも回避せず、防衛省の他のページ（募集案内所のチラシ等）との突き合わせで直す。
+   茨城のパーサーは「12月19日（日）」のように**今年のその日がまだ先なのに曜日だけ翌年に合う**ときは、曜日の書き間違いとして今年にする
+   （2026-12-19 は土曜。2027-12-19 と読んでいた。同じ演奏会の募集案内所のチラシは 2026-12-19。`scraper/parsers/ibaraki.js`）
 
 ### ⚠️ events.json の直接修正は再発する（必ずオーバーライドに登録）
 OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続けるため、**events.json を直接修正しても次のスクレイプで同じ誤りが再生成される**（2026-06-12に実際に再発）。チラシ照合で確定した修正は `shared/titleQuality.cjs` の **`VERIFIED_OVERRIDES`** に登録すること（URLの固有部分＋必要なら日付でマッチ → writeOutput が毎回適用）。同じPDF URLを複数イベントが誤共有することがあるため、タイトル書き換えは日付スコープを推奨。
@@ -445,6 +449,8 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
   決めた日付の曜日が食い違う＝年の取り違え）で除外する。「受付は終了しました」「お待ちしております」は告知なので除外しない
 - **採用試験の日程**（「防衛医科大学校学生採用第1次試験」）も `shared/examResult.cjs` で除外（試験の説明会・対策講座は残す）。
   **サイト内リンクの文言**（「自衛官募集ホームページ <自衛官募集X」。2027-01-28 として17地本に掲載されていた）は `isJunkOrStubTitle`
+- **資料の種類だけのタイトル**（「リーフレット」「パンフレット」）は `isJunkOrStubTitle`、**採用案内の資料**（URL の `saiyouanai`）は
+  `isNonEventDocument`（2026-11-27。東京「リーフレット」が採用案内PDFの最終合格発表日 2027-01-28 で公開され、Event 構造化データまで出ていた。一次ソースで確認）
 - **予備自衛官補の招集教育訓練日程**（`isNonEventDocument`）・**隊員の募集告知**（「（任期制自衛官）】募集」「一般曹候補生募集」。
   参加者募集のイベントは残す）も非イベント
 - **旧OCRの読み違い**（中国語モデルが日本語にもある別の字へ誤読: 自衛隧・陵上自衛・合和8年・予偏・搭秉）は簡体字ではないため
@@ -477,6 +483,9 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
   - `status`: `published`（開催予定）/ `closed`（受付終了）/ `cancelled`（中止）/ `postponed`（延期）/ `draft`（手動のみ）
   - `changes[]`: `{id, type, reason, before, after, public, notify, evidence, confirmed, at, by, notifiedAt?}`（新しい順・最大30件）
   - 「日時変更」は開催状況ではない（新しい日時で開催予定のまま）。種別ごとに連動する status は `CHANGE_TYPES` が唯一の出どころ
+- 受付終了の自動判定（`detectClosedText`）は「定員になり次第受付終了」「なくなり次第終了」のような**予告を終了にしない**（2026-11-27 修正）。
+  closed は前回状態を引き継ぐ（`mergeStatus`）が、前回の理由が「受付終了告知」で、その根拠の文（`statusEvidence`）を今の規則で判定し直すと
+  終了でないときは引き継がない（規則を直せば誤判定も直る。2026-11-27 愛知「公務員合同説明会」: 申込フォームは受付中だった）。締切日経過は従来どおり引き継ぐ
 - ⚠️ **`postponed` は運営の登録でのみ付く**。自動判定（`deriveStatus`）は延期を出さない（「延期の場合あり」等で延期扱いにしない）。
   中止も確定語だけで判定し、根拠（`statusEvidence`＝本文の抜き出し）と確信度（`statusConfidence`）を events.json に残す。
   運営画面で根拠を確認し、誤りなら「開催予定に戻す」を登録する
@@ -494,7 +503,8 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
   プライバシーポリシーに記載済み（`LEGAL_VERSION` 2026-10-13）
 - 構造化データ: 中止は `EventCancelled`、延期は `EventPostponed`（`scripts/generate-events-html.mjs`）
 - 既知の制約: 自動収集イベントの ID はタイトル・日付から作るため、地本サイト側で名称・日付が変わると ID が変わり、
-  旧 ID の上書き（中止設定等）は表示されなくなる（運営画面で新しいイベントに登録し直す）
+  旧 ID の上書き（中止設定等）は表示されなくなる（運営画面で新しいイベントに登録し直す）。
+  取得経路の違い・表記ゆれだけなら前回の ID を引き継ぐ（`shared/eventIdContinuity.cjs`）
 
 ## イベント別 FAQ・参加準備ガイド（2026-10-13 導入）
 
@@ -754,6 +764,7 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
 | イベント個別ページ・Event 構造化データ・今週末の範囲・関連イベント | `shared/eventPage.cjs` | `middleware.js`／`scripts/generate-events-html.mjs`／`FilterBar.jsx`／`DetailScreen.jsx` |
 | 現在地からの距離・会場座標の採否 | `shared/eventDistance.cjs` | `ListScreen.jsx` |
 | 新着通知の地域・種目の絞り込み | `shared/pushFilter.cjs` | `/api/subscribe`／`/api/notify`／`SettingsScreen.jsx` |
+| 自動収集イベントの ID の引き継ぎ（URL を変えない） | `shared/eventIdContinuity.cjs` | `scraper/index.js`（writeOutput） |
 | 照合済み追加イベントの検査・合流 | `shared/verifiedEvents.cjs`（データは `data/verified-events.json`） | `scraper/index.js` |
 | 申込の受付状況（申込受付中・締切間近） | `shared/eventStatus.cjs` の `applicationState` | `FilterBar.jsx`／`ListScreen.jsx` |
 | 管理APIの対象イベントの所属解決 | `api/_eventScope.js` | `/api/admin/overrides`／`/api/admin/event-changes` ほか |
@@ -1008,14 +1019,38 @@ URL は従来どおり。`middleware.js`（Edge）が `index.html` に **title�
 JS なしでも読める本文**を差し込む。中身は **`shared/eventPage.cjs` が唯一の出どころ**（`shared/eventPage.test.cjs`）。
 - 本文（`<main id="ssr-event">`）は同意画面の間は残し、アプリ本体を描画した時点で `App.jsx` が外す（同じ情報を詳細画面が出す。
   詳細画面の「関連するイベント」「最終確認」も同じ関数 `relatedEvents` を使う）。検索エンジン向けだけの隠し本文にしないこと
-- 公開データに無い ID は **404**（`manual-*` は Redis にあるので SPA に任せる）。events.json が取れないときは判断せず素通し
+- 公開データに無い ID は **404**。`manual-*` は `/api/manual-events` を最後まで読めた（応答の `complete: true`）のに無いときだけ 404
+  （削除済み・下書き。CDN の遅れに合わせて404のキャッシュは60秒）。読めなかったとき・events.json が取れないときは判断せず素通し
+  （以前は `manual-*` を常に素通しし、削除済みの URL が 200＋index のソフト404になっていた。2026-11-27）
+- ⚠️ **自動収集イベントの ID は前回のものを引き継ぐ**（`shared/eventIdContinuity.cjs`。2026-11-27）。取得経路（HQチラシ探索 `-off-`／
+  募集案内所巡回 `-office-`）やタイトルの読み方で同じイベントの ID が回ごとに入れ替わり、sitemap に載せた URL が次の回に404になっていた
+  （Search Console「見つかりませんでした（404）」の主因。履歴35回で未終了イベントの ID 消失 38件→10件）。同じ地本・同じ開催日・
+  同名（8文字以上の包含も可）・会場が矛盾しない・開始時刻が矛盾しない（両方書かれていて違えば別の回）・1対1 のときだけ引き継ぐ。経路の判定は ID の接頭辞ではなく `source_path`（`hq_flyer`/`office`）で行う
 - **検索対象（index）**: 品質判定（`isEligibleForStructuredEvent`）を通り、終了前・公式URLあり・ファイル名の日付と開催日が9か月以上ずれていない
-  （`hasDateStampConflict`。過年度資料・誤読対策）。それ以外は `noindex, follow`。sitemap には index のものだけ載せる
+  （`hasDateStampConflict`。過年度資料・誤読対策）・300日以上先なら題名かURLにその年の記載がある（`isUnverifiedFarFuture`。2026-11 茨城で
+  同じ演奏会が 2026-12-19 と 2027-12-19 の2件あった）。それ以外は `noindex, follow`
+- **sitemap** には index のもののうち**今日で終わらないもの**だけ載せる（`isSitemapEvent`。今日で終わるものは日付が変わると noindex になり、
+  次に作り直すまで「sitemap にあるのに noindex」になっていた。実測で毎回1〜9件）
+- **公式URL（`url`）が無いイベント**は、スクレイパーがイベントを読み取ったページ（`fetchHtmlPref` の取得先）を `source_page` に残し、
+  writeOutput が url が空のときだけ url にする（`markSourcePage`。2026-11-27）。⚠️ 取得直後に `ev.url` へ入れないこと（愛知は ev.url を詳細ページとして開く）。
+  長野・秋田（Google カレンダーの公開 iCal）は、そのカレンダーの公開ページ（`googleCalendarPageUrl`＝`calendar.google.com/calendar/embed?src=…`）を取得元にする。
+  秋田は2つのカレンダーのうち実際にイベントを載せていた方（2つ目は 2026-11 時点で iCal 404・公開ページ 401 の非公開）。募集案内所巡回は対象外
+- ID の引き継ぎ導入前に入れ替わって消えた旧URLのうち、同じイベントと確認できた2件は middleware が今のURLへ 301（`LEGACY_EVENT_ID_ALIASES`。
+  転送先が公開データから外れれば 404）。新しい入れ替わりは ID の引き継ぎが防ぐので、ここへは足さない
 - **Event 構造化データ**は index の条件＋会場名が実在（掲載元の案内所名の代用でない）＋**開催地の都道府県が決まる**ときだけ。
   開催地は 住所欄 → 既知の駐屯地・基地（`src/data/jsdfFacilities.js`）→ 座標の検索結果 の順。⚠️ 地本の担当県で埋めない
   （座標の「会場名」検索は地本の県名を前置しているため、会場名に別の県名・「県の」断片があるときは使わない）
-- ⚠️ **推測で出さない**: 料金は「入場無料・参加無料」等と書かれているときだけ `price: 0`（無ければ `offers` を出さない）。
-  `availability`・`validFrom`・`organizer`・`performer`・`image` は出さない（地本は本文で「掲載元」と書く）
+- ⚠️ **推測で出さない**（すべて資料に書かれた値だけ。Search Console の推奨項目の警告（重大ではない）はこの方針で残る）:
+  - `offers`: 「入場無料・参加無料」等なら `price: 0`、「参加料500円」のように料金の項目名と金額があり文中の金額が1種類だけなら
+    その金額（`explicitPaidPrice`）。無料と有料が両方読める・金額が複数（大人/子ども・前売/当日）なら出さない。
+    `offers.url` は出さない（Google は「チケットを購入できるページ」を求めるが、地本の告知ページはそれに当たらない）。
+    `availability`（受付状況）も出さない（受付終了の自動判定は「定員になり次第受付終了」を終了と誤判定した実例がある。2026-11-27）。`validFrom` も出さない
+  - `organizer`: 資料に「○○主催」「主催：○○」と明記され、名前が組織名の形で1つだけのとき（`explicitOrganizer`）。掲載元の地本・案内所で代用しない
+  - `performer`: **イベント名に特定できる音楽隊名**があり、題名が演奏・公演を示すときだけ（`explicitPerformers`。「第10音楽隊見学ツアー」・
+    「自衛隊音楽隊」のような総称・備考・種目からは出さない）
+  - `image`: 出さない。チラシは権利を確認できず、自動生成の OGP（文字だけのカード・1200×630）はイベントを表す画像でなく推奨の縦横比とも合わない。
+    出すなら運営が登録した権利確認済みの画像（`shared/eventImages.cjs`）を公開画面に表示し始めてから（`EVENT_IMAGES_ENABLED`・画像配信API・幅720px以上）
+  - 2026-11-27 時点、organizer・performer・有料料金の候補は公式URLが無く noindex のイベントにしか無かった（取得元URLの補完で次回から対象になる）
 - ⚠️ **一覧ページ（events.html・県別・種目別）には Event を置かない**（1イベント1ページ。テストが検出する）。一覧のイベント名は個別ページへ内部リンク
 - sitemap の `lastmod` は「中身が変わった日」。一覧ページはページごとの中身の要約を `data/seo-lastmod.json`（scrape.yml がコミット）に残し、
   変わったときだけ日付を進める。個別ページは `eventLastmod`（初回掲載・照合・開催状況の更新・変更登録の最新日）。changefreq/priority は出さない
