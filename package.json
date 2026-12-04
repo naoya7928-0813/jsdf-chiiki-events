@@ -19,7 +19,6 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/og": "^0.11.1",
     "@vercel/speed-insights": "^2.0.0",
-    "dotenv": "^17.4.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "web-push": "^3.6.7",
@@ -30,14 +29,13 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "openai": "^6.39.0",
     "sharp": "^0.35.5",
     "vite": "^6.3.2",
     "vite-plugin-pwa": "^0.21.1"
   },
   "overrides": {
     "sharp": "^0.35.5",
-    "glob": "^14.0.2",
-    "minimatch": "^11.0.1"
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10"
   }
 }
