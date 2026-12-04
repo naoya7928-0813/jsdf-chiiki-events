@@ -10,7 +10,7 @@ import { useBreakpoint, LayoutModeContext, isPhoneSized } from './hooks/useBreak
 import { applyOrientationPreference } from './utils/orientation';
 import { consentStateFor, loadAcceptedLegalVersion } from './constants/legal';
 import { foregroundOnDark } from '../shared/brandColors.cjs';
-import { eventTitleTag } from '../shared/eventPage.cjs';
+import { eventTitleTag, hasSameTitleSameDay } from '../shared/eventPage.cjs';
 import { HOME_TITLE } from '../shared/siteMeta.cjs';
 // PWA（ホーム画面アプリ）の配色・manifest・アイコンは shared/pwaTheme.cjs が唯一の出どころ
 import { themeColorFor, manifestPathFor, appleTouchIconFor, splashColorFor } from '../shared/pwaTheme.cjs';
@@ -465,7 +465,8 @@ export default function App({ operator = false }) {
     const showingDetail = screen === 'detail' || (isWide && screen === 'list' && detailEvent);
     if (showingDetail && detailEvent?.title) {
       const d = detailEvent;
-      const dup = Array.isArray(events) && events.some(e => e && e.id !== d.id && e.pref === d.pref && e.date === d.date && e.title === d.title);
+      // events は都道府県キーのオブジェクト。サーバー（middleware.js）と同じ判定関数を使う
+      const dup = hasSameTitleSameDay(events, d, d.pref);
       document.title = eventTitleTag(d, d.pref, { distinguishPlace: dup });
     } else {
       document.title = HOME_TITLE;

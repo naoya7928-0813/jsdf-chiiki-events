@@ -29,3 +29,11 @@ test('タイトルは検索結果で切れにくい長さ・【非公式】入�
   assert.ok(HOME_TITLE.includes('【非公式】'));
   assert.ok(HOME_DESCRIPTION.length <= 120, HOME_DESCRIPTION.length);
 });
+
+// App.jsx の events は都道府県キーのオブジェクト。配列として扱うと同日同名の判定が常に false になり、
+// 描画後のタイトルがサーバーの「会場で区別したタイトル」を上書きしていた（PR #122 のレビューで指摘）
+test('App.jsx の詳細タイトルはサーバーと同じ hasSameTitleSameDay で同日同名を判定する', () => {
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/App.jsx'), 'utf8');
+  assert.match(app, /hasSameTitleSameDay\(events,\s*d,\s*d\.pref\)/);
+  assert.doesNotMatch(app, /Array\.isArray\(events\)\s*&&\s*events\.some/);
+});
