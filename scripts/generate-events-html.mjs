@@ -428,10 +428,31 @@ for (const [prefKey, prefLabel] of Object.entries(PREF_LABELS)) {
   const prefJsonLd = jsonLdSafe(schemas);
 
   const officeCount = (officesByPref[prefKey] || []).length;
-  const officeNote = officeCount > 0 ? `県内の募集案内所・地域事務所 ${officeCount} か所の連絡先も掲載。` : '';
-  const countNote = hasEvents
-    ? `説明会・体験イベント・駐屯地一般公開・記念行事など ${events.length} 件を掲載。${officeNote}`
-    : `説明会・体験イベント・駐屯地一般公開・記念行事などの情報を掲載。${officeNote}`;
+  const officeNote = officeCount > 0 ? `管内の募集案内所・地域事務所 ${officeCount} か所の連絡先も掲載。` : '';
+  // 検索結果の見出し・説明文（2026-12-05）: 検索される語（○○の自衛隊イベント）を先頭に、件数と年月で鮮度を示す。
+  // 件数は開催前（終了済みを除く）だけを数える。説明文は直近のイベント名を入れてページごとに違う文にする
+  const upcoming = events.filter(ev => !isEnded(ev, today));
+  const ym = `${today.slice(0, 4)}年${Number(today.slice(5, 7))}月`;
+  const next = upcoming[0];
+  const nextNote = next ? `直近は${jaMd(next.date)}「${next.title.length > 24 ? `${next.title.slice(0, 23)}…` : next.title}」。` : '';
+  const pageTitle = upcoming.length
+    ? `${prefLabel}の自衛隊イベント${upcoming.length}件（${ym}）｜${prefLabel}地本の説明会・記念行事【非公式】`
+    : `${prefLabel}の自衛隊イベント情報（${ym}）｜${prefLabel}地本の説明会・募集案内所【非公式】`;
+  const pageDesc = upcoming.length
+    ? `${prefLabel}地本（自衛隊${prefLabel}地方協力本部）が公開する説明会・一般公開・記念行事など開催予定${upcoming.length}件。${nextNote}${officeNote}${updatedAt}更新の非公式まとめです。`
+    : `${prefLabel}地本（自衛隊${prefLabel}地方協力本部）の説明会・一般公開・記念行事の情報。現在掲載中の開催予定はありません。${officeNote}近隣の地本の開催予定も掲載。${updatedAt}更新の非公式まとめです。`;
+
+  // 開催予定が無い県は、同じ地方の他県の開催予定を載せる（行き止まりの薄いページにしない）
+  const region = REGION_OF[prefKey];
+  const nearby = !upcoming.length && region
+    ? allEvents.filter(ev => ev.prefKey !== prefKey && !isEnded(ev, today) && ldEligible(ev) && region.prefectures.some(p => p.id === ev.prefKey)).slice(0, 8)
+    : [];
+  const nearbyBlock = nearby.length
+    ? `  <h2>${esc(region.label)}地方のほかの地本の開催予定</h2>
+  <ul>
+    ${nearby.map(ev => `<li><time datetime="${esc(ev.date)}">${esc(jaMd(ev.date))}</time> ／ ${esc(ev.prefLabel)}地本 ／ ${linkable(ev) ? `<a href="${esc(eventPath(ev))}">${esc(ev.title)}</a>` : esc(ev.title)}${ev.place ? ` ／ 会場：${esc(ev.place)}` : ''}</li>`).join('\n    ')}
+  </ul>`
+    : '';
 
   const eventBlock = hasEvents
     ? `  <p class="meta">最終更新：${esc(updatedAt)}　／　${events.length} 件掲載</p>
@@ -447,20 +468,20 @@ for (const [prefKey, prefLabel] of Object.entries(PREF_LABELS)) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(prefLabel)}の自衛隊イベント情報 | ${esc(prefLabel)}地方協力本部（地本）説明会・記念行事【非公式まとめ】</title>
-  <meta name="description" content="${esc(prefLabel)}地方協力本部（${esc(prefLabel)}地本）が公開する自衛隊イベント情報。${countNote}（${esc(updatedAt)} 更新）。陸・海・空自衛隊の説明会・採用イベント・駐屯地／基地の一般公開・体験搭乗を非公式にまとめています。" />
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(pageDesc)}" />
   <meta name="keywords" content="${esc(prefLabel)} 自衛隊 イベント,自衛隊 説明会 ${esc(prefLabel)},${esc(prefLabel)}地方協力本部,${esc(prefLabel)}地本,駐屯地 一般公開 ${esc(prefLabel)},記念行事,体験搭乗,自衛官募集 ${esc(prefLabel)}" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="${SITE_URL}/events/${prefKey}.html" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-  <meta property="og:title" content="${esc(prefLabel)}の自衛隊イベント情報【非公式まとめ】" />
-  <meta property="og:description" content="${esc(prefLabel)}地方協力本部の自衛隊イベント情報。開催日・会場・カテゴリを掲載。" />
+  <meta property="og:title" content="${esc(pageTitle)}" />
+  <meta property="og:description" content="${esc(pageDesc)}" />
   <meta property="og:url" content="${SITE_URL}/events/${prefKey}.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="${SITE_URL}/icons/icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="${esc(prefLabel)}の自衛隊イベント情報【非公式まとめ】" />
-  <meta name="twitter:description" content="${esc(prefLabel)}地方協力本部の自衛隊イベント情報。" />
+  <meta name="twitter:title" content="${esc(pageTitle)}" />
+  <meta name="twitter:description" content="${esc(pageDesc)}" />
   <meta name="twitter:image" content="${SITE_URL}/icons/icon-512.png" />
   <script type="application/ld+json">
 ${prefJsonLd}
@@ -488,6 +509,7 @@ ${prefJsonLd}
 ${prefEvergreen(prefLabel)}
   <h2>${esc(prefLabel)}の開催予定・最新イベント</h2>
 ${eventBlock}
+${nearbyBlock}
 ${officeSection(prefKey, prefLabel)}
   ${regionNav(prefKey)}
   <section class="natidx" style="margin-top:2.5em">
