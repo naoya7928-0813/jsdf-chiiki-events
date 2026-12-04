@@ -58,7 +58,13 @@ function parseNagasaki($) {
       const timeM    = infoText.match(/時間[／/]([^場\n]+)/);
       const placeM   = infoText.match(/場所[／/]([^\n]+)/);
       const time     = timeM  ? timeM[1].trim().substring(0, 30)  : '';
-      const place    = placeM ? placeM[1].trim().substring(0, 60) : '';
+      // 場所の欄の末尾に申込の要否が続くことがある（「出島メッセ長崎2F コンベンションホール事前申し込み不要」）。
+      // 会場名と申込の要否を分け、申込の要否は備考へ、必要なら要予約のタグにする（2026-12-05）
+      const placeRaw = placeM ? placeM[1].trim() : '';
+      const applyAt  = placeRaw.search(/(?:事前)?申し?込み?(?:は|が)?(?:不要|必要|制)/);
+      const place    = (applyAt > 0 ? placeRaw.slice(0, applyAt) : placeRaw).trim().substring(0, 60);
+      const applyNote = applyAt > 0 ? placeRaw.slice(applyAt).trim().substring(0, 40) : '';
+      const needsApply = /必要|制/.test(applyNote);
 
       events.push({
         id:             `ng-${dateStr.replace(/-/g, '')}-${titleHash(dateStr, title.substring(0, 60))}`,
@@ -70,9 +76,9 @@ function parseNagasaki($) {
         address:        '',
         time,
         category:       guessCategory(title),
-        tag:            guessTag(title),
+        tag:            needsApply ? '要予約' : guessTag(title),
         url:            URL_NAGASAKI,
-        notes:          null,
+        notes:          applyNote || null,
         ageRequirement: null,
         deadline:       null,
         imageUrl:       '',

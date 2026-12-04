@@ -895,3 +895,13 @@ test('非イベント: 資料の種類だけのタイトル・採用案内の資
   // 正式タイトルにイベント語があれば救済（採用説明会のチラシ名がたまたま saiyouannai でも消さない）
   assert.strictEqual(tq.isNonEventDocument({ title: '採用説明会', url: 'https://www.mod.go.jp/pco/x/saiyouannai.pdf' }), false);
 });
+
+test('isSuspiciousTitle: OCR の文字化け（英字＋小さいカナ）と区画番号付きの会場行を検疫（2026-12-05）', () => {
+  assert.equal(isSuspiciousTitle('列スマスキッズJェスク2026'), true);
+  assert.equal(isSuspiciousTitle('ヤクルトグリーンアリーナ南側駐車場 3・1'), true);
+  // 正規のタイトルは通す（英字＋普通のカナ・英字を含むイベント名・駐車場を含むイベント名）
+  for (const ok of ['Tシャツ配布イベント', 'eスポーツ体験会', 'NAGASAKIしごとみらい博2026', 'クリスマスキッズフェスタ',
+    'JASDF航空祭', '駐車場で車両展示（自衛隊車両の展示）', 'こどもシゴト博2026in長崎']) {
+    assert.equal(isSuspiciousTitle(ok), false, ok);
+  }
+});

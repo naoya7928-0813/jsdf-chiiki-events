@@ -25,10 +25,13 @@ test('assessParseResult: 今日以降の日付が2件以上あるのに0件な�
   assert.equal(assessParseResult({ text: '令和８年９月２６日のみ', eventCount: 0, today: '2026-09-23' }).ok, true); // 1件は判定しない
 });
 
-test('パーサー失敗の疑いがあったページは HTML を残してから失敗にする（構造変更への追従用）', () => {
+let scraperDepsInstalled = false;
+try { require.resolve('cheerio', { paths: [require('node:path').join(__dirname, '../scraper')] }); scraperDepsInstalled = true; } catch { /* 未インストール */ }
+
+test('パーサー失敗の疑いがあったページは HTML を残してから失敗にする（構造変更への追従用）', { skip: scraperDepsInstalled ? false : 'scraper の依存が未インストール' }, () => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const cheerio = require('../scraper/node_modules/cheerio');
+  const cheerio = require(require.resolve('cheerio', { paths: [path.join(__dirname, '../scraper')] }));
   const { assertParseHealthy, PARSER_FAILURE_DIR } = require('../scraper/index.js');
   const file = path.join(PARSER_FAILURE_DIR, 'テスト県.html');
   fs.rmSync(file, { force: true });

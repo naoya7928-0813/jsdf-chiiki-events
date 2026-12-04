@@ -453,6 +453,9 @@ function isSuspiciousTitle(title) {
   if (!title) return false; // 空は isJunkOrStubTitle 側で除外済み
   const t = toHalfAlnum(String(title).trim());
   if (APPROVED_TITLES.some(p => t.includes(p))) return false;
+  // OCR の文字化け（英字の直後に小さいカナ。「列スマスキッズJェスク2026」＝クリスマスキッズフェスタの誤読）。
+  // 日本語の表記では起きない並びなので、イベント語の有無より先に判定する（2026-12-05 追加）
+  if (/[A-Za-z][ァィゥェォャュョヮ]/.test(t)) return true;
   if (EVENT_KEYWORD_RE.test(t)) return false;
   // ラベル語で終わる（表の見出し・案内欄がタイトル化。「乗艦受付時刻」等）
   if (/(?:時刻|時間|方法|要領|一覧|概要|案内図|地図|アクセス|住所|連絡先|電話番号|料金|定員|持ち物|注意事項|受付|申込先|問合せ)$/.test(t)) return true;
@@ -471,7 +474,8 @@ function isSuspiciousTitle(title) {
   if (/公式$/.test(t)) return true;
   // 会場名で終わる（チラシの会場行がタイトル化。「イーストピアみやこ 2階 多目的ホール」等。
   // イベント語を含むタイトルは冒頭の EVENT_KEYWORD_RE で素通しされるため誤検疫しない）
-  if (/(?:ホール|センター|プラザ|会館|体育館|アリーナ|ターミナル|グラウンド|広場|岸壁|埠頭)$/.test(t)) return true;
+  // 末尾の区画番号（「…南側駐車場 3・1」）も会場行の一部として扱う
+  if (/(?:ホール|センター|プラザ|会館|体育館|アリーナ|ターミナル|グラウンド|広場|岸壁|埠頭|駐車場)(?:\s*[\d・.\-－]+)?$/.test(t)) return true;
   return false;
 }
 
