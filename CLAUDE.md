@@ -453,6 +453,9 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
   `isNonEventDocument`（2026-11-27。東京「リーフレット」が採用案内PDFの最終合格発表日 2027-01-28 で公開され、Event 構造化データまで出ていた。一次ソースで確認）
 - **予備自衛官補の招集教育訓練日程**（`isNonEventDocument`）・**隊員の募集告知**（「（任期制自衛官）】募集」「一般曹候補生募集」。
   参加者募集のイベントは残す）も非イベント
+- **募集種目名だけのチラシ**（2026-12-05 愛媛。「高等工科学校生徒」＝受験案内、「自衛隊奨学生」＝学資金貸与の受付期間。チラシ実物で確認）は
+  `isJunkOrStubTitle`。**催しの内容を「／」で並べた一覧**（「自衛隊コーナー トラックの展示/ 制服試着体験/ パネル展示」）は `isSuspiciousTitle`
+  で検疫（区切りの後が数字＝日付の「12/5・12/6」は数えない）。愛媛の該当ページはボット確認画面（403）で照合できないため、削除せず検疫にしている
 - **旧OCRの読み違い**（中国語モデルが日本語にもある別の字へ誤読: 自衛隧・陵上自衛・合和8年・予偏・搭秉）は簡体字ではないため
   `scraper/lib/ocrRefresh.js` の `MISREAD_RE` で検出し、ローカルOCRで読み直す対象にする
 - **junk / 非イベントのルールを足すときは `titleQuality.cjs`・`titleQuality.test.cjs`・本書（CLAUDE.md）を同時に更新する**。
@@ -988,6 +991,11 @@ ErrorBoundary（`src/components/ErrorBoundary.jsx`）のフォールバックが
   ネット不要で入れる → 駄目ならミラーの名前解決を確かめて時間の上限つきで取得 → それでも駄目なら `::warning::` で**続行**）、
   `.github/actions/install-playwright-chromium`（Chromium が起動できればシステム依存の apt を呼ばない）。
 - ⚠️ ワークフローに裸の `apt-get install tesseract…` や `playwright install --with-deps` を書き戻さないこと（`shared/ciSetup.test.cjs` が検出）
+
+### 6.5 ジョブが180分で打ち切られる（通知の待ちすぎ）
+- 2026-12-03 05:33 JST の回は、ntfy の1日の送信上限（429）に当たった管理者通知で curl が `Retry-After`（数時間）に従って待ち続け、
+  スクレイプ自体は終わっていたのに上限180分で打ち切られ、結果が公開されなかった。
+- ワークフローの curl の `--retry` には必ず `--retry-max-time 60` を付ける（`shared/ciSetup.test.cjs` が検出）
 
 ### 7. push が rejected になる
 スクレイプの自動コミットと競合している。`git pull --rebase origin master` → `git push`（生成データの競合は `-X theirs` で最新を正とする）

@@ -905,3 +905,21 @@ test('isSuspiciousTitle: OCR の文字化け（英字＋小さいカナ）と区
     assert.equal(isSuspiciousTitle(ok), false, ok);
   }
 });
+
+test('愛媛の一次ソース照合（2026-12-05）: 募集種目名だけのチラシ・催しの内容を並べた一覧はイベント名にしない', () => {
+  // 受験案内（試験日・受付締切）と学資金貸与の受付期間のチラシ。チラシ実物で確認済み
+  for (const t of ['高等工科学校生徒', '陸上自衛隊高等工科学校生徒', '自衛隊奨学生', '航空学生', '防衛医科大学校看護学科学生']) {
+    assert.equal(isJunkOrStubTitle(t), true, t);
+  }
+  for (const ok of ['陸上自衛隊高等工科学校 12月学校見学会', '高等工科学校生徒による展示', '航空学生説明会', '自衛隊奨学生説明会']) {
+    assert.equal(isJunkOrStubTitle(ok), false, ok);
+  }
+  for (const t of ['自衛隊コーナー tトラックの展示/ 自衛隊の制服試着体験/ デジタルサイネージ・パネル展示',
+    '高等工科に興味のある方ならどなたでも参加出来ます！ ※申込は締切・事前予約制 学校紹介/ 施設見学/ 部活見学']) {
+    assert.equal(isSuspiciousTitle(t), true, t);
+  }
+  // 日付の区切り・1つだけの「/」は数えない
+  for (const ok of ['合同説明会 12/5・12/6', '「さがみ野ひばり祭」に参加（12/1）', '陸・海・空 自衛隊フェア 2026/12/6', '体験搭乗/見学会']) {
+    assert.equal(isSuspiciousTitle(ok), false, ok);
+  }
+});
