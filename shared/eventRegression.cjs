@@ -12,7 +12,7 @@
 // ここは「取得結果そのものの異常（減少・項目の劣化）」だけを扱う。
 'use strict';
 
-const { normForDedup } = require('./titleQuality.cjs');
+const { normForDedup, cleanPlaceText } = require('./titleQuality.cjs');
 const { detectCancelled } = require('./eventStatus.cjs');
 
 // 前回値を保護する項目（status は eventStatus.mergeStatus、firstSeen は writeOutput が別に扱う）
@@ -71,7 +71,17 @@ function isValidLocation(wl) {
 /** 項目の値が「無い」か（weatherLocation は座標の有無で判定）。 */
 function isMissingField(ev, field) {
   if (field === 'weatherLocation') return !isValidLocation(ev && ev.weatherLocation);
+  if (field === 'place' && ev && !isBlankValue(ev.place) && isRejectedPlace(ev.place)) return true;
   return isBlankValue(ev ? ev[field] : null);
+}
+
+/**
+ * 今の整形ルールでは会場として認めない値（部署名だけ・巡回元事務所リスト等）。
+ * こうした前回値は「取得済みの重要情報」ではないので、引き継がず、消えても回帰として数えない
+ * （ルールを足して空にしたのに、前回値の保護で元に戻ってしまうのを防ぐ）。
+ */
+function isRejectedPlace(v) {
+  return !isBlankValue(v) && cleanPlaceText(v) === '';
 }
 
 /** URL の比較用正規化（スキーム・大小文字・末尾スラッシュ・index.html・#以降の差を吸収）。 */
@@ -195,7 +205,7 @@ function mergeNonRegressiveEvent(prev, next, { today, skipFields = [] } = {}) {
   };
 
   for (const f of ['time', 'place', 'address', 'ageRequirement']) {
-    if (!isBlankValue(prev[f]) && isBlankValue(next[f]) && !isExplicitlyRemoved(next, f)) carry(f);
+    if (!isMissingField(prev, f) && isBlankValue(next[f]) && !isExplicitlyRemoved(next, f)) carry(f);
   }
   // OCR の文字落ち（今回値はあるが前回値の劣化版）
   if (!isBlankValue(prev.place) && !isBlankValue(next.place) && isDegradedVariant(prev.place, next.place)) {

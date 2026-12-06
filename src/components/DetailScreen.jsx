@@ -16,6 +16,7 @@ import { useOnline } from '../hooks/useOnline';
 import { eventTags } from '../../shared/tags.cjs';
 import { jstTodayStr } from '../utils/date';
 import { relatedEvents } from '../../shared/eventPage.cjs';
+import { isApproximateMapPlace } from '../../shared/eventDistance.cjs';
 
 function officeSourceLabel(ev) {
   if (!ev?.source_type) return null;
@@ -203,6 +204,8 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
     [ev.address || primaryPlace].filter(Boolean).join(' ')
   );
   const mapSrc      = `https://maps.google.com/maps?q=${mapQuery}&output=embed&hl=ja&z=15`;
+  // 会場欄が「秋田市」のような地域名だけだと、地図はその中心を指し、近くの別の施設が会場のように見える
+  const mapApprox   = isApproximateMapPlace(ev);
 
   // 個別URL → なければ地本公式サイト にフォールバック
   const targetUrl = ev.url || source?.url || '';
@@ -365,7 +368,7 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
             )}
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 11, opacity: 0.65, fontFamily: F.mono, letterSpacing: 1 }}>TIME</div>
+            <div style={{ fontSize: 11, opacity: 0.7, fontFamily: F.sans, letterSpacing: 0.5 }}>開催時間</div>
             {ev.time ? (
               <div style={{ fontSize: 15, fontFamily: F.mono, fontWeight: 500, marginTop: 2 }}>
                 {ev.time}
@@ -562,6 +565,11 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
                         />
                       )}
                     </div>
+                    {mapApprox && (
+                      <div style={{ marginTop: 6, fontSize: 11, lineHeight: 1.7, color: 'var(--text-muted)', fontFamily: F.sans }}>
+                        ※ 会場の正確な位置ではありません。地域（{ev.place}）の中心付近を表示しています。会場は公式ページでご確認ください。
+                      </div>
+                    )}
                     {/* Google Maps で開くリンク */}
                     <a
                       href={`https://maps.google.com/maps?q=${mapQuery}`}

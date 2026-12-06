@@ -58,3 +58,17 @@ test('ホーム右上のボタンには短い名前を添える', () => {
   for (const label of ['広さ比較', '周辺検索', '通知']) assert.match(src, new RegExp(`<span style=\\{headerBtnLabel\\}>${label}</span>`));
   assert.match(read('src/components/ListScreen.jsx'), /\{applied\?\.has\(ev\.id\) \? '申請済' : '未申請'\}<\/span>/);
 });
+
+test('低優先度の修正（2026-12-06）: 地図の注記・お気に入りの一覧ボタン・横スクロールの端・開催時間', () => {
+  const detail = read('src/components/DetailScreen.jsx');
+  assert.match(detail, /isApproximateMapPlace\(ev\)/);
+  assert.match(detail, /会場の正確な位置ではありません/);
+  assert.match(detail, />開催時間</);
+  assert.doesNotMatch(detail, />TIME</);
+  const fav = read('src/components/FavoritesScreen.jsx');
+  assert.match(fav, /<EmptyState [^>]*onOpenList=\{onOpenList\}/);
+  assert.match(fav, /イベント一覧を見る/);
+  assert.match(read('src/main.jsx'), /installHScrollFade\(\);/);
+  const css = read('src/globalStyles.js');
+  for (const k of ['both', 'left', 'none']) assert.match(css, new RegExp(`\\.jsdf-hscroll\\[data-fade="${k}"\\]`));
+});

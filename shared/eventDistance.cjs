@@ -34,7 +34,30 @@ function eventCoords(ev) {
   if (!inJapan(lat, lon)) return null;
   const biased = wl.accuracy === 'venue' || wl.accuracy === 'municipality';
   if (biased && OTHER_PREF_RE.test(String(ev.place || ''))) return null;
-  return { lat, lon, approx: wl.accuracy === 'municipality' };
+  return { lat, lon, approx: wl.accuracy === 'municipality' || isAreaOnlyPlace(ev.place) };
+}
+
+// 都道府県名・市区町村名だけの会場欄（「秋田市」「東京都中央区」「千葉県」）。会場名ではなく地域名
+const PREF_PART = '(?:北海道|東京都|京都府|大阪府|[一-鿿]{2,3}県)';
+const AREA_ONLY_RE = new RegExp(`^(?:${PREF_PART})?(?:[一-鿿ヶ]{1,5}郡)?(?:[一-鿿ヶ]{1,5}[市区町村])?(?:[一-鿿ヶ]{1,5}区)?$`);
+/**
+ * 会場欄が地域名だけか（地図・距離が会場の位置ではなく地域の中心になる）。
+ * 例: 「秋田市」→ true（地図は秋田市の中心にピンが立ち、近くの別の施設が会場のように見える。2026-12-06）
+ */
+function isAreaOnlyPlace(place) {
+  const p = String(place || '').replace(/[\s　]/g, '');
+  // 「博物館明治村」「○○村」のような施設名は地域名ではない
+  return !!p && AREA_ONLY_RE.test(p) && !/[館園場所校院港駅社寺城庁塾舎]/.test(p);
+}
+
+/**
+ * 詳細画面の地図（会場欄・住所の文字で Google マップを引く）が会場の正確な位置を指さないか。
+ * 住所があれば地図は住所で引くので正確とみなす。地図に使う会場名（列挙の先頭）が地域名だけのとき true。
+ */
+function isApproximateMapPlace(ev) {
+  if (!ev || String(ev.address || '').trim()) return false;
+  const first = String(ev.place || '').replace(/×/g, '・').split(/[・/]/)[0];
+  return isAreaOnlyPlace(first);
 }
 
 /**
@@ -65,4 +88,4 @@ function distanceLabel(ev) {
   return `約${formatDistance(ev.distanceM)}（直線${ev.distanceApprox ? '・市区町村の中心まで' : ''}）`;
 }
 
-module.exports = { RADIUS_OPTIONS_KM, eventCoords, sortByDistance, distanceLabel, TRUSTED_ACCURACY };
+module.exports = { RADIUS_OPTIONS_KM, eventCoords, sortByDistance, distanceLabel, TRUSTED_ACCURACY, isAreaOnlyPlace, isApproximateMapPlace };

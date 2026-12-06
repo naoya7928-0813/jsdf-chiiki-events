@@ -9,6 +9,7 @@ import { inject as injectAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
+import { installHScrollFade } from './utils/hscrollFade';
 import { injectGlobalStyles } from './globalStyles';
 import { recoverFromChunkError } from './utils/lazyChunk';
 
@@ -27,6 +28,8 @@ injectSpeedInsights();
 window.addEventListener('vite:preloadError', (e) => {
   if (recoverFromChunkError()) e.preventDefault();
 });
+
+installHScrollFade();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

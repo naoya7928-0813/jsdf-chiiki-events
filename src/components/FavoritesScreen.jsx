@@ -62,7 +62,7 @@ export default function FavoritesScreen({
 
       <div style={{ flex: 1, overflowY: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 60px)' }}>
         {favEvents.length === 0 ? (
-          <EmptyState primary={primary} accent={accent} />
+          <EmptyState primary={primary} accent={accent} onOpenList={onOpenList} />
         ) : (
           // デスクトップは1列だとカードが横に伸びきるのでグリッドに畳む。
           // minmax(340px, 1fr) で幅に応じて2〜3列に自動で変わる。
@@ -220,7 +220,7 @@ function FavCard({ ev, primary, accent, applied, onTap, inGrid = false }) {
 }
 
 // ─── 空状態 ───────────────────────────────────────────────────
-function EmptyState({ primary, accent }) {
+function EmptyState({ primary, accent, onOpenList }) {
   return (
     <div style={{
       display: 'flex', flexDirection: 'column', alignItems: 'center',
@@ -249,6 +249,22 @@ function EmptyState({ primary, accent }) {
         </div>
         <div>③ このページに保存されます</div>
       </div>
+      {/* 説明を読んだあと、そのまま一覧へ進めるように（2026-12-06） */}
+      {onOpenList && (
+        <button
+          type="button"
+          onClick={onOpenList}
+          style={{
+            marginTop: 18, minHeight: 44, padding: '10px 22px', borderRadius: 10,
+            border: 'none', background: primary, color: '#fff', cursor: 'pointer',
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            fontSize: 14, fontWeight: 700, fontFamily: F.sans,
+          }}
+        >
+          {ICO.cal('#fff', 15)}
+          イベント一覧を見る
+        </button>
+      )}
     </div>
   );
 }

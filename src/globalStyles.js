@@ -122,10 +122,21 @@ export const GLOBAL_CSS = `
 
   /* 横スクロールのチップ列: 右端をフェードさせ「続きがある」ことを伝える
      （フィードバック§4-2③。全チップ列共通） */
+  /* 横スクロールの列: 続きがある側の端を薄くして「横に動かせる」と分かるようにする。
+     data-fade は src/utils/hscrollFade.js がスクロールのたびに付け替える（付く前＝先頭なので右だけ） */
   .jsdf-hscroll {
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 44px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 44px), transparent 100%);
   }
+  .jsdf-hscroll[data-fade="both"] {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%);
+  }
+  .jsdf-hscroll[data-fade="left"] {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 100%);
+  }
+  .jsdf-hscroll[data-fade="none"] { -webkit-mask-image: none; mask-image: none; }
 
   ::-webkit-scrollbar { display: none; }
   * { scrollbar-width: none; }

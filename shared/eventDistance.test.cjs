@@ -37,3 +37,21 @@ test('運営が設定した入口の座標を最優先。表示は「直線」�
 test('現在地が日本の範囲外・不正なら何も出さない', () => {
   assert.deepStrictEqual(D.sortByDistance([ev('a', 35.69, 139.75)], { lat: 0, lon: 0 }), { list: [], unknown: 0 });
 });
+
+test('isAreaOnlyPlace: 地域名だけの会場欄を見分ける（施設名は対象外）', () => {
+  const D = require('./eventDistance.cjs');
+  for (const p of ['秋田市', '東京都中央区', '千葉県', '秋田県秋田市', '北海道']) assert.equal(D.isAreaOnlyPlace(p), true, p);
+  for (const p of ['あきた芸術劇場ミルハス', '宇都宮駐屯地', '秋田市文化会館', '町田市役所3階会議室', '道の駅おおた町', '博物館明治村', '']) assert.equal(D.isAreaOnlyPlace(p), false, p);
+});
+
+test('isApproximateMapPlace: 住所が無く、会場欄が地域名だけなら地図は目安', () => {
+  const D = require('./eventDistance.cjs');
+  assert.equal(D.isApproximateMapPlace({ place: '秋田市', weatherLocation: { accuracy: 'venue' } }), true);
+  // 会場名があれば地図はその名前で引くので、座標の精度に関係なく対象外
+  assert.equal(D.isApproximateMapPlace({ place: '中央公民館', weatherLocation: { accuracy: 'municipality' } }), false);
+  assert.equal(D.isApproximateMapPlace({ place: '秋田市', address: '秋田県秋田市山王1-1-1' }), false);
+  assert.equal(D.isApproximateMapPlace({ place: '宇都宮駐屯地', weatherLocation: { accuracy: 'venue' } }), false);
+  // 地域名だけの会場は距離も「市区町村の中心まで」
+  const c = D.eventCoords({ place: '秋田市', weatherLocation: { latitude: 39.72, longitude: 140.10, accuracy: 'venue' } });
+  assert.equal(c.approx, true);
+});
