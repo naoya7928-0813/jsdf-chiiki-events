@@ -4,6 +4,7 @@ import { F, ScreenHeader, BottomTabBar, splitDate, StatusBadge } from './Shared'
 import { ChangeFlags } from './EventChanges';
 import { REGION_BY_ID, SUPPORTED_PREFECTURES } from '../data/regionMap';
 import { deadlineDaysUntil, daysUntil, daysLabel, daysColor, daysFgColor, jstTodayStr } from '../utils/date';
+import { isFinishedToday } from '../../shared/eventStatus.cjs';
 
 // ─── 地域画面（都道府県タブ + イベント一覧） ─────────────────────
 export default function RegionScreen({
@@ -57,7 +58,6 @@ export default function RegionScreen({
       <ScreenHeader
         primary={primary}
         title={region.label}
-        subtitle="REGION"
         onBack={onBack}
         trailing={
           <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.7)', fontFamily: F.mono, letterSpacing: 0.5 }}>
@@ -182,6 +182,7 @@ function EventCard({ ev, isFav, applied, primary, accent, onTap }) {
   const showUrgent   = dlDays != null && dlDays >= 0 && dlDays <= 3;
   const showDeadline = dlDays != null && dlDays >= 0 && dlDays <= 7;
   const eventDays    = daysUntil(ev.endDate || ev.date);
+  const finishedToday = isFinishedToday(ev);
   const showEvent    = !isOngoing && eventDays >= 0 && eventDays <= 7;
 
   return (
@@ -289,12 +290,12 @@ function EventCard({ ev, isFav, applied, primary, accent, onTap }) {
               marginTop: 6,
               display: 'inline-flex', alignItems: 'center', gap: 4,
               fontSize: 11, fontWeight: 600,
-              color: daysFgColor(eventDays),
-              background: `${daysColor(eventDays, primary, accent)}14`,
+              color: finishedToday ? 'var(--text-muted)' : daysFgColor(eventDays),
+              background: finishedToday ? 'var(--tag-bg)' : `${daysColor(eventDays, primary, accent)}14`,
               padding: '2px 8px', borderRadius: 4,
             }}>
-              {ICO.clock(daysFgColor(eventDays), 11)}
-              {daysLabel(eventDays, 'event')}
+              {ICO.clock(finishedToday ? 'var(--text-muted)' : daysFgColor(eventDays), 11)}
+              {finishedToday ? '本日終了' : daysLabel(eventDays, 'event')}
             </div>
           )}
         </div>

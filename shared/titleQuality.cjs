@@ -188,6 +188,19 @@ function splitAnnouncementTitle(raw) {
     return name.trim();
   };
   let m;
+  // 募集案内所の一覧の行「イベント名 会場（市町村） ○○募集案内所」（栃木。2026-12-06 チラシ実物で確認）
+  // → イベント名だけにし、会場を取り出す。案内所名は掲載元であって会場ではないので捨てる
+  if ((m = t.match(/^(.{4,}?)\s+(\S{2,30}[（(][^（）()]{1,10}(?:市|町|村|区)[）)])\s+\S{1,12}(?:募集案内所|地域事務所|出張所)$/))
+      && !/(?:^|\s)in$/i.test(m[1])) {
+    return { title: m[1].trim(), place: m[2].trim() };
+  }
+  // 会場名「イベント名」（秋田のカレンダー「あきた芸術劇場ミルハス「陸上自衛隊東北方面音楽隊演奏会2027in秋田」」）
+  // 会場の側にイベント語が無く、会場語があるときだけ分ける
+  if ((m = t.match(/^([^「｢『」｣』]{2,30}?)\s*[「｢『]([^「｢『」｣』]{4,})[」｣』]$/))
+      && /劇場|ホール|会館|センター|プラザ|アリーナ|ドーム|公園|体育館|文化館|市民館|公会堂|ミルハス/.test(m[1])
+      && !/説明会|見学|体験|まつり|祭|フェス|演奏会|コンサート|公開|展示|イベント/.test(m[1])) {
+    return { title: m[2].trim(), place: m[1].trim() };
+  }
   // 「○○(市)」に自衛隊ブース出展します
   if ((m = t.match(/^[「｢『](.+?)[」｣』]\s*(?:に|へ|で)\s*(?:自衛隊)?(ブース)?\s*を?\s*(出展|参加|出演)(?:します|いたします|しました|予定)?[!！。]*$/))) {
     const what = m[3] === '出展' ? (m[2] ? '自衛隊ブース出展' : '自衛隊出展') : `自衛隊${m[3]}`;
@@ -325,6 +338,9 @@ function isJunkOrStubTitle(title) {
   if (!title) return true;
   const t = toHalfAlnum(title.trim());
   if (/↑.*申し込み/.test(t))                  return true; // 「↑申し込みはこちら↑」
+  // チケット・整理券の配り方のお知らせ（愛媛「“ふれあいコンサートin今治”チケット入手方法が変わりました！」。
+  // 配布日が開催日として載っていた。演奏会本体は別に掲載される。2026-12-06 チラシ実物で確認）
+  if (/(?:チケット|整理券|入場券).{0,6}(?:入手|配布|申込|応募)方法/.test(t)) return true;
   if (/【?お問合せ|お問い合わせ先/.test(t))     return true; // 「【お問合せ先】」
   if (/〒\s*\d/.test(t))                       return true; // 郵便番号（住所混入）
   if (/\d{2,4}[-－]\d{3,4}[-－]\d{4}/.test(t)) return true; // 電話番号
@@ -716,6 +732,23 @@ function urlBasename(u) {
   return m ? m[1].toLowerCase() : '';
 }
 
+// 重複を統合するとき、残す側に無い項目だけを消える側から補う（2026-12-06 栃木: 案内所の一覧の行が残り、
+// チラシにある開催時間が消えていた）。残す側に値がある項目は書き換えない
+const DEDUP_FILL_FIELDS = ['time', 'endDate', 'endWeekday', 'address', 'notes', 'ageRequirement', 'deadline', 'imageUrl'];
+function fillMissingFrom(win, lose) {
+  let out = win;
+  for (const f of DEDUP_FILL_FIELDS) {
+    const has = v => v != null && String(v).trim() !== '';
+    if (!has(win[f]) && has(lose[f])) {
+      if (f === 'endDate' && !(String(lose.endDate) >= String(win.date || ''))) continue;
+      if (f === 'endWeekday' && !has(out.endDate)) continue;
+      out = out === win ? { ...win } : out;
+      out[f] = lose[f];
+    }
+  }
+  return out;
+}
+
 function dedupEvents(list) {
   const kept = [];
   const score = e => String(e.title || '').length
@@ -740,7 +773,8 @@ function dedupEvents(list) {
         // 場所が両方あり、かつ別物なら別イベント
         if (pk && pe && pk !== pe && !pk.includes(pe) && !pe.includes(pk)) continue;
       }
-      if (score(ev) > score(k.ev)) kept[i] = { ev, n, ub };
+      const [win, lose] = score(ev) > score(k.ev) ? [ev, k.ev] : [k.ev, ev];
+      kept[i] = { ev: fillMissingFrom(win, lose), n: win === ev ? n : k.n, ub: win === ev ? ub : k.ub };
       merged = true;
       break;
     }
@@ -761,6 +795,14 @@ function dedupEvents(list) {
  * URLが変われば自動的に適用されなくなる（新チラシは新規OCRされる）。
  */
 const VERIFIED_OVERRIDES = [
+  // 栃木: 2026-12-06 チラシ実物で照合。OCR がチラシ左上の出演者名「ウタウ☆カイジクダンッ!」を拾っていた
+  // （チラシ: 第5回 広重商工まつり 令和8年12月6日(日) 10:00-15:00 那珂川町馬頭商店街）
+  { urlIncludes: '20261206_hiroshige_shoukoumatsuri', date: '2026-12-06',
+    set: { title: '広重商工まつり', place: '那珂川町馬頭商店街', category: '地域参加' } },
+  { pref: 'tochigi', date: '2026-12-06', titleIncludes: '広重商工まつり', set: { place: '那珂川町馬頭商店街' } },
+  // 栃木: 案内所の一覧は会場を「鹿沼市情報センター」と書いているが、チラシは「鹿沼市民情報センター」
+  // （チラシ: かぬまっこにこにこフェスタ2026 令和8年12月6日(日) 10:00～14:00）
+  { pref: 'tochigi', date: '2026-12-06', titleIncludes: 'かぬまっこ', set: { place: '鹿沼市民情報センター' } },
   // 新潟: OCRが「てんりゅう」を「てんゆう」と脱字（チラシ: 令和8年7/18-20 新潟西港）
   { urlIncludes: 'r8.7.18tenryu.pdf',
     set: { title: '訓練支援艦てんりゅう 一般公開', endDate: '2026-07-20', category: '一般公開' } },

@@ -14,6 +14,7 @@
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { setPendingNearOrigin } from '../utils/nearHandoff';
 import { ICO } from './Icons';
 import { F }   from './Shared';
 import { calcDistance, fetchOfficesData } from '../hooks/useOffices';
@@ -179,7 +180,7 @@ class SonarAudio {
 // ─────────────────────────────────────────────────────────────────
 // Main
 // ─────────────────────────────────────────────────────────────────
-export default function NearbyOfficesModal({ isOpen, onClose, theme }) {
+export default function NearbyOfficesModal({ isOpen, onClose, theme, onOpenNearbyEvents }) {
   const { primary } = theme;
 
   const [phase,    setPhase]    = useState('idle');
@@ -370,13 +371,11 @@ export default function NearbyOfficesModal({ isOpen, onClose, theme }) {
         }}>
           <div>
             <div style={{ fontFamily: F.serif, fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>
-              近くの施設
+              窓口検索
             </div>
-            {phase === 'found' && (
-              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 1 }}>
-                地本・地域事務所・募集案内所
-              </div>
-            )}
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 1 }}>
+              近くの地本・地域事務所・募集案内所
+            </div>
           </div>
           <button
             onClick={onClose} aria-label="閉じる"
@@ -394,6 +393,19 @@ export default function NearbyOfficesModal({ isOpen, onClose, theme }) {
         <div style={{ flex: 1, overflowY: 'auto', padding: '0 16px 48px' }}>
           {phase === 'intro'  && <IntroView onConfirm={handleIntroConfirm} onCancel={onClose} primary={primary} />}
           {showRadar          && <RadarScreen phase={phase} nearby={nearby} headingOffset={headingOffset} />}
+          {phase === 'found' && userPos && onOpenNearbyEvents && (
+            <button
+              type="button"
+              onClick={() => { setPendingNearOrigin({ lat: userPos.lat, lon: userPos.lng }); onClose(); onOpenNearbyEvents(); }}
+              style={{
+                width: '100%', minHeight: 44, marginBottom: 12, borderRadius: 10, cursor: 'pointer',
+                border: `1px solid ${primary}`, background: primary, color: '#fff',
+                fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+              }}
+            >
+              {ICO.cal('#fff', 15)} 近くで開かれるイベントを見る
+            </button>
+          )}
           {phase === 'found'  && <OfficeList offices={nearby} primary={primary} />}
           {phase === 'denied' && <DeniedView onRetry={startLocating} primary={primary} />}
           {phase === 'error'  && <ErrorView  msg={errorMsg} onRetry={startLocating} primary={primary} />}

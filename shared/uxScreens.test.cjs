@@ -55,7 +55,7 @@ test('通知画面から通知の設定へ移れる（押せない文字にし�
 
 test('ホーム右上のボタンには短い名前を添える', () => {
   const src = read('src/components/HomeScreen.jsx');
-  for (const label of ['広さ比較', '周辺検索', '通知']) assert.match(src, new RegExp(`<span style=\\{headerBtnLabel\\}>${label}</span>`));
+  for (const label of ['広さ比較', '窓口検索', '通知']) assert.match(src, new RegExp(`<span style=\\{headerBtnLabel\\}>${label}</span>`));
   assert.match(read('src/components/ListScreen.jsx'), /\{applied\?\.has\(ev\.id\) \? '申請済' : '未申請'\}<\/span>/);
 });
 
@@ -71,4 +71,45 @@ test('低優先度の修正（2026-12-06）: 地図の注記・お気に入り�
   assert.match(read('src/main.jsx'), /installHScrollFade\(\);/);
   const css = read('src/globalStyles.js');
   for (const k of ['both', 'left', 'none']) assert.match(css, new RegExp(`\\.jsdf-hscroll\\[data-fade="${k}"\\]`));
+});
+
+test('ユーザー目線の改善（2026-12-06 第3弾）: 窓口検索・本日終了・今週末・自動読み込み・PCの先頭表示・注意書き・地図・英字見出し', () => {
+  // 窓口検索から近くのイベントへ（現在地はメモリで受け渡すだけ）
+  const modal = read('src/components/NearbyOfficesModal.jsx');
+  assert.match(modal, /窓口検索/);
+  assert.match(modal, /近くで開かれるイベントを見る/);
+  assert.doesNotMatch(read('src/utils/nearHandoff.js'), /localStorage|sessionStorage|fetch\(/);
+  // 終了時刻を過ぎたら「本日終了」で後ろへ
+  const list = read('src/components/ListScreen.jsx');
+  assert.match(list, /isFinishedToday\(ev, now\)/);
+  assert.match(list, />\s*本日終了\s*</);
+  // ホームの今週末（判定は一覧・個別ページと共通）
+  const home = read('src/components/HomeScreen.jsx');
+  assert.match(home, /isWeekendEvent\(ev, today\)/);
+  assert.match(home, /今週末のイベント/);
+  // 自動更新の名前
+  const settings = read('src/components/SettingsScreen.jsx');
+  assert.match(settings, /最新の情報を自動で読み込む/);
+  assert.doesNotMatch(settings, /5分ごとの自動更新/);
+  // PC の2ペイン: 先頭のイベントを表示するが、閲覧数には数えない
+  assert.match(read('src/App.jsx'), /preview=\{!detailEvent\}/);
+  assert.match(read('src/components/DetailScreen.jsx'), /if \(!preview\) recordView/);
+  // 注意書きは常に1行（初回だけ全文の既読フラグは使わない）
+  assert.doesNotMatch(list, /jsdf-notice-read/);
+  // 地図の下の重複ボタンを出さない
+  assert.doesNotMatch(read('src/components/DetailScreen.jsx'), />\s*\{ICO\.extLink\([^)]*\)\} Google Maps で開く/);
+  // 英字の見出しを出さない
+  for (const [f, re] of [
+    ['src/components/ListScreen.jsx', />EVENTS</], ['src/components/FavoritesScreen.jsx', />FAVORITES</],
+    ['src/components/SettingsScreen.jsx', />SETTINGS</], ['src/components/HomeScreen.jsx', /Main Page/],
+    ['src/components/NotificationScreen.jsx', /subtitle="NOTIFICATIONS"/], ['src/components/RegionScreen.jsx', /subtitle="REGION"/],
+    ['src/components/ConsentGate.jsx', /BEFORE YOU START|TERMS UPDATED/], ['src/components/LegalScreen.jsx', /TERMS OF SERVICE|PRIVACY POLICY/],
+    ['src/components/ReportScreen.jsx', /subtitle="REPORT"/],
+  ]) assert.doesNotMatch(read(f), re, f);
+});
+
+test('ホーム右上のボタンはアイコンと文字の間を空ける（2026-12-06 利用者の指摘）', () => {
+  const src = read('src/components/HomeScreen.jsx');
+  const m = src.match(/const headerBtn = \{[\s\S]*?gap: (\d+)/);
+  assert.ok(m && Number(m[1]) >= 5, 'gap は 5px 以上');
 });

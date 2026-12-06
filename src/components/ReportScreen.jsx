@@ -91,7 +91,7 @@ export default function ReportScreen({ theme, updatedAt, onBack, target }) {
 
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--bg)', fontFamily: F.sans }}>
-      <ScreenHeader primary={primary} title="バグ・不具合の報告" subtitle="REPORT" onBack={onBack} />
+      <ScreenHeader primary={primary} title="バグ・不具合の報告" onBack={onBack} />
 
       <div style={{
         flex: 1, overflowY: 'auto', WebkitOverflowScrolling: 'touch',

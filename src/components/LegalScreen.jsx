@@ -68,7 +68,6 @@ export default function LegalScreen({ doc, theme, onBack }) {
   const isTerms = doc === 'terms';
   const md      = isTerms ? TERMS_MD : PRIVACY_MD;
   const title   = isTerms ? '利用規約' : 'プライバシーポリシー';
-  const sub     = isTerms ? 'TERMS OF SERVICE' : 'PRIVACY POLICY';
 
   return (
     <div style={{
@@ -78,7 +77,6 @@ export default function LegalScreen({ doc, theme, onBack }) {
       <ScreenHeader
         primary={primary}
         title={title}
-        subtitle={sub}
         onBack={onBack}
       />
 

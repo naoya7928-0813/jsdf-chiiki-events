@@ -343,7 +343,32 @@ function isNewlyListed(ev, today) {
   return days <= NEW_LISTING_DAYS;
 }
 
+/**
+ * 今日で終わるイベントが、書かれた終了時刻をもう過ぎたか（2026-12-06 追加）。
+ * 一覧の先頭に、終わったあとも「本日開催」と出続けていたため「本日終了」と出して下へ回す。
+ * 終了時刻（time の「10:00～14:00」の後ろ側）が書かれているときだけ判定し、開始時刻だけ・終日・空のときは推測しない（false）。
+ * 日付と時刻は日本時間で比べる。
+ */
+function endTimeMinutes(time) {
+  const m = String(time || '').match(/(\d{1,2})[:：](\d{2})\s*[~〜～\-－–—]\s*(\d{1,2})[:：](\d{2})/);
+  if (!m) return null;
+  const end = Number(m[3]) * 60 + Number(m[4]);
+  const start = Number(m[1]) * 60 + Number(m[2]);
+  if (end > 24 * 60 || end <= start) return null; // 日をまたぐ・書き間違いは判断しない
+  return end;
+}
+function isFinishedToday(ev, now = Date.now()) {
+  if (!ev || !ev.date) return false;
+  const jst = new Date(Number(now) + 9 * 3600 * 1000);
+  const today = jst.toISOString().slice(0, 10);
+  if ((ev.endDate || ev.date) !== today) return false;
+  const end = endTimeMinutes(ev.time);
+  if (end == null) return false;
+  return jst.getUTCHours() * 60 + jst.getUTCMinutes() >= end;
+}
+
 module.exports = {
+  isFinishedToday, endTimeMinutes,
   isNewlyListed, NEW_LISTING_DAYS,
   applicationState, DEADLINE_SOON_DAYS,
   STATUS, STATUS_VALUES, PUBLIC_STATUS_VALUES, ENDED_KEEP_DAYS,

@@ -12,6 +12,24 @@
 export const UPDATE_NOTES = [
   {
     date:    '2026-12-06',
+    version: '1.52.52',
+    type:    'fix',
+    content: 'イベント情報を修正しました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.52.51',
+    type:    'improvement',
+    content: '表示を調整しました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.52.50',
+    type:    'feature',
+    content: 'ホーム画面に今週末のイベントを表示し、窓口検索から近くで開かれるイベントを探せるようにしました。',
+  },
+  {
+    date:    '2026-12-06',
     version: '1.51.50',
     type:    'fix',
     content: 'イベント情報を修正しました。',

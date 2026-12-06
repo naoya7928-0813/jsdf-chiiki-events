@@ -172,12 +172,6 @@ export default function ConsentGate({ state, theme, onAccepted }) {
             justify-content: center だと内容が溢れたときに上端が切れて
             スクロールで戻れなくなるため。 */}
         <div style={{ width: '100%', maxWidth: 520, margin: 'auto 0' }}>
-          <div style={{
-            fontSize: 10.5, letterSpacing: 2, color: 'var(--text-muted)',
-            fontFamily: F.mono, marginBottom: 6,
-          }}>
-            {isRevised ? 'TERMS UPDATED' : 'BEFORE YOU START'}
-          </div>
           <h1 id="consent-title" style={{ fontSize: 18, fontWeight: 700, margin: '0 0 10px', lineHeight: 1.5 }}>
             {isRevised ? '利用規約・プライバシーポリシーを改定しました' : 'ご利用にあたって'}
           </h1>

@@ -948,3 +948,59 @@ test('申込・料金の表示だけのタイトルは除外する（2026-12 鹿
     assert.equal(Q.isJunkOrStubTitle(ok), false, ok);
   }
 });
+
+test('案内所の一覧の行「イベント名 会場（市町村） 案内所名」はイベント名と会場に分ける（2026-12 栃木）', () => {
+  const Q = require('./titleQuality.cjs');
+  assert.deepEqual(Q.cleanEventTitleWithPlace('かぬまっこ にこにこフェスタ2026 鹿沼市情報センター（鹿沼市） 宇都宮募集案内所'),
+    { title: 'かぬまっこ にこにこフェスタ2026', place: '鹿沼市情報センター（鹿沼市）' });
+  assert.deepEqual(Q.cleanEventTitleWithPlace('広重商工まつり 那珂川町馬頭商店街（那珂川町） 大田原地域事務所'),
+    { title: '広重商工まつり', place: '那珂川町馬頭商店街（那珂川町）' });
+  // 「in 会場」の形や案内所名で終わらないものは触らない
+  assert.equal(Q.cleanEventTitle('自衛隊説明会 in 宇都宮（宇都宮市） 宇都宮募集案内所'), '自衛隊説明会 in 宇都宮（宇都宮市） 宇都宮募集案内所');
+  assert.equal(Q.cleanEventTitle('自衛隊説明会（宇都宮市）'), '自衛隊説明会（宇都宮市）');
+});
+
+test('会場名「イベント名」の形は会場を外す（2026-12 秋田のカレンダー）', () => {
+  const Q = require('./titleQuality.cjs');
+  assert.deepEqual(Q.cleanEventTitleWithPlace('［イベント］あきた芸術劇場ミルハス｢陸上自衛隊東北方面音楽隊演奏会2027in秋田｣'),
+    { title: '陸上自衛隊東北方面音楽隊演奏会2027in秋田', place: 'あきた芸術劇場ミルハス' });
+  // 前がイベント名・会場語でないものは分けない
+  for (const ok of ['護衛艦「やはぎ」一般公開', '自衛隊フェスタ「ふれあい」', '音楽まつり「響」']) {
+    assert.equal(Q.cleanEventTitle(ok), ok, ok);
+  }
+});
+
+test('チケット・整理券の入手方法のお知らせはイベントにしない（2026-12 愛媛）', () => {
+  const Q = require('./titleQuality.cjs');
+  assert.equal(Q.isJunkOrStubTitle('“ふれあいコンサートin今治”チケット入手方法が変わりました！'), true);
+  assert.equal(Q.isJunkOrStubTitle('整理券の配布方法について'), true);
+  assert.equal(Q.isJunkOrStubTitle('自衛隊音楽隊ふれあいコンサートin今治'), false);
+  assert.equal(Q.isJunkOrStubTitle('チケット配布 自衛隊音楽まつり'), false);
+});
+
+test('重複を統合するとき、残す側に無い開催時間などを補う（2026-12 栃木）', () => {
+  const Q = require('./titleQuality.cjs');
+  const out = Q.dedupEvents([
+    { id: 'a', date: '2026-12-06', title: 'かぬまっこ にこにこフェスタ2026', place: '鹿沼市民情報センター', url: 'u' },
+    { id: 'b', date: '2026-12-06', title: 'かぬまっこにこにこフェスタ', place: '鹿沼市民情報センター', time: '10:00～14:00' },
+  ]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].id, 'a');
+  assert.equal(out[0].time, '10:00～14:00');
+  // 残す側に値があれば書き換えない
+  const out2 = Q.dedupEvents([
+    { id: 'a', date: '2026-12-06', title: 'かぬまっこ にこにこフェスタ2026', place: 'X', time: '09:00～12:00' },
+    { id: 'b', date: '2026-12-06', title: 'かぬまっこにこにこフェスタ', place: 'X', time: '10:00～14:00' },
+  ]);
+  assert.equal(out2[0].time, '09:00～12:00');
+});
+
+test('照合済みの修正: 栃木の広重商工まつり・かぬまっこにこにこフェスタ', () => {
+  const Q = require('./titleQuality.cjs');
+  const a = Q.applyVerifiedOverrides({ pref: 'tochigi', date: '2026-12-06', title: 'ウタウ☆カイジクダンッ!',
+    url: 'https://www.mod.go.jp/pco/tochigi/doc/event/information/20261206_hiroshige_shoukoumatsuri.pdf' });
+  assert.equal(a.title, '広重商工まつり');
+  assert.equal(a.place, '那珂川町馬頭商店街');
+  const b = Q.applyVerifiedOverrides({ pref: 'tochigi', date: '2026-12-06', title: 'かぬまっこ にこにこフェスタ2026', place: '鹿沼市情報センター（鹿沼市）' });
+  assert.equal(b.place, '鹿沼市民情報センター');
+});

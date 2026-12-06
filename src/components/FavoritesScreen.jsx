@@ -5,6 +5,7 @@ import { ChangeFlags } from './EventChanges';
 import { SUPPORTED_PREFECTURES, PREFECTURE_INFO } from '../data/regionMap';
 import { useIsDesktop } from '../hooks/useBreakpoint';
 import { deadlineDaysUntil, daysUntil, daysLabel, daysColor, daysFgColor, jstTodayStr } from '../utils/date';
+import { isFinishedToday } from '../../shared/eventStatus.cjs';
 
 // ─── お気に入り一覧画面 ───────────────────────────────────────
 // DetailScreen でスター登録したイベントを一覧表示する。
@@ -44,7 +45,6 @@ export default function FavoritesScreen({
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px 10px' }}>
           <div>
-            <div style={{ fontSize: 10, letterSpacing: 2, color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>FAVORITES</div>
             <div style={{ fontFamily: F.serif, fontSize: 19, fontWeight: 600, letterSpacing: 1, marginTop: 2 }}>お気に入り</div>
           </div>
           {/* 件数バッジ */}
@@ -112,6 +112,7 @@ function FavCard({ ev, primary, accent, applied, onTap, inGrid = false }) {
   const dlDays    = deadlineDaysUntil(ev.deadline);
   const showDl    = dlDays != null && dlDays >= 0 && dlDays <= 3;
   const eventDays = daysUntil(ev.endDate || ev.date);
+  const finishedToday = isFinishedToday(ev);
   const showEvent = !isOngoing && eventDays >= 0 && eventDays <= 7;
 
   return (
@@ -182,10 +183,10 @@ function FavCard({ ev, primary, accent, applied, onTap, inGrid = false }) {
             {showEvent && !showDl && (
               <span style={{
                 fontSize: 11, fontWeight: 700, padding: '2px 7px', borderRadius: 3,
-                background: `${daysColor(eventDays, primary, accent)}18`,
-                color: daysFgColor(eventDays), fontFamily: F.mono, letterSpacing: 0.5,
+                background: finishedToday ? '#6b7280' : `${daysColor(eventDays, primary, accent)}18`,
+                color: finishedToday ? '#fff' : daysFgColor(eventDays), fontFamily: F.mono, letterSpacing: 0.5,
               }}>
-                {daysLabel(eventDays, 'event')}
+                {finishedToday ? '本日終了' : daysLabel(eventDays, 'event')}
               </span>
             )}
             {/* 地本ラベル */}
