@@ -44,6 +44,12 @@ const NOTICE_VERSION = '2026-09-05';
 
 /** この日（JST）を過ぎたら出さない。移行の告知は期間限定でよい */
 const SHOW_UNTIL = '2026-12-31';
+/**
+ * 新ドメインでの「アドレスが変わりました」はこの日（JST）まで。移行から3か月が過ぎ、初めて来た人には
+ * 知らない話のポップアップが最初の画面をふさぐだけになっていた（2026-12-06 に終了）。
+ * 旧ドメインの「引っ越しました」（moved-away）は SHOW_UNTIL まで出し続ける（そこを見ている人には必要）。
+ */
+const MOVED_HERE_UNTIL = '2026-12-05';
 
 /** URL からホスト名を取り出す（不正な値は null） */
 function hostOf(url) {
@@ -109,13 +115,13 @@ function decideDomainNotice({ host, dismissed, today }) {
 
   // 新ドメインは一度閉じたら出さない（毎回出す必要はない）
   if (dismissed === NOTICE_VERSION) return none;
-  if (h === currentHost()) return { show: true, mode: 'moved-here', newUrl: DEFAULT_SITE_URL };
+  if (h === currentHost() && today <= MOVED_HERE_UNTIL) return { show: true, mode: 'moved-here', newUrl: DEFAULT_SITE_URL };
 
   // localhost・プレビュー・www など。移行の当事者ではないので出さない
   return none;
 }
 
 module.exports = {
-  NOTICE_KEY, NOTICE_VERSION, SHOW_UNTIL,
+  NOTICE_KEY, NOTICE_VERSION, SHOW_UNTIL, MOVED_HERE_UNTIL,
   hostOf, legacyHosts, currentHost, isLegacyHost, decideDomainNotice,
 };

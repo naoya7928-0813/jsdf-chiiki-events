@@ -27,7 +27,10 @@ function officeSourceLabel(ev) {
 export default function DetailScreen({ event, onBack, theme, favorites, applied, onToggleFavorite, onToggleApplied, autoApply, onMarkApplied, onReport, adminAuthed, onEditEvent, weatherMapMode = 'auto', allEvents = null, updatedAt = null, onOpenEvent = null }) {
   // ── フック（Rules of Hooks: 早期 return の前に宣言する） ─────────
   const [copied,    setCopied]    = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
+  // 下部の「予定に追加」「共有」で開く選択肢（null | 'calendar' | 'share'）
+  const [sheet, setSheet] = useState(null);
+  // 本文を下へスクロールしたら上の見出し部分を縮める（縦持ちスマホで本文が画面の半分以下しか見えなかった。2026-12-06）
+  const [compact, setCompact] = useState(false);
   const [mapOpen,   setMapOpen]   = useState(true);    // 地図は既定で開く（会場位置は毎回見たい情報のため）
   // オフラインでは Google マップの埋め込みが読み込めず、枠内にブラウザの
   // エラーページが出てしまう。事前に代替表示へ切り替える。
@@ -74,6 +77,15 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
   // 見出しの横に日付を添える条件。横向き（縦の余白が乏しい）か、
   // 2ペインになる程度に横幅がある場合（PC・タブレット）。
   const showTitleDate = shortVp || bodyWidth >= 600;
+  // 別のイベントを開いたら見出しを元に戻し、選択肢を閉じる
+  const evId = event?.id;
+  useEffect(() => { setCompact(false); setSheet(null); }, [evId]);
+  // 縮める／戻すの境目に幅を持たせ、境目付近で見出しが伸び縮みを繰り返さないようにする
+  const onBodyScroll = useCallback((e) => {
+    if (shortVp) return;   // 横向きは見出しが本文と一緒にスクロールするので不要
+    const y = e.currentTarget.scrollTop;
+    setCompact(prev => (prev ? y > 8 : y > 48));
+  }, [shortVp]);
 
   // ── 掲載元へ遷移 →「戻ってきたら」申請済みにする（設定でON/OFF） ──
   // 開いた瞬間ではなく復帰時に付ける。誤タップで即座に申請済みにならず、
@@ -214,8 +226,8 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
       position: 'relative', overflow: 'hidden', flexShrink: 0,
     }}>
       <div style={{ position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(45deg,rgba(255,255,255,0.04) 0 12px,transparent 12px 24px)' }} />
-      <div style={{ position: 'relative', padding: shortVp ? '2px 16px 6px' : '6px 16px 20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: shortVp ? 6 : 14 }}>
+      <div style={{ position: 'relative', padding: shortVp ? '2px 16px 6px' : compact ? '2px 16px 10px' : '6px 16px 20px', transition: 'padding 0.15s' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: shortVp || compact ? 6 : 14 }}>
           <button onClick={onBack} aria-label="戻る" style={iconBtnStyle}>
             {ICO.back('#fff', 16)}
           </button>
@@ -226,17 +238,21 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-fg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </button>
             )}
-            {/* 申請済みトグル */}
+            {/* 申請済みの記録（自分用のチェック）。アイコンだけでは意味が伝わらないので文字を添える（2026-12-06） */}
             <button
               onClick={() => onToggleApplied?.(ev.id)}
               aria-label={isApplied ? '申請済みを解除' : '申請済みにする'}
+              aria-pressed={isApplied}
               style={{
-                ...iconBtnStyle,
+                ...iconBtnStyle, width: 'auto', padding: '0 11px', gap: 5,
+                display: 'inline-flex', alignItems: 'center',
                 background: isApplied ? '#16a34a' : 'rgba(255,255,255,0.1)',
                 border: isApplied ? 'none' : '1px solid rgba(255,255,255,0.18)',
+                color: '#fff', fontSize: 12, fontWeight: 700, fontFamily: F.sans, whiteSpace: 'nowrap',
               }}
             >
-              {ICO.applied(isApplied ? '#fff' : '#fff', 16, isApplied)}
+              {ICO.applied('#fff', 15, isApplied)}
+              <span>{isApplied ? '申請済み' : '申請済みにする'}</span>
             </button>
             <button onClick={() => onToggleFavorite(ev.id)} aria-label={starred ? 'お気に入り解除' : 'お気に入り登録'} style={{
               ...iconBtnStyle,
@@ -244,18 +260,10 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
             }}>
               {ICO.star(starred ? accent : '#fff', 16, starred ? accent : 'none')}
             </button>
-            {typeof navigator.share === 'function' && (
-              <button
-                onClick={handleNativeShare}
-                aria-label="このイベントを共有"
-                style={iconBtnStyle}
-              >
-                {ICO.share('#fff', 16)}
-              </button>
-            )}
           </div>
         </div>
     
+        {!compact && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {/* 中止/受付終了を最優先で表示 */}
           <StatusBadge status={ev.status} size="lg" />
@@ -294,15 +302,16 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
             </div>
           )}
         </div>
+        )}
     
         <div style={{
           display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap',
-          marginTop: shortVp ? 6 : 12,
+          marginTop: shortVp || compact ? 2 : 12,
         }}>
-          {showTitleDate && (
+          {(showTitleDate || compact) && (
             <div style={{
               flexShrink: 0,
-              fontFamily: F.mono, fontSize: shortVp ? 12.5 : 14, fontWeight: 600,
+              fontFamily: F.mono, fontSize: shortVp || compact ? 12.5 : 14, fontWeight: 600,
               padding: '3px 9px', borderRadius: 'var(--radius-element)',
               background: 'rgba(255,255,255,0.16)', letterSpacing: 0.5,
               whiteSpace: 'nowrap',
@@ -313,8 +322,10 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
             </div>
           )}
           <div style={{
-            fontFamily: F.serif, fontSize: shortVp ? 17 : 21, fontWeight: 600,
+            fontFamily: F.serif, fontSize: shortVp ? 17 : compact ? 16 : 21, fontWeight: 600,
             lineHeight: 1.3, minWidth: 0, flex: '1 1 auto',
+            // 縮めた見出しはイベント名を1行に収める（全文は上へ戻ると見える）
+            ...(compact ? { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flexBasis: '100%' } : null),
           }}>
             {ev.title}
           </div>
@@ -322,7 +333,7 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
     
         {/* 日時ブロック。見出しの横に日付・時間を出しているときは重複するので描かない
             （PC・横向きでは見出し行だけで日時が分かる） */}
-        {!showTitleDate && (
+        {!showTitleDate && !compact && (
         <div style={{
           display: 'flex', alignItems: 'center', gap: 10, marginTop: shortVp ? 5 : 14,
           paddingTop: shortVp ? 5 : 14,
@@ -376,131 +387,93 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
     </div>
   );
 
-  // カレンダー登録・共有。横向きでは固定CTAに置かず本文末尾へ移す。
-  const secondaryActions = (
-    <>
-      {/* カレンダー登録（Google / iPhone・その他=.ics） */}
-      <div style={{ display: 'flex', gap: 8 }}>
-        <a
-          href={googleCalendarUrl(ev)} target="_blank" rel="noopener noreferrer"
-          aria-label="Googleカレンダーに追加"
-          style={{
-            flex: 1, height: 42, borderRadius: 8, border: '1px solid var(--border)',
-            background: 'var(--tag-bg)', color: 'var(--text)', textDecoration: 'none',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-            fontSize: 12.5, fontWeight: 600, fontFamily: F.sans, cursor: 'pointer',
-          }}
-        >
-          {ICO.cal('var(--text)', 15)} Googleカレンダー
-        </a>
-        <button
-          onClick={() => downloadIcs(ev)}
-          aria-label="カレンダーに追加（iPhone・その他）"
-          style={{
-            flex: 1, height: 42, borderRadius: 8, border: '1px solid var(--border)',
-            background: 'var(--tag-bg)', color: 'var(--text)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-            fontSize: 12.5, fontWeight: 600, fontFamily: F.sans, cursor: 'pointer',
-          }}
-        >
-          {ICO.cal('var(--text)', 15)} iPhone・その他
-        </button>
-      </div>
-      
-      {/* 共有エリア：「このイベントを共有」ボタン → 展開して手段を選択 */}
-      {!shareOpen ? (
-        <button
-          onClick={() => setShareOpen(true)}
-          aria-label="このイベントを共有"
-          style={{
-            width: '100%', height: 42, borderRadius: 8,
-            border: `1px solid var(--border)`,
-            background: 'var(--tag-bg)', color: 'var(--text)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-            fontSize: 13, fontWeight: 600, fontFamily: F.sans, cursor: 'pointer',
-          }}
-        >
-          {ICO.share('var(--text-muted)', 14)} このイベントを共有
-        </button>
-      ) : (
-        <div>
-          {/* 共有方法の選択ラベル＋閉じるボタン */}
-          <div style={{
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            marginBottom: 7,
-          }}>
-            <span style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: F.sans }}>
-              共有方法を選択してください
-            </span>
-            <button
-              onClick={() => setShareOpen(false)}
-              aria-label="共有メニューを閉じる"
-              style={{
-                background: 'none', border: 'none', cursor: 'pointer',
-                fontSize: 11, color: 'var(--text-muted)', fontFamily: F.sans, padding: '2px 4px',
-              }}
-            >
-              閉じる
-            </button>
-          </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            {/* X (旧Twitter) でシェア */}
-            <a
-              href={xShareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X (旧Twitter) でシェア"
-              style={{
-                flex: 1, height: 42, borderRadius: 8,
-                background: '#000', color: '#fff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                textDecoration: 'none', fontSize: 11, fontWeight: 700, fontFamily: F.sans,
-              }}
-            >
-              {ICO.twitterX('#fff', 13)}
-              <span>X でシェア</span>
-            </a>
-      
-            {/* LINE で送る */}
-            <a
-              href={lineShareUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LINE で送る"
-              style={{
-                flex: 1, height: 42, borderRadius: 8,
-                background: '#06C755', color: '#fff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                textDecoration: 'none', fontSize: 11, fontWeight: 700, fontFamily: F.sans,
-              }}
-            >
-              {ICO.lineApp('#fff', 14)}
-              <span>LINE で送る</span>
-            </a>
-      
-            {/* URLをコピー */}
-            <button
-              onClick={handleCopy}
-              aria-label="URLをコピー"
-              style={{
-                flex: 1, height: 42, borderRadius: 8, border: '1px solid var(--border)',
-                background: copied ? `${primary}18` : 'var(--tag-bg)',
-                color: copied ? 'var(--brand-fg)' : 'var(--text-muted)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                fontSize: 11, fontWeight: 600, fontFamily: F.sans,
-                cursor: 'pointer', transition: 'background 0.2s, color 0.2s',
-              }}
-            >
-              {copied
-                ? <>{ICO.check('var(--brand-fg)', 12)} コピー済</>
-                : <>{ICO.copy('var(--text-muted)', 13)} URLをコピー</>
-              }
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+  // 「予定に追加」「共有」の選択肢（下部の小さいボタンから開く）。
+  // 以前は下部にボタン4つ（約170px）を固定しており、縦持ちスマホで本文が画面の半分以下しか見えなかった（2026-12-06）
+  const optBtn = {
+    flex: 1, height: 42, borderRadius: 8, border: '1px solid var(--border)',
+    background: 'var(--tag-bg)', color: 'var(--text)', textDecoration: 'none',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+    fontSize: 12.5, fontWeight: 600, fontFamily: F.sans, cursor: 'pointer',
+  };
+  const calendarOptions = (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <a href={googleCalendarUrl(ev)} target="_blank" rel="noopener noreferrer"
+        aria-label="Googleカレンダーに追加" style={optBtn} onClick={() => setSheet(null)}>
+        {ICO.cal('var(--text)', 15)} Googleカレンダー
+      </a>
+      <button onClick={() => { downloadIcs(ev); setSheet(null); }}
+        aria-label="カレンダーに追加（iPhone・その他）" style={optBtn}>
+        {ICO.cal('var(--text)', 15)} iPhone・その他
+      </button>
+    </div>
   );
+  const shareOptions = (
+    <div style={{ display: 'flex', gap: 8 }}>
+      {/* X (旧Twitter) でシェア */}
+      <a
+        href={xShareUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X (旧Twitter) でシェア"
+        style={{
+          flex: 1, height: 42, borderRadius: 8,
+          background: '#000', color: '#fff',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+          textDecoration: 'none', fontSize: 11, fontWeight: 700, fontFamily: F.sans,
+        }}
+      >
+        {ICO.twitterX('#fff', 13)}
+        <span>X でシェア</span>
+      </a>
+
+      {/* LINE で送る */}
+      <a
+        href={lineShareUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LINE で送る"
+        style={{
+          flex: 1, height: 42, borderRadius: 8,
+          background: '#06C755', color: '#fff',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+          textDecoration: 'none', fontSize: 11, fontWeight: 700, fontFamily: F.sans,
+        }}
+      >
+        {ICO.lineApp('#fff', 14)}
+        <span>LINE で送る</span>
+      </a>
+
+      {/* URLをコピー */}
+      <button
+        onClick={handleCopy}
+        aria-label="URLをコピー"
+        style={{
+          flex: 1, height: 42, borderRadius: 8, border: '1px solid var(--border)',
+          background: copied ? `${primary}18` : 'var(--tag-bg)',
+          color: copied ? 'var(--brand-fg)' : 'var(--text-muted)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+          fontSize: 11, fontWeight: 600, fontFamily: F.sans,
+          cursor: 'pointer', transition: 'background 0.2s, color 0.2s',
+        }}
+      >
+        {copied
+          ? <>{ICO.check('var(--brand-fg)', 12)} コピー済</>
+          : <>{ICO.copy('var(--text-muted)', 13)} URLをコピー</>
+        }
+      </button>
+    </div>
+  );
+  const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const toggleSheet = (name) => setSheet(prev => (prev === name ? null : name));
+  // 端末の共有メニューがあればそれを使う（LINE・メール等も選べる）。無い環境は X・LINE・コピーを出す
+  const onShare = () => { if (canNativeShare) { setSheet(null); handleNativeShare(); } else toggleSheet('share'); };
+  const smallAction = (active) => ({
+    flexShrink: 0, width: 62, minHeight: 46, borderRadius: 8, cursor: 'pointer',
+    border: `1px solid ${active ? 'var(--brand-fg)' : 'var(--border)'}`,
+    background: active ? 'var(--tag-bg)' : 'var(--card)', color: 'var(--text)',
+    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
+    fontSize: 10.5, fontWeight: 600, fontFamily: F.sans, padding: '4px 2px', lineHeight: 1.2,
+  });
 
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--bg)', fontFamily: F.sans }}>
@@ -511,7 +484,7 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
            ホームから直接開くとデスクトップでは幅いっぱい（約1200px）になり、
            「降水確率 …… 30%」のように行が間延びして読みにくい。
            一覧の2ペイン（約700px）と体感を揃えるため上限を設ける。 */}
-      <div ref={bodyRef} style={{ flex: 1, overflowY: 'auto', WebkitOverflowScrolling: 'touch', padding: '16px 0' }}>
+      <div ref={bodyRef} onScroll={onBodyScroll} style={{ flex: 1, overflowY: 'auto', WebkitOverflowScrolling: 'touch', padding: '16px 0' }}>
         {shortVp && heroHeader}
         <div style={{ maxWidth: sideBySide ? 1200 : 860, margin: '0 auto', width: '100%' }}>
 
@@ -524,10 +497,6 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
         <div style={sideBySide
           ? { display: 'flex', alignItems: 'flex-start', gap: 4 }
           : undefined}>
-          <div style={sideBySide ? { flex: '1 1 0', minWidth: 0 } : undefined}>
-            {/* 開催日の天気（詳細画面でのみ遅延取得） */}
-            <WeatherCard event={ev} theme={theme} />
-          </div>
           <div style={sideBySide ? { flex: '1 1 0', minWidth: 0 } : undefined}>
 
         {/* 開催場所 + 地図 */}
@@ -650,12 +619,16 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
           </div>
         </div>
 
+        {/* 公共交通機関でのアクセス（押したときだけ駅データ・位置情報を使う）。開催場所のすぐ下に置く */}
+        <AccessGuide ev={ev} online={online} />
+          </div>
+          <div style={sideBySide ? { flex: '1 1 0', minWidth: 0 } : undefined}>
+            {/* 開催日の天気（詳細画面でのみ遅延取得）。会場の方が先に知りたい情報なので開催場所の後ろに置く（2026-12-06） */}
+            <WeatherCard event={ev} theme={theme} />
           </div>
         </div>
-        {/* ここまでが 天気 / 開催場所 の横並びブロック */}
+        {/* ここまでが 開催場所 / 天気 の横並びブロック */}
 
-        {/* 公共交通機関でのアクセス（押したときだけ駅データ・位置情報を使う） */}
-        <AccessGuide ev={ev} online={online} />
 
         {/* 会場の広さくらべ（駐屯地・基地のときだけ。東京ドーム・ディズニーと比べる） */}
         <SizeCompare ev={ev} />
@@ -842,37 +815,53 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
             </div>
           </div>
         )}
-        {shortVp && (
-          <div style={{ padding: '4px 16px 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {secondaryActions}
-          </div>
-        )}
         </div>
       </div>
 
-      {/* 下部 CTA */}
+      {/* 下部 CTA：主ボタン1つ＋「予定に追加」「共有」の小さいボタン。選択肢はその上に開く */}
       <div style={{
         padding: shortVp ? '6px 12px' : '10px 16px',
         paddingBottom: shortVp ? 'calc(env(safe-area-inset-bottom,0px) + 6px)'
-                               : 'calc(env(safe-area-inset-bottom,0px) + 12px)',
+                               : 'calc(env(safe-area-inset-bottom,0px) + 10px)',
         background: 'var(--card)', borderTop: '1px solid var(--border)',
-        display: 'flex', flexDirection: 'column', gap: shortVp ? 5 : 8, flexShrink: 0,
+        display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0,
       }}>
-        {/* 公式ページボタン */}
-        <button onClick={openUrl} disabled={!targetUrl} style={{
-          width: '100%', minHeight: shortVp ? 36 : 46, border: 'none',
-          background: targetUrl ? primary : 'var(--tag-bg)',
-          color: targetUrl ? '#fff' : 'var(--text-muted)',
-          borderRadius: 8, cursor: targetUrl ? 'pointer' : 'default',
-          fontWeight: 600, fontFamily: F.sans, fontSize: 14, letterSpacing: 0.5,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-        }}>
-          <span>{targetUrl ? (ev.url ? 'イベント詳細・申込方法を見る' : '地本の公式ページを確認') : '公式ページなし'}</span>
-          {targetUrl && ICO.extLink('#fff', 14)}
-        </button>
-
-        {/* 横向きでは本文末尾へ移して固定領域を減らす */}
-        {!shortVp && secondaryActions}
+        {sheet && (
+          <div role="group" aria-label={sheet === 'calendar' ? '予定に追加する方法' : '共有する方法'}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 7 }}>
+              <span style={{ fontSize: 11.5, color: 'var(--text-muted)', fontFamily: F.sans }}>
+                {sheet === 'calendar' ? '追加するカレンダーを選んでください' : '共有方法を選んでください'}
+              </span>
+              <button onClick={() => setSheet(null)} aria-label="閉じる" style={{
+                background: 'none', border: 'none', cursor: 'pointer',
+                fontSize: 12, color: 'var(--text-muted)', fontFamily: F.sans, padding: '4px 6px',
+              }}>閉じる</button>
+            </div>
+            {sheet === 'calendar' ? calendarOptions : shareOptions}
+          </div>
+        )}
+        <div style={{ display: 'flex', gap: 8, alignItems: 'stretch' }}>
+          {/* 公式ページボタン */}
+          <button onClick={openUrl} disabled={!targetUrl} style={{
+            flex: 1, minWidth: 0, minHeight: shortVp ? 40 : 46, border: 'none',
+            background: targetUrl ? primary : 'var(--tag-bg)',
+            color: targetUrl ? '#fff' : 'var(--text-muted)',
+            borderRadius: 8, cursor: targetUrl ? 'pointer' : 'default',
+            fontWeight: 600, fontFamily: F.sans, fontSize: 14, letterSpacing: 0.3, lineHeight: 1.3,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '4px 8px',
+          }}>
+            <span>{targetUrl ? (ev.url ? '詳細・申込方法を見る' : '地本の公式ページを確認') : '公式ページなし'}</span>
+            {targetUrl && ICO.extLink('#fff', 14)}
+          </button>
+          <button onClick={() => toggleSheet('calendar')} aria-expanded={sheet === 'calendar'}
+            aria-label="カレンダーに予定を追加" style={smallAction(sheet === 'calendar')}>
+            {ICO.cal('var(--text)', 16)}<span>予定に追加</span>
+          </button>
+          <button onClick={onShare} aria-expanded={canNativeShare ? undefined : sheet === 'share'}
+            aria-label="このイベントを共有" style={smallAction(sheet === 'share')}>
+            {ICO.share('var(--text)', 16)}<span>共有</span>
+          </button>
+        </div>
       </div>
     </div>
   );

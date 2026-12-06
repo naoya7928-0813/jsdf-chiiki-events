@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect, Suspense } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback, Suspense } from 'react';
 import { ICO } from './Icons';
 import { useIsShortViewport } from '../hooks/useBreakpoint';
 import { sortByDistance, distanceLabel, RADIUS_OPTIONS_KM } from '../../shared/eventDistance.cjs';
@@ -65,18 +65,28 @@ export default function ListScreen({
   }, [activeRegionId]);
 
   // 地方別イベント数（第1段タブのバッジ用）
+  // 件数は「普段の一覧に並ぶもの」で数える＝終了済みはお気に入りのものだけ（2026-12-06。終了済みも数えていたため
+  // ホームの183件と一覧の全国209件が食い違い、並んでいる件数とも合わなかった）
+  const isListedByDefault = useCallback(
+    (ev) => !ev.ended || (favorites?.has(ev.id) ?? false),
+    [favorites],
+  );
+  const listedEvents = useMemo(() => Object.fromEntries(Object.entries(events || {})
+    .map(([k, v]) => [k, Array.isArray(v) ? v.filter(isListedByDefault) : v])), [events, isListedByDefault]);
   const regionCounts = useMemo(() => {
+    const countOf = (evs) => (Array.isArray(evs) ? evs.length : 0);
+    const events = listedEvents;
     const counts = {};
     counts['all'] = Object.entries(events)
       .filter(([k]) => SUPPORTED_PREFECTURES.has(k))
-      .reduce((s, [, evs]) => s + (Array.isArray(evs) ? evs.length : 0), 0);
+      .reduce((s, [, evs]) => s + countOf(evs), 0);
     for (const r of REGIONS) {
       counts[r.id] = r.prefectures
         .filter(p => SUPPORTED_PREFECTURES.has(p.id))
-        .reduce((s, p) => s + (Array.isArray(events[p.id]) ? events[p.id].length : 0), 0);
+        .reduce((s, p) => s + countOf(events[p.id]), 0);
     }
     return counts;
-  }, [events]);
+  }, [listedEvents]);
 
   const list = useMemo(() => {
     if (region === 'all') {
@@ -95,6 +105,10 @@ export default function ListScreen({
     // 都道府県レベル選択
     return events[region] ?? [];
   }, [region, events]);
+
+  // 絞り込みの件数用（普段の一覧に並ぶもの）と、「終了済み」チップの件数
+  const listedByDefault = useMemo(() => list.filter(isListedByDefault), [list, isListedByDefault]);
+  const endedCount = useMemo(() => list.filter(ev => ev.ended).length, [list]);
 
   // 第1段（地方）タブ横スクロール
   const regionTabScrollRef = useRef(null);
@@ -371,6 +385,11 @@ export default function ListScreen({
   // オフライン・取得失敗のときに「確認 <今の時刻>」を出すと、最新を取れたように読める。
   // その場合は最後に取得できた日時を示す（見えている情報がいつ時点かを取り違えさせない）。
   const staleLabel   = stale && lastSyncedAt ? lastSyncedAt : null;
+  // 「確認 22:27」（画面が問い合わせた時刻）だと、データ自体が 18:07 のものでも最新に見える。
+  // 情報がいつ時点のものかが分かるよう、データの更新時刻を出す（2026-12-06）。今年なら年は省く
+  const updatedLabel = typeof updatedAt === 'string' && updatedAt
+    ? (updatedAt.startsWith(`${todayStr.slice(0, 4)}/`) ? updatedAt.slice(5) : updatedAt)
+    : null;
 
   // 更新ボタンの回転アニメーション（spin は main.jsx で定義済み）
   const spinStyle = (isRefreshing || loading)
@@ -394,7 +413,7 @@ export default function ListScreen({
             {/* ⑥ 更新時刻をヘッダーに表示（高さが足りないときは省く） */}
             {!shortVp && (
               <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.55)', marginTop: 3, fontFamily: F.mono }}>
-                {staleLabel ? `最終取得 ${staleLabel}` : `確認 ${checkedLabel}`}
+                {staleLabel ? `最終取得 ${staleLabel}` : updatedLabel ? `データ更新 ${updatedLabel}` : `確認 ${checkedLabel}`}
               </div>
             )}
           </div>
@@ -461,7 +480,7 @@ export default function ListScreen({
               >
                 <span aria-hidden="true" style={{ fontSize: 11 }}>★</span>
                 <span style={{ fontSize: 12, fontWeight: isMine ? 700 : 600, whiteSpace: 'nowrap' }}>{PREFECTURE_INFO[myPref].label}</span>
-                <span style={{ fontSize: 10, fontFamily: F.mono, opacity: 0.75 }}>{Array.isArray(events[myPref]) ? events[myPref].length : 0}</span>
+                <span style={{ fontSize: 10, fontFamily: F.mono, opacity: 0.75 }}>{Array.isArray(listedEvents[myPref]) ? listedEvents[myPref].length : 0}</span>
               </button>
             );
           })()}
@@ -527,7 +546,7 @@ export default function ListScreen({
             {/* 個別都道府県 */}
             {prefTabs.map(p => {
               const isA = activePrefId === p.id;
-              const cnt = (events[p.id] ?? []).length;
+              const cnt = (listedEvents[p.id] ?? []).length;
               return (
                 <button
                   key={p.id}
@@ -629,7 +648,8 @@ export default function ListScreen({
 
       {/* フィルターバー（期間 / カテゴリ / タグ） ── 検索と同時適用可 */}
       <FilterBar
-        events={list}
+        events={listedByDefault}
+        endedCount={endedCount}
         applied={applied}
         activeCategory={activeCategory}
         activeTag={activeTag}
@@ -713,7 +733,7 @@ export default function ListScreen({
               onSearchNationwide={searchNationwide}
               primary={primary}
               prefId={activePrefId}
-              events={events}
+              events={listedEvents}
               onSelectPref={handlePrefClick}
             />
           ) : (
@@ -901,14 +921,18 @@ export default function ListScreen({
                           <button
                             onClick={e => { e.stopPropagation(); onToggleApplied?.(ev.id); }}
                             aria-label={applied?.has(ev.id) ? '申請済みを解除' : '申請済みにする'}
+                            aria-pressed={applied?.has(ev.id) ?? false}
                             style={{
-                              width: 34, height: 34, borderRadius: 8, border: 'none', padding: 0,
+                              width: 44, minHeight: 40, borderRadius: 8, border: 'none', padding: '4px 0 3px',
                               background: applied?.has(ev.id) ? '#16a34a18' : 'var(--tag-bg)',
-                              display: 'flex', alignItems: 'center', justifyContent: 'center',
+                              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
                               cursor: 'pointer', flexShrink: 0,
                             }}
                           >
-                            {ICO.applied(applied?.has(ev.id) ? '#16a34a' : 'var(--icon-muted)', 17, applied?.has(ev.id))}
+                            {ICO.applied(applied?.has(ev.id) ? '#16a34a' : 'var(--icon-muted)', 16, applied?.has(ev.id))}
+                            {/* アイコンだけでは「申請済み」の記録だと分からないため、今の状態を文字で添える（押すと切り替わる。2026-12-06） */}
+                            <span style={{ fontSize: 8.5, lineHeight: 1, fontWeight: 700, whiteSpace: 'nowrap',
+                              color: applied?.has(ev.id) ? '#16a34a' : 'var(--text-muted)' }}>{applied?.has(ev.id) ? '申請済' : '未申請'}</span>
                           </button>
                           {ICO.chev('var(--icon-muted)', 12)}
                         </div>

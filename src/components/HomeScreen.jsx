@@ -12,6 +12,16 @@ import { REGION_BY_ID, SUPPORTED_PREFECTURES, countEventsByRegion, getSupportedP
 
 
 // ─── 地図ホーム画面 ───────────────────────────────────────────
+// ヘッダー右上のボタン。アイコンだけでは何のボタンか分からないため、何をするかが分かる文字を添える
+// （「大きさ」「近く」では伝わらないとの指摘で「広さ比較」「周辺検索」に。2026-12-06）
+const headerBtn = {
+  width: 'clamp(44px, 12.5vw, 50px)', height: 'clamp(44px, 12.5vw, 50px)', borderRadius: 10,
+  background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.22)',
+  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
+  cursor: 'pointer', padding: 0, color: '#fff',
+};
+const headerBtnLabel = { fontSize: 9.5, lineHeight: 1, fontWeight: 600, letterSpacing: 0, whiteSpace: 'nowrap' };
+
 export default function HomeScreen({
   events, loading, error, theme,
   favorites, unreadCount,
@@ -99,29 +109,26 @@ export default function HomeScreen({
             <button
               onClick={() => setSizeOpen(true)}
               aria-label="基地・駐屯地の大きさくらべ"
-              title="大きさくらべ"
+              title="基地・駐屯地の広さを比較"
               style={{
-                width: 'clamp(38px, 11vw, 44px)', height: 'clamp(38px, 11vw, 44px)', borderRadius: 10,
-                background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.22)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                cursor: 'pointer', padding: 0,
+                ...headerBtn,
               }}
             >
-              {ICO.ruler('#fff', 20)}
+              {ICO.ruler('#fff', 18)}
+              <span style={headerBtnLabel}>広さ比較</span>
             </button>
 
             {/* 現在地検索ボタン */}
             <button
               onClick={() => setNearbyOpen(true)}
-              aria-label="近くの施設を検索"
+              aria-label="現在地の周辺の基地・駐屯地を検索"
+              title="周辺の基地・駐屯地を検索"
               style={{
-                width: 'clamp(38px, 11vw, 44px)', height: 'clamp(38px, 11vw, 44px)', borderRadius: 10,
-                background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.22)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                cursor: 'pointer', padding: 0,
+                ...headerBtn,
               }}
             >
-              {ICO.locator('#fff', 18)}
+              {ICO.locator('#fff', 16)}
+              <span style={headerBtnLabel}>周辺検索</span>
             </button>
 
             {/* 通知ベルボタン */}
@@ -129,13 +136,11 @@ export default function HomeScreen({
               onClick={onOpenNotifications}
               aria-label={`通知${unreadCount > 0 ? `（未読${unreadCount}件）` : ''}`}
               style={{
-                width: 'clamp(38px, 11vw, 44px)', height: 'clamp(38px, 11vw, 44px)', borderRadius: 10,
-                background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.22)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                cursor: 'pointer', padding: 0, position: 'relative',
+                ...headerBtn, position: 'relative',
               }}
             >
-              {ICO.bell('#fff', 17)}
+              {ICO.bell('#fff', 16)}
+              <span style={headerBtnLabel}>通知</span>
               {unreadCount > 0 && (
                 <div style={{
                   position: 'absolute', top: -4, right: -4,

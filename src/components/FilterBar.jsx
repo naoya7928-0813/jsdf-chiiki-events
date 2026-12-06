@@ -125,7 +125,7 @@ function ChevUpDown({ up }) {
 
 // ─── フィルターバー（期間 / カテゴリ / タグ） ────────────────────
 export default function FilterBar({
-  events, applied,
+  events, applied, endedCount: endedCountProp,
   activeCategory,
   activeTag,
   activePeriod,
@@ -170,7 +170,8 @@ export default function FilterBar({
     [events, applied]
   );
   // 終了済みの件数（ended フラグ）
-  const endedCount = useMemo(() => events.filter(ev => ev.ended).length, [events]);
+  // 件数は呼び出し側が「普段の一覧に並ぶもの」で渡す（終了済みを含めない）。終了済みチップの数だけは別に受け取る
+  const endedCount = useMemo(() => (Number.isFinite(endedCountProp) ? endedCountProp : events.filter(ev => ev.ended).length), [events, endedCountProp]);
 
   // アクティブなフィルター数（トグルヘッダーのバッジ用）
   const activeCount =
