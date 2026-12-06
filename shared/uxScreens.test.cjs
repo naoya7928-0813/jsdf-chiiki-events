@@ -113,3 +113,18 @@ test('ホーム右上のボタンはアイコンと文字の間を空ける（20
   const m = src.match(/const headerBtn = \{[\s\S]*?gap: (\d+)/);
   assert.ok(m && Number(m[1]) >= 5, 'gap は 5px 以上');
 });
+
+test('公開アプリ・運営画面とも新しい版に切り替わったら読み直す（2026-12-07 ホーム画面アプリに反映されないと報告）', () => {
+  assert.match(read('src/main.jsx'), /reloadOnServiceWorkerUpdate\(\)/);
+  assert.match(read('src/admin-entry.jsx'), /reloadOnServiceWorkerUpdate\(\{/);
+  const sw = read('src/utils/swUpdate.js');
+  // 裏にいる間の切り替わりは、次に画面へ戻ったときに読み直す
+  assert.match(sw, /if \(hidden\) \{ pendingReload = true; return; \}/);
+  // 保存していない入力があるときは自動で読み直さない（運営画面の編集途中）
+  assert.equal((sw.match(/!hasUnsavedInput\(\)/g) || []).length, 2);
+  assert.match(read('src/components/AdminScreen.jsx'), /useUnsavedInput\(hasUnsaved\)/);
+  // 公開アプリの不具合報告の書きかけも守る
+  assert.match(read('src/components/ReportScreen.jsx'), /useUnsavedInput\(status !== 'done'/);
+  // 画面を閉じたら印を外す（unmount で解除）
+  assert.match(read('src/utils/unsavedGuard.js'), /return \(\) => \{ sources\.delete\(token\); \};/);
+});

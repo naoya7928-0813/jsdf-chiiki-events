@@ -27,8 +27,12 @@ window.addEventListener('vite:preloadError', (e) => {
   if (recoverFromChunkError()) e.preventDefault();
 });
 
-// デプロイ後に古い運営画面（precache の admin.html）が残らないようにする
-reloadOnServiceWorkerUpdate();
+// デプロイ後に古い運営画面（precache の admin.html）が残らないようにする。
+// ホーム画面アプリは閉じても裏で残るため、画面に戻ったときにも新しい版を確かめて読み直す
+// （編集途中は内容を消さないよう、自動では読み直さず画面下の案内を出す）
+reloadOnServiceWorkerUpdate({
+  message: '運営画面の新しい版があります。保存してから読み直してください。',
+});
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

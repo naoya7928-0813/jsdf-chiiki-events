@@ -12,6 +12,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { installHScrollFade } from './utils/hscrollFade';
 import { injectGlobalStyles } from './globalStyles';
 import { recoverFromChunkError } from './utils/lazyChunk';
+import { reloadOnServiceWorkerUpdate } from './utils/swUpdate';
 
 // ─── グローバルスタイル（公開/運営で共通） ──────────────────────
 injectGlobalStyles();
@@ -28,6 +29,10 @@ injectSpeedInsights();
 window.addEventListener('vite:preloadError', (e) => {
   if (recoverFromChunkError()) e.preventDefault();
 });
+
+// デプロイ後に古い画面（precache の index.html）が残らないようにする。
+// ホーム画面アプリは閉じても裏で残るため、画面に戻ったときにも新しい版を確かめて読み直す。
+reloadOnServiceWorkerUpdate();
 
 installHScrollFade();
 
