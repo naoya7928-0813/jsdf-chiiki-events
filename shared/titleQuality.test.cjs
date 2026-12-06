@@ -152,6 +152,18 @@ test('isJunkOrStubTitle: 部隊名のみ・助詞終わりの断片を除外す�
   for (const t of valid) assert.equal(isJunkOrStubTitle(t), false, `正規のはず: ${t}`);
 });
 
+test('cleanPlaceText: 地本の部署名だけの会場欄は空にする', () => {
+  assert.equal(cleanPlaceText('募集課'), '');
+  assert.equal(cleanPlaceText('援護課'), '');
+  assert.equal(cleanPlaceText('広報室'), '');
+  assert.equal(cleanPlaceText('自衛隊東京地方協力本部 募集課'), '');
+  assert.equal(cleanPlaceText('東京地本募集課'), '');
+  // 会場名は残す
+  assert.equal(cleanPlaceText('町田市役所3階会議室'), '町田市役所3階会議室');
+  assert.equal(cleanPlaceText('盛岡合同庁舎５階共用会議室'), '盛岡合同庁舎５階共用会議室');
+  assert.equal(cleanPlaceText('募集課前広場'), '募集課前広場');
+});
+
 test('cleanPlaceText: パイプ残骸の除去と事務所リストの排除', () => {
   assert.equal(cleanPlaceText('| 海上自衛隊八戸航空基地（青森県八戸市高館） |'), '海上自衛隊八戸航空基地（青森県八戸市高館）');
   assert.equal(cleanPlaceText('今金地域事務所・八雲地域事務所・江差地域事務所 ほか1拠点'), '');

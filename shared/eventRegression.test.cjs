@@ -31,6 +31,18 @@ test('TEST1: 同一イベントの time が空になったら前回値を維持�
   assert.deepEqual(r.carried.map(c => [c.field, c.action]), [['time', 'carried_over']]);
 });
 
+test('今のルールで会場と認めない前回値（部署名だけ）は引き継がず、消えても回帰に数えない', () => {
+  const prev = base({ place: '募集課' });
+  const next = base({ place: '' });
+  const r = R.mergeNonRegressiveEvent(prev, next, { today: TODAY });
+  assert.equal(r.event.place, '');
+  assert.deepEqual(r.carried.filter(c => c.field === 'place'), []);
+  const a = R.analyzeEventRegressions({ tokyo: [prev] }, { tokyo: [next] }, { today: TODAY });
+  assert.deepEqual(a.fields.filter(f => f.field === 'place'), []);
+  // 正しい会場名はこれまでどおり引き継ぐ
+  assert.equal(R.mergeNonRegressiveEvent(base(), base({ place: '' }), { today: TODAY }).event.place, '宇都宮駐屯地');
+});
+
 // ── TEST 2: deadline / deadlineDate の組 ────────────────────
 test('TEST2: deadline と deadlineDate が消えたら両方を維持する', () => {
   const prev = base({ deadline: '10月2日（金）', deadlineDate: '2026-10-02' });

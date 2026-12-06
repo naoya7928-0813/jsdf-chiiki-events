@@ -12,6 +12,18 @@
 export const UPDATE_NOTES = [
   {
     date:    '2026-12-06',
+    version: '1.51.50',
+    type:    'fix',
+    content: 'イベント情報を修正しました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.51.49',
+    type:    'improvement',
+    content: '地図・お気に入り・絞り込みを使いやすくしました。',
+  },
+  {
+    date:    '2026-12-06',
     version: '1.51.48',
     type:    'fix',
     content: '表示を調整しました。',
