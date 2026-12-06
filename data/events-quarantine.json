@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "count": 5,
   "events": [
     {
@@ -11,19 +11,7 @@
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-06",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "mi-off-20270128-u7giv",
-      "pref": "mie",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用案内はこちら",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-06",
+      "quarantinedAt": "2026-12-07",
       "reason": "日付がタイトルになっている"
     },
     {
@@ -35,7 +23,7 @@
       "place": "",
       "url": "https://www.mod.go.jp/pco/ehime/event.html",
       "source_type": "office_html",
-      "quarantinedAt": "2026-12-06",
+      "quarantinedAt": "2026-12-07",
       "reason": ""
     },
     {
@@ -47,7 +35,7 @@
       "place": "",
       "url": "https://www.mod.go.jp/pco/ehime/event.html",
       "source_type": "office_html",
-      "quarantinedAt": "2026-12-06",
+      "quarantinedAt": "2026-12-07",
       "reason": ""
     },
     {
@@ -59,8 +47,20 @@
       "place": "",
       "url": "https://www.mod.go.jp/pco/ehime/event.html",
       "source_type": "office_html",
-      "quarantinedAt": "2026-12-06",
+      "quarantinedAt": "2026-12-07",
       "reason": ""
+    },
+    {
+      "id": "ka-off-20270128-d6sn5",
+      "pref": "kagawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等募集案内はこちら",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "日付がタイトルになっている"
     }
   ]
 }
