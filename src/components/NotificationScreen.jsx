@@ -67,7 +67,6 @@ export default function NotificationScreen({
       <ScreenHeader
         primary={primary}
         title="通知"
-        subtitle="NOTIFICATIONS"
         onBack={onBack}
         trailing={
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

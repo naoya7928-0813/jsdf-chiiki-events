@@ -10,7 +10,8 @@ import { lazyWithRecovery } from '../utils/lazyChunk';
 // カレンダー表示を選んだときだけ読む
 const CalendarView = lazyWithRecovery(() => import('./CalendarView'));
 import { daysUntil, deadlineDaysUntil, daysLabel, daysColor, daysFgColor, jstTodayStr } from '../utils/date';
-import { isNewlyListed } from '../../shared/eventStatus.cjs';
+import { isNewlyListed, isFinishedToday } from '../../shared/eventStatus.cjs';
+import { peekPendingNearOrigin, clearPendingNearOrigin } from '../utils/nearHandoff';
 import { REGIONS, SUPPORTED_PREFECTURES, PREFECTURE_INFO, NEIGHBORS } from '../data/regionMap';
 
 // ── 地方タブ（第1段）─────────────────────────────────────────
@@ -51,6 +52,7 @@ export default function ListScreen({
   onOpenHome, onOpenDetail, onOpenSettings, onOpenFavorites,
   theme,
   selectedId,   // デスクトップ2ペイン時に右ペインで開いているイベントID（一覧で強調表示）
+  onFirstEvent, // デスクトップ2ペイン時: 一覧の先頭のイベントを知らせる（何も選んでいないとき右ペインに出す）
 }) {
   // 横向きスマホなど高さの足りない画面ではヘッダーを詰める
   const shortVp = useIsShortViewport();
@@ -196,18 +198,10 @@ export default function ListScreen({
   });
 
   // ── 免責バナー 折り畳み ──────────────────────────────────
-  // 初回のみ全文表示し、以降は1行に畳む（詳細画面に免責文言があるため役割は保たれる）。
-  // 既読フラグは localStorage に置く（フィードバック§4-2⑥）。
-  const [noticeRead] = useState(() => {
-    try { return localStorage.getItem('jsdf-notice-read') === '1'; } catch { return false; }
-  });
+  // 常に1行で出し、タップで全文を開く（2行あると狭い画面で一覧の領域を毎回取るため。2026-12-06）。
+  // 詳細画面にも同じ趣旨の注記がある
   const [noticeExpanded, setNoticeExpanded] = useState(false);
-  useEffect(() => {
-    // 今回の表示をもって既読とし、次回以降は畳む（当回は全文のまま見せる）
-    if (!noticeRead) { try { localStorage.setItem('jsdf-notice-read', '1'); } catch {} }
-  }, [noticeRead]);
-  // 高さが足りない画面では、未読でも1行に畳む（タップで全文を表示できる）。
-  const noticeFolded = (noticeRead || shortVp) && !noticeExpanded;
+  const noticeFolded = !noticeExpanded;
 
   // ── カテゴリ・タグ・期間・種別 フィルター ─────────────────
   const [activeCategory, setActiveCategory] = useState('all');
@@ -215,7 +209,12 @@ export default function ListScreen({
   const [activePeriod,   setActivePeriod]   = useState('all');
   const [activeBranch,   setActiveBranch]   = useState('all');
   // 現在地から近い順（shared/eventDistance.cjs）。現在地は画面の状態にだけ持ち、送信・保存しない
-  const [geo, setGeo] = useState({ status: 'idle', origin: null, msg: '' });
+  // 窓口検索の「近くで開かれるイベントを見る」から来たときは、取得済みの現在地で近い順から始める
+  const [geo, setGeo] = useState(() => {
+    const o = peekPendingNearOrigin();
+    return o ? { status: 'on', origin: o, msg: '' } : { status: 'idle', origin: null, msg: '' };
+  });
+  useEffect(() => { clearPendingNearOrigin(); }, []);
   const [radiusKm, setRadiusKm] = useState(0);
   const startNearby = () => {
     if (!navigator.geolocation) { setGeo({ status: 'error', origin: null, msg: 'このブラウザは位置情報に対応していません' }); return; }
@@ -300,24 +299,42 @@ export default function ListScreen({
     };
   }, [activeCategory, activeTag, activePeriod, activeBranch, favorites, applied]);
 
-  const filteredList = useMemo(() => list
-    .filter(passFilters)
-    .sort((a, b) => {
-      // 日程未定（date=""）は常に末尾へ
-      if (!a.date && !b.date) return 0;
-      if (!a.date) return 1;
-      if (!b.date) return -1;
-      return new Date(a.date) - new Date(b.date);
-    }), [list, passFilters]);
+  const filteredList = useMemo(() => {
+    // 今日で終わり、書かれた終了時刻を過ぎたものは「本日終了」として後ろへ回す（同じ月の最後に並ぶ）
+    const now = Date.now();
+    const done = new Set(list.filter(ev => isFinishedToday(ev, now)).map(ev => ev.id));
+    return list
+      .filter(passFilters)
+      .sort((a, b) => {
+        // 日程未定（date=""）は常に末尾へ
+        if (!a.date && !b.date) return 0;
+        if (!a.date) return 1;
+        if (!b.date) return -1;
+        const fa = done.has(a.id), fb = done.has(b.id);
+        if (fa !== fb) return fa ? 1 : -1;
+        return new Date(a.date) - new Date(b.date);
+      });
+  }, [list, passFilters]);
 
   // 絞り込みが掛かっているか（0件のときに「解除」を出す）
   const filtersActive = activeCategory !== 'all' || activeTag !== 'all' || activePeriod !== 'all' || activeBranch !== 'all';
   const clearFilters = () => { setActiveCategory('all'); setActiveTag('all'); setActivePeriod('all'); setActiveBranch('all'); };
 
   // 現在地から近い順のときは、会場の位置が分かるものだけを距離順に1グループで出す
-  const nearby = useMemo(() => (
-    geo.status === 'on' && geo.origin ? sortByDistance(filteredList, geo.origin, radiusKm) : null
-  ), [filteredList, geo, radiusKm]);
+  const nearby = useMemo(() => {
+    if (!(geo.status === 'on' && geo.origin)) return null;
+    const r = sortByDistance(filteredList, geo.origin, radiusKm);
+    // 近い順でも、今日の終了時刻を過ぎたものは後ろへ（並びは距離順のまま）
+    const now = Date.now();
+    const live = [], done = [];
+    for (const ev of r.list) (isFinishedToday(ev, now) ? done : live).push(ev);
+    return { ...r, list: [...live, ...done] };
+  }, [filteredList, geo, radiusKm]);
+
+  // 2ペインの右側を空にしないため、いま一覧の先頭に並んでいるイベントを親へ知らせる
+  const firstListed = (nearby ? nearby.list : filteredList).find(ev => !ev.ended) || null;
+  // ID だけでなくイベントの中身が更新されたとき（再取得で中止・時間が変わった等）も知らせ直す
+  useEffect(() => { onFirstEvent?.(firstListed); }, [firstListed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── イベントグループ化 ─────────────────────────────────────
   const grouped = useMemo(() => {
@@ -406,9 +423,6 @@ export default function ListScreen({
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: shortVp ? '0 20px 6px' : '0 20px 10px' }}>
           <div>
-            {!shortVp && (
-              <div style={{ fontSize: 10, letterSpacing: 2, color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>EVENTS</div>
-            )}
             <div style={{ fontFamily: F.serif, fontSize: shortVp ? 16 : 19, fontWeight: 600, letterSpacing: 1, marginTop: shortVp ? 0 : 2 }}>イベント一覧</div>
             {/* ⑥ 更新時刻をヘッダーに表示（高さが足りないときは省く） */}
             {!shortVp && (
@@ -669,6 +683,7 @@ export default function ListScreen({
         <button
           onClick={() => setNoticeExpanded(true)}
           aria-label="免責事項を表示"
+          aria-expanded="false"
           style={{
             display: 'flex', alignItems: 'center', gap: 6, width: '100%',
             padding: '5px 14px', background: 'var(--notice-bg, rgba(120,100,0,0.07))',
@@ -685,17 +700,22 @@ export default function ListScreen({
           </span>
         </button>
       ) : (
-        <div style={{
-          display: 'flex', alignItems: 'flex-start', gap: 6,
-          padding: '7px 14px', background: 'var(--notice-bg, rgba(120,100,0,0.07))',
-          borderBottom: '1px solid var(--notice-border, rgba(120,100,0,0.13))',
-          flexShrink: 0,
-        }}>
+        <button
+          onClick={() => setNoticeExpanded(false)}
+          aria-label="免責事項を閉じる"
+          aria-expanded="true"
+          style={{
+            display: 'flex', alignItems: 'flex-start', gap: 6, width: '100%',
+            padding: '7px 14px', background: 'var(--notice-bg, rgba(120,100,0,0.07))',
+            borderBottom: '1px solid var(--notice-border, rgba(120,100,0,0.13))',
+            border: 'none', cursor: 'pointer', textAlign: 'left', flexShrink: 0,
+          }}
+        >
           <span style={{ display: 'flex', marginTop: 1, flexShrink: 0 }}>{ICO.warn(undefined, 12)}</span>
           <span style={{ fontSize: 10.5, color: 'var(--text-muted)', lineHeight: 1.55 }}>
             当サービスは非公式の情報まとめです。参加・申込・中止・変更などの最新情報は、各地方協力本部の公式ページで必ずご確認ください。
           </span>
-        </div>
+        </button>
       )}
 
       <div ref={listScrollRef} style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', WebkitOverflowScrolling: 'touch', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 60px)' }}>
@@ -759,7 +779,8 @@ export default function ListScreen({
                   const dateColor  = isWeekend ? 'var(--accent-fg)' : 'var(--brand-fg)';
                   const isOngoing  = !!(ev.endDate && ev.date < todayStr);
                   const eventDays  = daysUntil(ev.endDate || ev.date);
-                  const dlDays     = deadlineDaysUntil(ev.deadline);
+                  const finishedToday = !ev.ended && isFinishedToday(ev);
+                  const dlDays     = finishedToday ? null : deadlineDaysUntil(ev.deadline);
                   const sourceLabel = officeSourceLabel(ev);
                   // 開催まで7日以内、または締切まで7日以内のときバッジ表示。
                   // 締切は一覧を眺めるだけで優先度が分かるよう表示窓を広げ、
@@ -869,7 +890,11 @@ export default function ListScreen({
                               </span>
                             )}
                             {/* 開催カウントダウン（7日以内・締切バッジ非表示時） */}
-                            {showEvent && !showDl && (
+                            {finishedToday ? (
+                              <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 3, background: '#6b7280', color: '#fff', letterSpacing: 0.5, flexShrink: 0 }}>
+                                本日終了
+                              </span>
+                            ) : showEvent && !showDl && (
                               <span style={{
                                 fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 3,
                                 background: `${daysColor(eventDays, primary, accent)}18`,

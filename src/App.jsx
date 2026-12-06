@@ -170,6 +170,8 @@ export default function App({ operator = false }) {
   // 404 の理由（'event'=掲載終了/存在しないイベント, 'path'=不明なURL）
   const [notFoundReason, setNotFoundReason] = useState('path');
   const [detailEvent, setDetailEvent] = useState(null);
+  // PC の2ペインで、まだ何も選んでいないときに右側へ出す先頭のイベント（URL・閲覧数には反映しない。2026-12-06）
+  const [previewEvent, setPreviewEvent] = useState(null);
   const [detailBack,  setDetailBack]  = useState('region');
   const [legalDoc,    setLegalDoc]    = useState(null);
   const [reportTarget, setReportTarget] = useState(null);  // 報告対象イベント（詳細から報告時）
@@ -776,14 +778,16 @@ export default function App({ operator = false }) {
                 onOpenDetail={(ev) => openDetail(ev, 'list')}
                 onOpenSettings={() => setScreen('settings')}
                 onOpenFavorites={() => setScreen('favorites')}
-                selectedId={detailEvent?.id}
+                selectedId={(detailEvent || previewEvent)?.id}
+                onFirstEvent={setPreviewEvent}
               />
             </div>
             <div style={{ flex: 1, minWidth: 0, height: '100%', position: 'relative', background: 'var(--bg)' }}>
-              {detailEvent ? (
+              {(detailEvent || previewEvent) ? (
                 <DetailScreen
-                  key={detailEvent.id}
-                  event={detailEvent}
+                  key={(detailEvent || previewEvent).id}
+                  event={detailEvent || previewEvent}
+                  preview={!detailEvent}
                   weatherMapMode={weatherMapMode}
                   theme={theme}
                   favorites={favorites}
@@ -794,7 +798,7 @@ export default function App({ operator = false }) {
                   onMarkApplied={handleMarkApplied}
                   adminAuthed={adminAuthed}
                   onEditEvent={editEventAsAdmin}
-                  onBack={() => setDetailEvent(null)}
+                  onBack={() => { if (detailEvent) setDetailEvent(null); else setPreviewEvent(null); }}
                   allEvents={events}
                   updatedAt={updatedAt}
                   onOpenEvent={(e) => openDetail(e, detailBack)}

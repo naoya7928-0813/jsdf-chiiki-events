@@ -273,3 +273,27 @@ test('isNewlyListed: 初回掲載から3日以内・未終了だけを新着に�
   assert.equal(isNewlyListed({ firstSeen: '2026-12-09', date: '2026-12-20' }, today), false);  // 未来の初回掲載日は不正
   assert.equal(isNewlyListed(null, today), false);
 });
+
+test('isFinishedToday: 今日で終わり、書かれた終了時刻を過ぎたものだけ true（2026-12-06）', () => {
+  const { isFinishedToday, endTimeMinutes } = require('./eventStatus.cjs');
+  const at = (iso) => Date.parse(iso); // UTC。JST は +9 時間
+  const ev = { date: '2026-12-06', time: '10:00～14:00' };
+  assert.equal(isFinishedToday(ev, at('2026-12-06T04:59:00Z')), false); // 13:59 JST
+  assert.equal(isFinishedToday(ev, at('2026-12-06T05:00:00Z')), true);  // 14:00 JST
+  // 開始時刻だけ・終日・空は判断しない
+  for (const time of ['10:00', '終日', '', null]) {
+    assert.equal(isFinishedToday({ date: '2026-12-06', time }, at('2026-12-06T14:00:00Z')), false, String(time));
+  }
+  // 連日開催は最終日だけ
+  assert.equal(isFinishedToday({ date: '2026-12-06', endDate: '2026-12-07', time: '10:00～14:00' }, at('2026-12-06T06:00:00Z')), false);
+  assert.equal(isFinishedToday({ date: '2026-12-05', endDate: '2026-12-06', time: '10:00～14:00' }, at('2026-12-06T06:00:00Z')), true);
+  // 明日のイベント・日をまたぐ書き方は false
+  assert.equal(isFinishedToday({ date: '2026-12-07', time: '10:00～14:00' }, at('2026-12-06T14:00:00Z')), false);
+  assert.equal(endTimeMinutes('18:00～02:00'), null);
+  assert.equal(endTimeMinutes('9:30-16:45'), 16 * 60 + 45);
+  // 複数の回はいちばん遅い終了時刻で判定する（兵庫 hy-20261206-ty1md）
+  const multi = { date: '2026-12-06', time: '10:00～11:00 / 13:00～14:00 / 15:00～16:00 / 16:00～17:00' };
+  assert.equal(endTimeMinutes(multi.time), 17 * 60);
+  assert.equal(isFinishedToday(multi, at('2026-12-06T03:00:00Z')), false); // 12:00 JST
+  assert.equal(isFinishedToday(multi, at('2026-12-06T08:00:00Z')), true);  // 17:00 JST
+});

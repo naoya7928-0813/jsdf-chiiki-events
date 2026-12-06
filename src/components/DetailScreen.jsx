@@ -25,7 +25,7 @@ function officeSourceLabel(ev) {
   return null;
 }
 
-export default function DetailScreen({ event, onBack, theme, favorites, applied, onToggleFavorite, onToggleApplied, autoApply, onMarkApplied, onReport, adminAuthed, onEditEvent, weatherMapMode = 'auto', allEvents = null, updatedAt = null, onOpenEvent = null }) {
+export default function DetailScreen({ event, onBack, theme, favorites, applied, onToggleFavorite, onToggleApplied, autoApply, onMarkApplied, onReport, adminAuthed, onEditEvent, weatherMapMode = 'auto', allEvents = null, updatedAt = null, onOpenEvent = null, preview = false }) {
   // ── フック（Rules of Hooks: 早期 return の前に宣言する） ─────────
   const [copied,    setCopied]    = useState(false);
   // 下部の「予定に追加」「共有」で開く選択肢（null | 'calendar' | 'share'）
@@ -48,7 +48,8 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
   // 閲覧数の計測。イベントIDが変わったときだけ（同じ画面内の再描画・状態更新・自動更新では送らない）。
   // 重複・運営者の閲覧の除外は recordView 側
   const viewedId = event?.id;
-  useEffect(() => { recordView(viewedId, { admin: !!adminAuthed }); }, [viewedId, adminAuthed]);
+  // PC の2ペインで自動表示した先頭のイベント（preview）は、利用者が開いたものではないので数えない
+  useEffect(() => { if (!preview) recordView(viewedId, { admin: !!adminAuthed }); }, [viewedId, adminAuthed, preview]);
 
   // 本文の実寸で「天気」と「開催場所+地図」を横並びにするか決める。
   //
@@ -570,21 +571,7 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
                         ※ 会場の正確な位置ではありません。地域（{ev.place}）の中心付近を表示しています。会場は公式ページでご確認ください。
                       </div>
                     )}
-                    {/* Google Maps で開くリンク */}
-                    <a
-                      href={`https://maps.google.com/maps?q=${mapQuery}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-                        marginTop: 8, padding: '10px 12px', borderRadius: 8,
-                        border: `1px solid ${primary}33`, color: 'var(--brand-fg)',
-                        fontSize: 13, textDecoration: 'none', fontFamily: F.sans,
-                        background: `${primary}06`,
-                      }}
-                    >
-                      {ICO.extLink('var(--brand-fg)', 13)} Google Maps で開く
-                    </a>
+                    {/* 地図の下の「Google Maps で開く」は、地図の中の「マップで開く」と同じだったので外した（経路は下のアクセス案内。2026-12-06） */}
                   </>
                 )}
               </>

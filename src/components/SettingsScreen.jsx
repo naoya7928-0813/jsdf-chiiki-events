@@ -101,7 +101,6 @@ export default function SettingsScreen({
         paddingBottom: 14, background: primary, color: '#fff', flexShrink: 0,
       }}>
         <div style={{ padding: '0 20px 10px' }}>
-          <div style={{ fontSize: 10, letterSpacing: 2, color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>SETTINGS</div>
           <div style={{ fontFamily: F.serif, fontSize: 19, fontWeight: 600, letterSpacing: 1, marginTop: 2 }}>ユーザー設定</div>
         </div>
       </div>
@@ -224,12 +223,12 @@ export default function SettingsScreen({
           }
         </div>
 
-        {/* ─ 1.5 オートモード（自動更新設定） ─ */}
+        {/* ─ 1.5 最新の情報を自動で読み込む（旧「オートモード」。何をするか分かる名前に。2026-12-06） ─ */}
         <GroupTitle>アプリケーション設定</GroupTitle>
         <Card>
           <ToggleRow
-            label="オートモード (自動更新)"
-            sub="5分ごとの自動更新と、バックグラウンド復帰時の自動再取得を行います"
+            label="最新の情報を自動で読み込む"
+            sub="イベント情報は1日3回更新されます。オンにすると、アプリを開いている間やアプリに戻ったときに自動で反映します"
             on={autoMode}
             onChange={() => onAutoModeChange(!autoMode)}
             primary={primary}
