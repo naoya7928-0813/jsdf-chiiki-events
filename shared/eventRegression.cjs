@@ -295,11 +295,12 @@ function carryOverVanishedPrefs(prevData, nextData, { today, isCountable } = {})
  *   - 今回のデータに同じ id が無い
  *   - 同じ地本・同じ開催日・同名のイベントが今回のデータに無い（ID が変わっただけの二重掲載を作らない）
  *   - 現行の公開基準を満たす（isCountable。品質ルールで正当に外れたものは戻さない）
+ *   - 今回のスクレイプで取れていない（excludeIds に無い。取れたうえで段3・検疫・重複統合で外したものは戻さない）
  * を満たすものだけを引き継ぐ。未終了のイベントは対象外（公式が消した理由が中止の可能性があるため、件数の急減時の
  * carryOverVanishedPrefs だけが扱う）。
  * @returns {{ carried: Object<string, Array>, count: number }}
  */
-function carryOverRecentlyEnded(prevData, nextData, { today, cutoff, isCountable } = {}) {
+function carryOverRecentlyEnded(prevData, nextData, { today, cutoff, isCountable, excludeIds } = {}) {
   const carried = {};
   let count = 0;
   if (!today || !cutoff || !prevData || typeof prevData !== 'object') return { carried, count };
@@ -310,6 +311,7 @@ function carryOverRecentlyEnded(prevData, nextData, { today, cutoff, isCountable
     const sameDayTitles = new Set(current.map(ev => `${ev && ev.date}|${normForDedup((ev && ev.title) || '')}`));
     for (const ev of prevData[k]) {
       if (!ev || !ev.id || !ev.date || nextIds.has(ev.id)) continue;
+      if (excludeIds && excludeIds.has(ev.id)) continue;
       const end = effectiveEnd(ev);
       if (!(end < today && end >= cutoff)) continue;
       if (sameDayTitles.has(`${ev.date}|${normForDedup(ev.title || '')}`)) continue;

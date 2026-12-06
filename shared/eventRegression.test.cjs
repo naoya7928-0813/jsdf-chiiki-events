@@ -321,6 +321,9 @@ test('carryOverRecentlyEnded: 地本サイトから消えた終了直後のイ�
   // 前回データを書き換えない（複製を返す）
   carried.nagano[0].title = 'x';
   assert.equal(prev.nagano[0].title, '【諏訪市】公務員合同説明会');
+  // 今回取れたうえで外したもの（段3の裏付けなし・検疫・重複統合）は戻さない
+  const ex = R.carryOverRecentlyEnded(prev, next, { today, cutoff, isCountable, excludeIds: new Set(['na-1']) });
+  assert.deepEqual(ex.carried.nagano.map(e => e.id), ['na-4']);
   // 引数が欠けていれば何もしない
   assert.equal(R.carryOverRecentlyEnded(prev, next, { today }).count, 0);
   assert.equal(R.carryOverRecentlyEnded(null, next, { today, cutoff }).count, 0);
@@ -328,5 +331,5 @@ test('carryOverRecentlyEnded: 地本サイトから消えた終了直後のイ�
 
 test('scraper/index.js の writeOutput は終了直後のイベントの引き継ぎを通す', () => {
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'scraper', 'index.js'), 'utf8');
-  assert.match(src, /eventRegression\.carryOverRecentlyEnded\(prevData, data, \{ today, cutoff, isCountable \}\)/);
+  assert.match(src, /eventRegression\.carryOverRecentlyEnded\(prevData, data, \{ today, cutoff, isCountable, excludeIds: scrapedIds \}\)/);
 });
