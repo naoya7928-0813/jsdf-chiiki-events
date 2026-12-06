@@ -4843,6 +4843,14 @@ async function writeOutput(data, timeCutoff = null) {
     }
     regressionReport.prefAlerts = alerts;
 
+    // (1b) 終わったばかりのイベントは、地本サイトから記事が消えても終了後 ENDED_KEEP_DAYS は「終了済み」として残す
+    //      （2026-12-05: 長野・愛知・兵庫の 12/4 のイベントが翌朝には一覧から消え、お気に入りから開くと404だった）
+    {
+      const ended = eventRegression.carryOverRecentlyEnded(prevData, data, { today, cutoff, isCountable });
+      for (const [pref, evs] of Object.entries(ended.carried)) data[pref] = [...(data[pref] || []), ...evs];
+      if (ended.count) console.log(`[終了済み] 地本サイトから消えた終了直後のイベント ${ended.count} 件を、終了後${ENDED_KEEP_DAYS}日まで残します`);
+    }
+
     // (2) 同一イベントの重要項目（時間・会場・締切・年齢条件・座標 等）が今回だけ空になったら前回値を維持
     const prevIdx = eventRegression.buildEventIndex(prevData);
     for (const key of Object.keys(data)) {

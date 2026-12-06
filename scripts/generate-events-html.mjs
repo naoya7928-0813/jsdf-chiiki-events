@@ -253,7 +253,9 @@ function faqSchema(prefLabel) {
 
 /** イベントリスト HTML（<li> 要素）を生成 */
 function renderRows(events) {
-  return events.map(ev => {
+  // 終了済み（終了後7日まで公開データに残る）は開催予定の後ろへ回し、「終了」と明記する（開催予定と見間違えない）
+  const ordered = [...events.filter(ev => !isEnded(ev, today)), ...events.filter(ev => isEnded(ev, today))];
+  return ordered.map(ev => {
     const dateDisplay = ev.endDate
       ? `${esc(ev.date)}（${esc(ev.weekday)}）〜${esc(ev.endDate)}（${esc(ev.endWeekday || '')}）`
       : `${esc(ev.date)}（${esc(ev.weekday)}）`;
@@ -263,7 +265,8 @@ function renderRows(events) {
       linkable(ev)
         ? ` ／ <strong><a href="${esc(eventPath(ev))}">${esc(ev.title)}</a></strong>`
         : ` ／ <strong>${esc(ev.title)}</strong>`,
-      ev.status === 'cancelled' ? ' ／ <b>中止</b>' : ev.status === 'postponed' ? ' ／ <b>延期</b>' : ev.status === 'closed' ? ' ／ 受付終了' : '',
+      ev.status === 'cancelled' ? ' ／ <b>中止</b>' : ev.status === 'postponed' ? ' ／ <b>延期</b>'
+        : isEnded(ev, today) ? ' ／ <b>終了</b>' : ev.status === 'closed' ? ' ／ 受付終了' : '',
       ev.category ? ` ／ カテゴリ：${esc(ev.category)}` : '',
       ev.place    ? ` ／ 会場：${esc(ev.place)}`    : '',
       ev.deadline ? ` ／ 締切：${esc(ev.deadline)}`  : '',
@@ -368,7 +371,7 @@ ${allJsonLd}
   <p>全国の自衛隊地方協力本部が公開するイベントをまとめた非公式サービスです。
   陸上・海上・航空自衛隊の説明会、記念行事、駐屯地・基地の一般公開、体験搭乗など各種イベントを都道府県別に掲載しています。</p>
   <p class="meta">
-    最終更新：${esc(updatedAt)}　／　全 ${allEvents.length} 件掲載<br />
+    最終更新：${esc(updatedAt)}　／　開催予定 ${allEvents.filter(ev => !isEnded(ev, today)).length} 件（終了後7日間は終了済みも掲載）<br />
     はじめての方へ：<a href="${SITE_URL}/guide.html">自衛隊イベント参加ガイド（説明会の流れ・持ち物・申込）</a><br />
     アプリ版（PWA）：<a href="${SITE_URL}/">${SITE_URL}/</a><br />
     開発者向けJSONデータ：<a href="${SITE_URL}/data/events.json">/data/events.json</a>
@@ -455,7 +458,7 @@ for (const [prefKey, prefLabel] of Object.entries(PREF_LABELS)) {
     : '';
 
   const eventBlock = hasEvents
-    ? `  <p class="meta">最終更新：${esc(updatedAt)}　／　${events.length} 件掲載</p>
+    ? `  <p class="meta">最終更新：${esc(updatedAt)}　／　開催予定 ${upcoming.length} 件${events.length > upcoming.length ? `（ほかに終了済み ${events.length - upcoming.length} 件）` : ''}</p>
   <ul>
     ${renderRows(events)}
   </ul>`

@@ -923,3 +923,16 @@ test('愛媛の一次ソース照合（2026-12-05）: 募集種目名だけの�
     assert.equal(isSuspiciousTitle(ok), false, ok);
   }
 });
+
+test('申込・料金の表示だけのタイトルは除外する（2026-12 鹿児島「《要事前予約」）', () => {
+  const Q = require('./titleQuality.cjs');
+  for (const t of ['《要事前予約', '〈要事前予約〉', '要予約', '事前申込制', '予約不要', '※事前予約制', '入場無料', '参加無料！', '申込受付中', '要申込']) {
+    assert.equal(Q.isJunkOrStubTitle(t), true, t);
+  }
+  // イベント名に申込の語が付いているものは残す
+  assert.equal(Q.isJunkOrStubTitle('北部方面隊 東北方面隊 東部方面隊 中部方面隊'), true);
+  assert.equal(Q.isJunkOrStubTitle('中部方面隊 創隊記念行事'), false);
+  for (const ok of ['要予約 駐屯地見学会', '事前予約制 体験搭乗', '入場無料の音楽まつり', '予約受付説明会']) {
+    assert.equal(Q.isJunkOrStubTitle(ok), false, ok);
+  }
+});
