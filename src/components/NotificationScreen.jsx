@@ -12,6 +12,7 @@ function loadNotifRegion() {
 export default function NotificationScreen({
   events, notifHistory, favorites, theme,
   onMarkAllRead, onDeleteNotif, onClearAll, onOpenDetail, onBack,
+  pushSubscribed = null, onOpenSettings,
 }) {
   const { primary, accent } = theme;
 
@@ -137,12 +138,16 @@ export default function NotificationScreen({
           <span style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.5 }}>
             毎日 8:00 / 12:00 / 18:00 頃（1日3回）に更新
           </span>
-          <div style={{
-            marginLeft: 'auto', flexShrink: 0,
-            fontSize: 10, color: 'var(--text-muted)', lineHeight: 1.4, textAlign: 'right',
-          }}>
-            通知設定は<br />設定画面から
-          </div>
+          {/* 以前は「通知設定は設定画面から」という押せない文字だった。押せるボタンにする（2026-12-06） */}
+          {onOpenSettings && (
+            <button onClick={onOpenSettings} style={{
+              marginLeft: 'auto', flexShrink: 0, cursor: 'pointer',
+              fontSize: 11, fontWeight: 600, fontFamily: F.sans, color: 'var(--brand-fg)',
+              background: 'var(--tag-bg)', border: '1px solid var(--border)', borderRadius: 8, padding: '6px 10px',
+            }}>
+              通知の設定
+            </button>
+          )}
         </div>
 
         {/* ── 締切リマインダー ── */}
@@ -190,7 +195,7 @@ export default function NotificationScreen({
 
         {/* ── 通知履歴 ── */}
         {filteredItems.length === 0 ? (
-          <EmptyState />
+          <EmptyState pushSubscribed={pushSubscribed} onOpenSettings={onOpenSettings} primary={primary} />
         ) : (
           <>
             {unreadFiltered.length > 0 && <SectionLabel>新着</SectionLabel>}
@@ -305,7 +310,9 @@ function SectionLabel({ children, color }) {
 }
 
 // ─── 空状態 ───────────────────────────────────────────────────
-function EmptyState() {
+function EmptyState({ pushSubscribed, onOpenSettings, primary }) {
+  // 通知をオンにしていない人には「何も届かない理由」と、オンにする方法を出す（判定前＝null のときは出さない）
+  const off = pushSubscribed === false;
   return (
     <div style={{
       display: 'flex', flexDirection: 'column', alignItems: 'center',
@@ -318,6 +325,19 @@ function EmptyState() {
       <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 8, lineHeight: 1.6 }}>
         新しいイベントが追加されると<br />ここに表示されます
       </div>
+      {off && onOpenSettings && (
+        <>
+          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 16, lineHeight: 1.6 }}>
+            通知がオフになっています。オンにすると、新しいイベントを<br />スマホにお知らせします（地域・種目で絞り込めます）。
+          </div>
+          <button onClick={onOpenSettings} style={{
+            marginTop: 14, minHeight: 44, padding: '0 22px', borderRadius: 10, border: 'none', cursor: 'pointer',
+            background: primary, color: '#fff', fontSize: 14, fontWeight: 600, fontFamily: F.sans,
+          }}>
+            通知をオンにする
+          </button>
+        </>
+      )}
     </div>
   );
 }

@@ -110,7 +110,11 @@ test('App.jsx は旧ドメインでオフラインのお知らせを出さない
 });
 
 test('期限を過ぎたら出さない（消し忘れ防止）', () => {
-  assert.equal(D.decideDomainNotice({ host: NEW_HOST, today: D.SHOW_UNTIL }).show, true);
+  // 新ドメインの「アドレスが変わりました」は MOVED_HERE_UNTIL で終わり、旧ドメインの案内は SHOW_UNTIL まで続く
+  assert.equal(D.decideDomainNotice({ host: NEW_HOST, today: D.MOVED_HERE_UNTIL }).show, true);
+  assert.equal(D.decideDomainNotice({ host: NEW_HOST, today: '2026-12-06' }).show, false);
+  assert.equal(D.decideDomainNotice({ host: OLD_HOST, today: '2026-12-06' }).show, true);
+  assert.equal(D.decideDomainNotice({ host: OLD_HOST, today: D.SHOW_UNTIL }).show, true);
   assert.equal(D.decideDomainNotice({ host: NEW_HOST, today: '2027-01-01' }).show, false);
   assert.equal(D.decideDomainNotice({ host: OLD_HOST, today: '2027-01-01' }).show, false);
   // today が取れない場合も出さない（判定できないなら黙る）

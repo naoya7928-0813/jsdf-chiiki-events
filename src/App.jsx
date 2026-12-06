@@ -899,6 +899,8 @@ export default function App({ operator = false }) {
           onClearAll={handleClearNotifHistory}
           onOpenDetail={(ev) => openDetail(ev, 'notifications')}
           onBack={() => setScreen('home')}
+          pushSubscribed={pushSubscribed}
+          onOpenSettings={() => setScreen('settings')}
         />
       )}
 

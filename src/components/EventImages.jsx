@@ -1,11 +1,12 @@
 // イベント詳細の画像枠。表示の可否は shared/eventImages.cjs の decideImageDisplay が決める。
-// 現在は全体スイッチ（EVENT_IMAGES_ENABLED）が false のため「（現在準備中）」だけを表示する。
+// 現在は全体スイッチ（EVENT_IMAGES_ENABLED）が false のため何も表示しない（2026-12-06。中身の無い「（現在準備中）」の
+// 枠は利用者にとって読む意味がなく、詳細画面を長くするだけだったため外した。表示を始めれば枠ごと出る）。
 import { SectionTitle } from './Shared';
 import { decideImageDisplay } from '../../shared/eventImages.cjs';
 
 export default function EventImages({ ev, enabled }) {
   const d = decideImageDisplay(ev, enabled === undefined ? undefined : { enabled });
-  if (d.state === 'hidden') return null;
+  if (d.state === 'hidden' || d.state === 'preparing') return null;
   return (
     <div style={{ padding: '6px 16px 14px' }}>
       <SectionTitle>画像</SectionTitle>

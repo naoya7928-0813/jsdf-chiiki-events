@@ -12,6 +12,31 @@
 export const UPDATE_NOTES = [
   {
     date:    '2026-12-06',
+    version: '1.51.48',
+    type:    'fix',
+    content: '表示を調整しました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.51.47',
+    type:    'improvement',
+    content: 'ボタンに名前を添え、通知画面から通知をオンにできるようにしました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.51.46',
+    type:    'fix',
+    content: 'イベント一覧の件数が、実際に並ぶ件数と合わないことがあったのを修正しました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.51.45',
+    type:    'improvement',
+    content: 'イベント詳細画面を見やすくしました。',
+    note:    '下へスクロールすると上の見出しが小さくなります。予定への追加と共有は下のボタンから選べます。',
+  },
+  {
+    date:    '2026-12-06',
     version: '1.51.44',
     type:    'fix',
     content: 'イベント情報を修正しました。',
