@@ -122,5 +122,9 @@ test('公開アプリ・運営画面とも新しい版に切り替わったら�
   assert.match(sw, /if \(hidden\) \{ pendingReload = true; return; \}/);
   // 保存していない入力があるときは自動で読み直さない（運営画面の編集途中）
   assert.equal((sw.match(/!hasUnsavedInput\(\)/g) || []).length, 2);
-  assert.match(read('src/components/AdminScreen.jsx'), /setHasUnsavedInput\(dirty\)/);
+  assert.match(read('src/components/AdminScreen.jsx'), /useUnsavedInput\(hasUnsaved\)/);
+  // 公開アプリの不具合報告の書きかけも守る
+  assert.match(read('src/components/ReportScreen.jsx'), /useUnsavedInput\(status !== 'done'/);
+  // 画面を閉じたら印を外す（unmount で解除）
+  assert.match(read('src/utils/unsavedGuard.js'), /return \(\) => \{ sources\.delete\(token\); \};/);
 });

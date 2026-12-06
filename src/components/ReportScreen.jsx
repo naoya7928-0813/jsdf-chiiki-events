@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnsavedInput } from '../utils/unsavedGuard';
 import { ScreenHeader, F } from './Shared';
 import { useOnline } from '../hooks/useOnline';
 
@@ -40,6 +41,8 @@ export default function ReportScreen({ theme, updatedAt, onBack, target }) {
   // （送信ボタンを押させてから失敗させない）。
   const online = useOnline();
   const [showCtx,  setShowCtx]  = useState(false);
+  // 書きかけの報告を、新しい版への自動の読み直しで消さない（swUpdate.js）
+  useUnsavedInput(status !== 'done' && (content.trim() !== '' || contact.trim() !== ''));
 
   const ctx = buildContext(updatedAt);
   const canSend = content.trim().length >= 1 && status !== 'sending' && online;
