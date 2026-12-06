@@ -145,3 +145,16 @@ test('往復変換: 生成した表記を再パースしても同じ日付にな
   const round = parseDateFromText(toJpDateString(first), { now: NOW });
   assert.deepEqual(round, first);
 });
+
+test('休園日・休館日の日付は開催日にしない（2026-12 鹿児島のチラシ）', () => {
+  // チラシ下の施設案内。範囲の後ろ側（1月1日）も拾わない
+  const flyer = 'ハロウィンフェスタ\n〈要事前予約〉\nご予約・お問合せ時間 【11月～3月】9:00～17:00\n休園日 12月29日～1月1日';
+  assert.equal(at(flyer), null);
+  assert.equal(at('休館日：毎週月曜日、12月28日（月）～1月4日（月）'), null);
+  assert.equal(at('定休日 9/1'), null);
+  // 開催日があればそちらを採る
+  assert.deepEqual(at('開催日 8月22日（土）\n休園日 12月29日～1月1日'), { dateStr: '2026-08-22', weekday: '土' });
+  // 「休」を含むだけの開催日は外さない
+  assert.deepEqual(at('夏休み自衛隊見学会 8月22日（土）'), { dateStr: '2026-08-22', weekday: '土' });
+  assert.deepEqual(at('休日の説明会 8月22日（土）'), { dateStr: '2026-08-22', weekday: '土' });
+});

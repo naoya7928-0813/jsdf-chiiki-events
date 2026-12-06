@@ -118,25 +118,25 @@ function extractAllDateParts(text) {
   for (let m = wareki.exec(t); m; m = wareki.exec(t)) {
     const n    = reiwaNum(m[2]);
     const year = m[1] === '令和' ? reiwaToAD(n) : HEISEI_BASE + n;
-    out.push({ year, month: Number(m[3]), day: Number(m[4]), weekday: normalizeWeekday(m[5]), raw: m[0] });
+    out.push({ year, month: Number(m[3]), day: Number(m[4]), weekday: normalizeWeekday(m[5]), raw: m[0], index: m.index });
   }
 
   // 2. 西暦つき漢字表記
   const greg = new RegExp(`(\\d{4})\\s*年\\s*(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*日(?:\\s*[（(](${W})[）)])?`, 'g');
   for (let m = greg.exec(t); m; m = greg.exec(t)) {
-    out.push({ year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), weekday: normalizeWeekday(m[4]), raw: m[0] });
+    out.push({ year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), weekday: normalizeWeekday(m[4]), raw: m[0], index: m.index });
   }
 
   // 3. 西暦つき区切り表記（2026/8/22・2026.8.22・2026-08-22）
   const slashY = new RegExp(`(\\d{4})\\s*[/.\\-]\\s*(\\d{1,2})\\s*[/.\\-]\\s*(\\d{1,2})(?:\\s*[（(](${W})[）)])?`, 'g');
   for (let m = slashY.exec(t); m; m = slashY.exec(t)) {
-    out.push({ year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), weekday: normalizeWeekday(m[4]), raw: m[0] });
+    out.push({ year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), weekday: normalizeWeekday(m[4]), raw: m[0], index: m.index });
   }
 
   // 4. 年なし漢字表記（最頻出。曜日は任意）
   const kanji = new RegExp(`(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*日(?:\\s*[（(](${W})[）)])?`, 'g');
   for (let m = kanji.exec(t); m; m = kanji.exec(t)) {
-    out.push({ year: null, month: Number(m[1]), day: Number(m[2]), weekday: normalizeWeekday(m[3]), raw: m[0] });
+    out.push({ year: null, month: Number(m[1]), day: Number(m[2]), weekday: normalizeWeekday(m[3]), raw: m[0], index: m.index });
   }
 
   // 5. 年なし区切り表記（8/22・8.22）。曜日つき、または日付ラベルの近傍のみ採用する。
@@ -149,10 +149,24 @@ function extractAllDateParts(text) {
     const weekday = normalizeWeekday(m[3]);
     const before  = t.slice(Math.max(0, m.index - 14), m.index);
     if (!weekday && !DATE_LABEL.test(before)) continue;   // 手がかりなし → 分数等と区別できない
-    out.push({ year: null, month, day, weekday, raw: m[0] });
+    out.push({ year: null, month, day, weekday, raw: m[0], index: m.index });
   }
 
-  return out;
+  // 休園日・休館日などの日付は開催日ではない（2026-12 鹿児島: チラシ下の施設案内「休園日 12月29日～1月1日」を
+  // 開催日と読み、10月のハロウィンフェスタが12/29のイベントとして公開されていた）。範囲の後ろ側（1月1日）も外す。
+  return out.filter(p => !isClosedDayContext(t, p.index));
+}
+
+const CLOSED_DAY_RE = new RegExp(
+  '(?:休園日|休館日|定休日|休業日|休場日|休校日|閉館日|閉園日|休診日|年末年始(?:の)?休(?:み|業))'
+  + '[\\s:：は]*'
+  + '(?:(?:毎週|第\\d)?[月火水木金土日](?:曜日?)?(?:[・、,]|\\s)*|(?:\\d{1,2}\\s*月\\s*\\d{1,2}\\s*日|\\d{1,2}\\s*/\\s*\\d{1,2})(?:\\s*[（(][^）)]{0,4}[）)])?\\s*[～〜~\\-・、,]\\s*)*$',
+);
+
+/** 日付の直前が「休園日」等のラベル（範囲の続きを含む）か */
+function isClosedDayContext(t, index) {
+  if (typeof index !== 'number') return false;
+  return CLOSED_DAY_RE.test(t.slice(Math.max(0, index - 30), index));
 }
 
 /**

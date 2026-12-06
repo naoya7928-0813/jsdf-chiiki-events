@@ -287,6 +287,43 @@ function carryOverVanishedPrefs(prevData, nextData, { today, isCountable } = {})
 }
 
 /**
+ * 終わったばかりのイベントを「終了済み」として残す（2026-12-06 導入）。
+ * 画面と公開データは終了後 ENDED_KEEP_DAYS（7日）表示する仕様だが、地本サイトが開催後すぐに記事を消すと
+ * スクレイプで取れなくなり、翌日には一覧から消えていた（2026-12-05 長野・愛知・兵庫の 12/4 のイベント）。
+ * 「さっき見たイベントが無くなった」「お気に入りから開いたら404」にならないよう、前回公開していたもので
+ *   - 開催が終わっている（today より前に終了）かつ 削除期限（cutoff）以降に終了
+ *   - 今回のデータに同じ id が無い
+ *   - 同じ地本・同じ開催日・同名のイベントが今回のデータに無い（ID が変わっただけの二重掲載を作らない）
+ *   - 現行の公開基準を満たす（isCountable。品質ルールで正当に外れたものは戻さない）
+ *   - 今回のスクレイプで取れていない（excludeIds に無い。取れたうえで段3・検疫・重複統合で外したものは戻さない）
+ * を満たすものだけを引き継ぐ。未終了のイベントは対象外（公式が消した理由が中止の可能性があるため、件数の急減時の
+ * carryOverVanishedPrefs だけが扱う）。
+ * @returns {{ carried: Object<string, Array>, count: number }}
+ */
+function carryOverRecentlyEnded(prevData, nextData, { today, cutoff, isCountable, excludeIds } = {}) {
+  const carried = {};
+  let count = 0;
+  if (!today || !cutoff || !prevData || typeof prevData !== 'object') return { carried, count };
+  const nextIds = buildEventIndex(nextData);
+  for (const k of Object.keys(prevData)) {
+    if (!Array.isArray(prevData[k])) continue;
+    const current = Array.isArray(nextData && nextData[k]) ? nextData[k] : [];
+    const sameDayTitles = new Set(current.map(ev => `${ev && ev.date}|${normForDedup((ev && ev.title) || '')}`));
+    for (const ev of prevData[k]) {
+      if (!ev || !ev.id || !ev.date || nextIds.has(ev.id)) continue;
+      if (excludeIds && excludeIds.has(ev.id)) continue;
+      const end = effectiveEnd(ev);
+      if (!(end < today && end >= cutoff)) continue;
+      if (sameDayTitles.has(`${ev.date}|${normForDedup(ev.title || '')}`)) continue;
+      if (isCountable && !isCountable(ev)) continue;
+      (carried[k] = carried[k] || []).push(clone(ev));
+      count++;
+    }
+  }
+  return { carried, count };
+}
+
+/**
  * 同一 id の重要項目の回帰（前回有効 → 今回空）。
  * protectable=true は mergeNonRegressiveEvent が保護すべきだったもの（＝公開データに残っていれば不具合）。
  * @returns {{ fields: Array, notes: Array }}
@@ -427,6 +464,6 @@ module.exports = {
   MISSING_ERROR_MIN, MISSING_ERROR_RATIO, STALE_CARRY_RUNS, updateCarryState,
   isBlankValue, isValidLocation, isMissingField, canonicalUrl, buildEventIndex, isEnded, isCancelledEvent,
   sameSource, sameEventIdentity, isExplicitlyRemoved, samePlace, isDegradedVariant, lostNotesKeywords,
-  mergeNonRegressiveEvent, restoreLostLocation, futureEventsByPref, analyzePrefCountRegressions, carryOverVanishedPrefs,
+  mergeNonRegressiveEvent, restoreLostLocation, futureEventsByPref, analyzePrefCountRegressions, carryOverVanishedPrefs, carryOverRecentlyEnded,
   analyzeEventRegressions, analyzeMissingEvents, summarizeMissingByPref, analyzeTotalDrop, stripInternalFields,
 };

@@ -11,6 +11,19 @@
  */
 export const UPDATE_NOTES = [
   {
+    date:    '2026-12-06',
+    version: '1.51.44',
+    type:    'fix',
+    content: 'イベント情報を修正しました。',
+  },
+  {
+    date:    '2026-12-06',
+    version: '1.51.43',
+    type:    'improvement',
+    content: '終了したイベントが一覧からすぐに消えることがあったのを修正しました。',
+    note:    'お気に入りや「終了済み」の絞り込みから、終了後7日間は確認できます。',
+  },
+  {
     date:    '2026-12-05',
     version: '1.51.42',
     type:    'feature',

@@ -289,3 +289,47 @@ test('restoreLostLocation: ジオコーディング後も座標が無い同一�
   assert.deepEqual(R.restoreLostLocation(base({ date: '2026-09-01', weatherLocation: loc }), base({ date: '2026-09-01', weatherLocation: null }), { today: TODAY }).carried, []);
   assert.deepEqual(R.restoreLostLocation(base({ weatherLocation: loc }), base({ id: 't-2', weatherLocation: null }), { today: TODAY }).carried, []);
 });
+
+test('carryOverRecentlyEnded: 地本サイトから消えた終了直後のイベントを終了後7日まで残す（2026-12-05 長野・愛知・兵庫）', () => {
+  const today = '2026-12-05', cutoff = '2026-11-28';
+  const prev = {
+    updatedAt: '2026/12/04 11:33',
+    nagano: [
+      { id: 'na-1', pref: 'nagano', date: '2026-12-04', title: '【諏訪市】公務員合同説明会' },   // 終了・今回なし → 残す
+      { id: 'na-2', pref: 'nagano', date: '2026-12-20', title: '駐屯地見学会' },                 // 未終了 → 対象外
+      { id: 'na-3', pref: 'nagano', date: '2026-11-20', title: '古い説明会' },                   // 削除期限切れ → 戻さない
+      { id: 'na-4', pref: 'nagano', date: '2026-11-30', endDate: '2026-12-01', title: '連日の体験会' }, // 期限内 → 残す
+      { id: 'na-5', pref: 'nagano', date: '2026-12-03', title: '《要事前予約' },                 // 現行基準で不正 → 戻さない
+    ],
+    aichi: [
+      { id: 'ai-1', pref: 'aichi', date: '2026-12-04', title: '自衛隊制度説明会' },              // 今回も同じ id → 何もしない
+      { id: 'ai-2', pref: 'aichi', date: '2026-12-04', title: '金山所 自衛隊説明会' },           // 今回は別 id で同名 → 二重にしない
+    ],
+  };
+  const next = {
+    nagano: [{ id: 'na-2', pref: 'nagano', date: '2026-12-20', title: '駐屯地見学会' }],
+    aichi: [
+      { id: 'ai-1', pref: 'aichi', date: '2026-12-04', title: '自衛隊制度説明会' },
+      { id: 'ai-9', pref: 'aichi', date: '2026-12-04', title: '金山所 自衛隊説明会' },
+    ],
+  };
+  const isCountable = (ev) => !/^《/.test(ev.title);
+  const { carried, count } = R.carryOverRecentlyEnded(prev, next, { today, cutoff, isCountable });
+  assert.deepEqual(Object.keys(carried), ['nagano']);
+  assert.deepEqual(carried.nagano.map(e => e.id), ['na-1', 'na-4']);
+  assert.equal(count, 2);
+  // 前回データを書き換えない（複製を返す）
+  carried.nagano[0].title = 'x';
+  assert.equal(prev.nagano[0].title, '【諏訪市】公務員合同説明会');
+  // 今回取れたうえで外したもの（段3の裏付けなし・検疫・重複統合）は戻さない
+  const ex = R.carryOverRecentlyEnded(prev, next, { today, cutoff, isCountable, excludeIds: new Set(['na-1']) });
+  assert.deepEqual(ex.carried.nagano.map(e => e.id), ['na-4']);
+  // 引数が欠けていれば何もしない
+  assert.equal(R.carryOverRecentlyEnded(prev, next, { today }).count, 0);
+  assert.equal(R.carryOverRecentlyEnded(null, next, { today, cutoff }).count, 0);
+});
+
+test('scraper/index.js の writeOutput は終了直後のイベントの引き継ぎを通す', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'scraper', 'index.js'), 'utf8');
+  assert.match(src, /eventRegression\.carryOverRecentlyEnded\(prevData, data, \{ today, cutoff, isCountable, excludeIds: scrapedIds \}\)/);
+});

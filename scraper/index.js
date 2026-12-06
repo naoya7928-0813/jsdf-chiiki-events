@@ -4774,6 +4774,13 @@ async function writeOutput(data, timeCutoff = null) {
   // cutoff を渡して、この後どのみち削除される過去イベントに予算を使わないようにする。
   const llmOutcome = await llmReviewEvents(data, today, cutoff, timeCutoff);
 
+  // 今回のスクレイプで取れたイベントの ID（公開判定で外す前）。終了直後のイベントの引き継ぎ（1b）は
+  // 「地本サイトから記事が消えた」ものだけを対象にし、取れたうえで外したもの（段3の裏付けなし・検疫・重複統合）は戻さない
+  const scrapedIds = new Set();
+  for (const key of Object.keys(data)) {
+    if (Array.isArray(data[key])) for (const ev of data[key]) if (ev && ev.id) scrapedIds.add(ev.id);
+  }
+
   // ── 公開判定（既存の規則 + 段3の結果） ─────────────────────────
   for (const key of Object.keys(data)) {
     if (!Array.isArray(data[key])) continue;
@@ -4842,6 +4849,14 @@ async function writeOutput(data, timeCutoff = null) {
       console.warn(`[非退行] ${pref}: 未終了イベントが ${evs.length} → 0 件になったため前回の ${evs.length} 件を維持します`);
     }
     regressionReport.prefAlerts = alerts;
+
+    // (1b) 終わったばかりのイベントは、地本サイトから記事が消えても終了後 ENDED_KEEP_DAYS は「終了済み」として残す
+    //      （2026-12-05: 長野・愛知・兵庫の 12/4 のイベントが翌朝には一覧から消え、お気に入りから開くと404だった）
+    {
+      const ended = eventRegression.carryOverRecentlyEnded(prevData, data, { today, cutoff, isCountable, excludeIds: scrapedIds });
+      for (const [pref, evs] of Object.entries(ended.carried)) data[pref] = [...(data[pref] || []), ...evs];
+      if (ended.count) console.log(`[終了済み] 地本サイトから消えた終了直後のイベント ${ended.count} 件を、終了後${ENDED_KEEP_DAYS}日まで残します`);
+    }
 
     // (2) 同一イベントの重要項目（時間・会場・締切・年齢条件・座標 等）が今回だけ空になったら前回値を維持
     const prevIdx = eventRegression.buildEventIndex(prevData);
