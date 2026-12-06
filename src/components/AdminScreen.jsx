@@ -15,6 +15,7 @@ import ViewStatsPanel, { EventViewStats } from './ViewStatsPanel';
 import EditLogPanel from './EditLogPanel';
 import EventImagesPanel from './EventImagesPanel';
 import { useIsDesktop } from '../hooks/useBreakpoint';
+import { setHasUnsavedInput } from '../utils/unsavedGuard';
 import { swipeDirection, neighborTab } from '../../shared/swipe.cjs';
 import { prefFromAdminPath, adminPathFor, adminPageRelation } from '../../shared/adminPref.cjs';
 
@@ -158,6 +159,15 @@ export default function AdminScreen({ theme, onBack, mode = 'login', onLoggedIn,
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(false);
   const [offices, setOffices] = useState([]);
+  // 保存していない入力があるか（新しい版への自動の読み直しで内容を消さないため。swUpdate.js）
+  useEffect(() => {
+    const { pref: _p, ...rest } = form;
+    const { pref: _e, ...empty } = EMPTY;
+    const dirty = !!editingId || !!uInput || !!pInput
+      || JSON.stringify(rest) !== JSON.stringify(empty)
+      || JSON.stringify(guideValue) !== JSON.stringify(EMPTY_GUIDE_VALUE);
+    setHasUnsavedInput(dirty);
+  }, [form, editingId, uInput, pInput, guideValue]);
   // 権限はサーバーが解決した account.permissions のみで判定（クライアント個人番号は使わない）
   const perms = useMemo(() => new Set(account?.permissions || []), [account]);
   const canCreate = perms.has('event:create');
