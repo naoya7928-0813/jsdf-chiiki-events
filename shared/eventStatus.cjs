@@ -350,12 +350,16 @@ function isNewlyListed(ev, today) {
  * 日付と時刻は日本時間で比べる。
  */
 function endTimeMinutes(time) {
-  const m = String(time || '').match(/(\d{1,2})[:：](\d{2})\s*[~〜～\-－–—]\s*(\d{1,2})[:：](\d{2})/);
-  if (!m) return null;
-  const end = Number(m[3]) * 60 + Number(m[4]);
-  const start = Number(m[1]) * 60 + Number(m[2]);
-  if (end > 24 * 60 || end <= start) return null; // 日をまたぐ・書き間違いは判断しない
-  return end;
+  // 「10:00～11:00 / 13:00～14:00」のように複数の回があるときは、いちばん遅い終了時刻を使う
+  const re = /(\d{1,2})[:：](\d{2})\s*[~〜～\-－–—]\s*(\d{1,2})[:：](\d{2})/g;
+  let latest = null, m;
+  while ((m = re.exec(String(time || '')))) {
+    const start = Number(m[1]) * 60 + Number(m[2]);
+    const end = Number(m[3]) * 60 + Number(m[4]);
+    if (end > 24 * 60 || end <= start) return null; // 日をまたぐ・書き間違いがあれば判断しない
+    if (latest == null || end > latest) latest = end;
+  }
+  return latest;
 }
 function isFinishedToday(ev, now = Date.now()) {
   if (!ev || !ev.date) return false;

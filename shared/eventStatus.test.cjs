@@ -291,4 +291,9 @@ test('isFinishedToday: 今日で終わり、書かれた終了時刻を過ぎた
   assert.equal(isFinishedToday({ date: '2026-12-07', time: '10:00～14:00' }, at('2026-12-06T14:00:00Z')), false);
   assert.equal(endTimeMinutes('18:00～02:00'), null);
   assert.equal(endTimeMinutes('9:30-16:45'), 16 * 60 + 45);
+  // 複数の回はいちばん遅い終了時刻で判定する（兵庫 hy-20261206-ty1md）
+  const multi = { date: '2026-12-06', time: '10:00～11:00 / 13:00～14:00 / 15:00～16:00 / 16:00～17:00' };
+  assert.equal(endTimeMinutes(multi.time), 17 * 60);
+  assert.equal(isFinishedToday(multi, at('2026-12-06T03:00:00Z')), false); // 12:00 JST
+  assert.equal(isFinishedToday(multi, at('2026-12-06T08:00:00Z')), true);  // 17:00 JST
 });

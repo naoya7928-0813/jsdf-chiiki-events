@@ -333,8 +333,8 @@ export default function ListScreen({
 
   // 2ペインの右側を空にしないため、いま一覧の先頭に並んでいるイベントを親へ知らせる
   const firstListed = (nearby ? nearby.list : filteredList).find(ev => !ev.ended) || null;
-  const firstId = firstListed ? firstListed.id : null;
-  useEffect(() => { onFirstEvent?.(firstListed); }, [firstId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // ID だけでなくイベントの中身が更新されたとき（再取得で中止・時間が変わった等）も知らせ直す
+  useEffect(() => { onFirstEvent?.(firstListed); }, [firstListed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── イベントグループ化 ─────────────────────────────────────
   const grouped = useMemo(() => {
