@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-07",
   "limit": 30,
   "summary": {
-    "checked": 199,
-    "flagged": 9,
-    "attempted": 5,
-    "corrected": 0,
-    "unverified": 4,
+    "checked": 205,
+    "flagged": 11,
+    "attempted": 7,
+    "corrected": 4,
+    "unverified": 2,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -14,7 +14,173 @@
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
-  "corrections": [],
+  "corrections": [
+    {
+      "id": "eh-office-20270109-e5hr3",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "reasons": [
+        "タイトルが短すぎる"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "ちらし",
+          "to": "陸上自衛隊高等工科学校生徒募集"
+        },
+        {
+          "field": "endDate",
+          "from": null,
+          "to": "2027-01-11"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "採用イベント"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "学生向け"
+        },
+        {
+          "field": "deadline",
+          "from": null,
+          "to": "11月27日（金）"
+        },
+        {
+          "field": "notes",
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": "試験日は1月9日～11日のうち1日を指定されます"
+        }
+      ]
+    },
+    {
+      "id": "eh-off-20270123-516jb",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
+      "reasons": [
+        "日付がタイトルになっている"
+      ],
+      "changes": [
+        {
+          "field": "address",
+          "from": null,
+          "to": "松山市南梅本町乙115番地"
+        },
+        {
+          "field": "tag",
+          "from": "学生向け",
+          "to": null
+        },
+        {
+          "field": "notes",
+          "from": "昼食は各自用意。受験票・筆記具持参。",
+          "to": "試験会場は志願者数により変更になる場合があります。"
+        }
+      ]
+    },
+    {
+      "id": "na-off-20261207-e27q5",
+      "pref": "nagasaki",
+      "source": "https://www.mod.go.jp/pco/nagasaki/pdf/recruit/20261207_kyuujin.pdf",
+      "reasons": [
+        "イベント語が無く非イベントの兆候がある"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "防衛省職員（任期付自衛官）募集要項をアップしました。",
+          "to": "任期付自衛官募集"
+        },
+        {
+          "field": "endDate",
+          "from": null,
+          "to": "2027-01-22"
+        },
+        {
+          "field": "place",
+          "from": "相浦駐屯地",
+          "to": null
+        },
+        {
+          "field": "address",
+          "from": null,
+          "to": "長崎県佐世保市大潟町678"
+        },
+        {
+          "field": "category",
+          "from": "説明会",
+          "to": "採用イベント"
+        },
+        {
+          "field": "ageRequirement",
+          "from": "自衛官としての勤務期間が1年以上の者",
+          "to": "自衛官としての勤務期間が1年以上の者、本採用予定期間の末日において、満53歳未満の者"
+        },
+        {
+          "field": "deadline",
+          "from": null,
+          "to": "12月18日（金）"
+        },
+        {
+          "field": "notes",
+          "from": null,
+          "to": "採用人員1名"
+        }
+      ]
+    },
+    {
+      "id": "na-off-20261207-e27q5",
+      "pref": "nagasaki",
+      "source": "https://www.mod.go.jp/pco/nagasaki/pdf/recruit/20261207_kyuujin.pdf",
+      "reasons": [
+        "イベント語が無く非イベントの兆候がある"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "防衛省職員（任期付自衛官）募集要項をアップしました。",
+          "to": "任期付自衛官募集"
+        },
+        {
+          "field": "endDate",
+          "from": null,
+          "to": "2027-01-22"
+        },
+        {
+          "field": "place",
+          "from": "相浦駐屯地",
+          "to": null
+        },
+        {
+          "field": "address",
+          "from": null,
+          "to": "長崎県佐世保市大潟町678"
+        },
+        {
+          "field": "category",
+          "from": "説明会",
+          "to": "採用イベント"
+        },
+        {
+          "field": "ageRequirement",
+          "from": "自衛官としての勤務期間が1年以上の者",
+          "to": "自衛官としての勤務期間が1年以上の者、本採用予定期間の末日において、満53歳未満の者"
+        },
+        {
+          "field": "deadline",
+          "from": null,
+          "to": "12月18日（金）"
+        },
+        {
+          "field": "notes",
+          "from": null,
+          "to": "採用人員1名"
+        }
+      ]
+    }
+  ],
   "skipped": [
     {
       "id": "em-20270226-5oqvl",

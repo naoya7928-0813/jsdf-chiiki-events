@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-07",
-  "count": 7,
+  "count": 5,
   "events": [
     {
       "id": "mi-office-20270128-o4a4d",
@@ -10,42 +10,6 @@
       "title": "令和8年度自衛官等採用試験案内",
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-07",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "ib-off-20261207-6sl6z",
-      "pref": "ibaraki",
-      "date": "2026-12-07",
-      "endDate": "",
-      "title": "関東補給処では、下記により任期付自衛官を募集します。",
-      "place": "霞ヶ浦駐屯地",
-      "url": "https://www.mod.go.jp/pco/ibaraki/pdf/fixed20261207_1.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-07",
-      "reason": "イベント語が無く非イベントの兆候がある"
-    },
-    {
-      "id": "ai-office-20270411-44e7n",
-      "pref": "aichi",
-      "date": "2027-04-11",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用案内 ＋",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/aichi/event/r8saiyouannai.jpg",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-07",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "mi-off-20270128-u7giv",
-      "pref": "mie",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用案内はこちら",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-07",
       "reason": "日付がタイトルになっている"
@@ -85,6 +49,18 @@
       "source_type": "office_html",
       "quarantinedAt": "2026-12-07",
       "reason": ""
+    },
+    {
+      "id": "ka-off-20270128-d6sn5",
+      "pref": "kagawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等募集案内はこちら",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "日付がタイトルになっている"
     }
   ]
 }
