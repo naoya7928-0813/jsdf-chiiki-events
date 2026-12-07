@@ -1,7 +1,31 @@
 {
   "updatedAt": "2026-12-07",
-  "count": 5,
+  "count": 9,
   "events": [
+    {
+      "id": "as-off-20270128-tr87l",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "as-off-20270128-i34vl",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "日付がタイトルになっている"
+    },
     {
       "id": "mi-office-20270128-o4a4d",
       "pref": "miyagi",
@@ -13,6 +37,42 @@
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-07",
       "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "mi-off-20270128-ke8x2",
+      "pref": "miyagi",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験案内",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "mi-off-20270128-ke8x2",
+      "pref": "miyagi",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験案内",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/r8rec-schedule.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "ib-off-20261207-6sl6z",
+      "pref": "ibaraki",
+      "date": "2026-12-07",
+      "endDate": "",
+      "title": "関東補給処では、下記により任期付自衛官を募集します。",
+      "place": "霞ヶ浦駐屯地",
+      "url": "https://www.mod.go.jp/pco/ibaraki/pdf/fixed20261207_1.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-07",
+      "reason": "イベント語が無く非イベントの兆候がある"
     },
     {
       "id": "eh-office-20270102-uve5r",
@@ -49,18 +109,6 @@
       "source_type": "office_html",
       "quarantinedAt": "2026-12-07",
       "reason": ""
-    },
-    {
-      "id": "ka-off-20270128-d6sn5",
-      "pref": "kagawa",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等募集案内はこちら",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-07",
-      "reason": "日付がタイトルになっている"
     }
   ]
 }
