@@ -86,6 +86,33 @@
   "aomori": [],
   "iwate": [
     {
+      "id": "iw-office-20261213-88gok",
+      "pref": "iwate",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "title": "採用説明会",
+      "place": "盛岡合同庁舎5階共用会議室",
+      "address": "",
+      "time": "13:00～13:30 / 14:30～15:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/iwate/assets/img/event/until20261213/nenmatsu.jpg",
+      "notes": "掲載元: 募集案内所・地域事務所\n事前参加申込の方へは特典あり",
+      "ageRequirement": null,
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-10-14",
+      "weatherLocation": {
+        "latitude": 39.702,
+        "longitude": 141.154,
+        "label": "岩手県盛岡市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-14T00:44:29.478+09:00"
+      }
+    },
+    {
       "id": "iw-office-20270215-n8vez",
       "pref": "iwate",
       "date": "2027-02-15",
@@ -137,7 +164,7 @@
         "label": "岩手県一関市",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-11-21T11:45:13.219+09:00"
+        "geocodedAt": "2026-11-20T17:45:04.522+09:00"
       }
     },
     {
@@ -166,33 +193,6 @@
         "accuracy": "venue",
         "source": "gsi",
         "geocodedAt": "2026-11-17T18:30:18.129+09:00"
-      }
-    },
-    {
-      "id": "iw-office-20261213-88gok",
-      "pref": "iwate",
-      "date": "2026-12-13",
-      "weekday": "日",
-      "title": "採用説明会",
-      "place": "盛岡合同庁舎5階共用会議室",
-      "address": "",
-      "time": "13:00～13:30 / 14:30～15:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/iwate/assets/img/event/until20261213/nenmatsu.pdf",
-      "notes": "掲載元: 募集案内所・地域事務所\n事前参加申込の方へは特典あり",
-      "ageRequirement": null,
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-10-14",
-      "weatherLocation": {
-        "latitude": 39.702,
-        "longitude": 141.154,
-        "label": "岩手県盛岡市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-10-14T00:44:29.478+09:00"
       }
     },
     {
@@ -265,7 +265,17 @@
       "verifiedBy": "primary-source",
       "verifiedAt": "2026-12-07",
       "deadline": "2月3日（水）",
-      "weekday": "日"
+      "weekday": "日",
+      "firstSeen": "2026-12-08",
+      "deadlineDate": "2027-02-03",
+      "weatherLocation": {
+        "latitude": 39.287,
+        "longitude": 141.113,
+        "label": "岩手県北上市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:45.447+09:00"
+      }
     }
   ],
   "yamagata": [],
@@ -377,6 +387,115 @@
   ],
   "kanagawa": [
     {
+      "id": "ka-office-20270203-fldya",
+      "pref": "kanagawa",
+      "date": "2027-02-03",
+      "weekday": "水",
+      "title": "自衛隊制度・受験説明会",
+      "place": "上大岡募集案内所",
+      "address": "",
+      "time": "10:00～12:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/kamiooka/kami8.11.26-1.jpg",
+      "notes": "掲載元: 上大岡募集案内所\n受験最終受付締切:2月3日(水)まで",
+      "ageRequirement": "18歳～32歳",
+      "deadline": "1月15日（金）",
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "deadlineDate": "2027-01-15",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-24T19:45:02.533+09:00"
+      }
+    },
+    {
+      "id": "ka-office-20261216-5zdkg",
+      "pref": "kanagawa",
+      "date": "2026-12-16",
+      "weekday": "水",
+      "title": "自衛隊制度説明会",
+      "place": "ハローワーク川崎北",
+      "address": "",
+      "time": "13:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/mizo/mizo8.12.8.jpg",
+      "notes": "掲載元: 溝の口募集案内所\n事前申込不要",
+      "ageRequirement": null,
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:46.143+09:00"
+      }
+    },
+    {
+      "id": "verified-kanagawa-ichigao-koan-20261212",
+      "pref": "kanagawa",
+      "date": "2026-12-12",
+      "weekday": "土",
+      "title": "公安系公務員合同説明会",
+      "place": "公益社団法人緑法人会会議室",
+      "address": "",
+      "time": "13:30～17:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/ichigao/ichi8.11.16.jpg",
+      "notes": "掲載元: 市ヶ尾募集案内所\n応募者多数の場合は横浜市青葉区・都筑区・緑区の在住者を優先",
+      "ageRequirement": "15歳以上32歳未満",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:46.517+09:00"
+      }
+    },
+    {
+      "id": "ka-office-20261214-1kbl8",
+      "pref": "kanagawa",
+      "date": "2026-12-14",
+      "weekday": "月",
+      "title": "自衛隊職業ガイダンス",
+      "place": "ハローワーク横須賀",
+      "address": "",
+      "time": "09:30～11:30",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/yokosuka/suka8.11.16.jpg",
+      "notes": "掲載元: 横須賀地域事務所\n予約不要",
+      "ageRequirement": "18歳〜32歳の日本国籍をお持ちの方",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:46.873+09:00"
+      }
+    },
+    {
       "id": "verified-kanagawa-odawara-hw-20261207",
       "pref": "kanagawa",
       "date": "2026-12-07",
@@ -392,25 +511,9 @@
       "verifiedBy": "primary-source",
       "verifiedAt": "2026-12-07",
       "ageRequirement": "18歳以上33歳未満",
-      "weekday": "月"
-    },
-    {
-      "id": "verified-kanagawa-ichigao-koan-20261212",
-      "pref": "kanagawa",
-      "date": "2026-12-12",
-      "title": "公安系公務員合同説明会",
-      "place": "公益社団法人緑法人会 会議室",
-      "address": "",
-      "time": "13:30～17:00",
-      "category": "説明会",
-      "tag": "事前申込制",
-      "url": "https://www.mod.go.jp/pco/kanagawa/mado/ichigao/ichigao.html",
-      "notes": "自衛隊・神奈川県警察・横浜市消防局の合同説明会（東急田園都市線 市が尾駅 徒歩7分）。二次元コードから申込み。",
-      "source_type": "verified_source",
-      "verifiedBy": "primary-source",
-      "verifiedAt": "2026-12-07",
-      "ageRequirement": "15歳以上32歳未満",
-      "weekday": "土"
+      "deadline": null,
+      "weekday": "月",
+      "firstSeen": "2026-12-08"
     },
     {
       "id": "verified-kanagawa-yokosuka-hw-20261214",
@@ -428,7 +531,17 @@
       "verifiedBy": "primary-source",
       "verifiedAt": "2026-12-07",
       "ageRequirement": "18歳以上33歳未満",
-      "weekday": "月"
+      "deadline": null,
+      "weekday": "月",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:46.873+09:00"
+      }
     },
     {
       "id": "verified-kanagawa-kawasaki-hw-20261215",
@@ -446,7 +559,17 @@
       "verifiedBy": "primary-source",
       "verifiedAt": "2026-12-07",
       "ageRequirement": "18歳以上33歳未満",
-      "weekday": "火"
+      "deadline": null,
+      "weekday": "火",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:47.232+09:00"
+      }
     },
     {
       "id": "verified-kanagawa-kamiooka-20270116",
@@ -467,7 +590,17 @@
       "ageRequirement": "18歳以上33歳未満",
       "deadline": "1月15日（金）",
       "weekday": "土",
-      "endWeekday": "日"
+      "endWeekday": "日",
+      "firstSeen": "2026-12-08",
+      "deadlineDate": "2027-01-15",
+      "weatherLocation": {
+        "latitude": 35.448,
+        "longitude": 139.643,
+        "label": "神奈川県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-24T19:45:02.533+09:00"
+      }
     },
     {
       "id": "verified-kanagawa-sagami-guidance-20270223",
@@ -484,7 +617,17 @@
       "source_type": "verified_source",
       "verifiedBy": "primary-source",
       "verifiedAt": "2026-12-07",
-      "weekday": "火"
+      "deadline": null,
+      "weekday": "火・祝",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.596,
+        "longitude": 139.344,
+        "label": "神奈川県相模原市",
+        "accuracy": "address",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:47.595+09:00"
+      }
     }
   ],
   "tokyo": [
@@ -546,12 +689,12 @@
       "statusConfidence": "medium",
       "statusEvidence": "申込締切 2026-11-23",
       "weatherLocation": {
-        "latitude": 35.708,
-        "longitude": 139.753,
-        "label": "東京都文京区",
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都防衛省（市",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-11-09T17:12:02.970+09:00"
+        "geocodedAt": "2026-11-09T17:12:03.557+09:00"
       }
     },
     {
@@ -600,12 +743,12 @@
       "firstSeen": "2026-11-30",
       "deadlineDate": "2026-12-18",
       "weatherLocation": {
-        "latitude": 35.753,
-        "longitude": 139.734,
-        "label": "東京都北区",
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-06-29T16:31:19.672+09:00"
+        "geocodedAt": "2026-11-30T18:59:53.480+09:00"
       }
     },
     {
@@ -654,12 +797,68 @@
       "firstSeen": "2026-11-30",
       "deadlineDate": "2026-12-11",
       "weatherLocation": {
-        "latitude": 35.714,
-        "longitude": 139.408,
-        "label": "東京都立川市",
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-07-02T08:50:36.267+09:00"
+        "geocodedAt": "2026-11-30T18:59:54.466+09:00"
+      }
+    },
+    {
+      "id": "to-office-20261227-ehhzv",
+      "pref": "tokyo",
+      "date": "2026-12-27",
+      "weekday": "日",
+      "title": "休日説明会",
+      "place": "航空自衛隊 府中基地内 府中分駐所",
+      "address": "",
+      "time": "10:00～12:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/fuchu/img/1227_kyujitu.jpg",
+      "notes": "掲載元: 府中分駐所\n保護者の方だけの参加も可",
+      "ageRequirement": "16歳～32歳",
+      "deadline": "12月25日（金）",
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-24",
+      "deadlineDate": "2026-12-25",
+      "weatherLocation": {
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-04T00:38:35.826+09:00"
+      }
+    },
+    {
+      "id": "to-office-20270123-k9619",
+      "pref": "tokyo",
+      "date": "2027-01-23",
+      "weekday": "土",
+      "title": "公務員合同説明会",
+      "place": "石神井消防署",
+      "address": "",
+      "time": "10:00～13:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/nerima/img/0123_goudou.png",
+      "notes": "掲載元: 練馬地域事務所\n事前予約制",
+      "ageRequirement": "高校生～各団体採用年齢の方",
+      "deadline": "1月21日（水）",
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-30",
+      "deadlineDate": "2027-01-21",
+      "weatherLocation": {
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-30T18:59:54.147+09:00"
       }
     },
     {
@@ -687,6 +886,122 @@
         "accuracy": "venue",
         "source": "gsi",
         "geocodedAt": "2026-11-12T17:43:31.110+09:00"
+      }
+    },
+    {
+      "id": "to-office-20261213-jaof3",
+      "pref": "tokyo",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "title": "海上自衛官による職業説明会",
+      "place": "自衛隊東京地方協力本部西東京地域事務所",
+      "address": "",
+      "time": "13:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/nishitokyo/img/1213_kaiji_setumei.png",
+      "notes": "掲載元: 西東京地域事務所\n事前予約者には自衛隊グッズを当日プレゼント",
+      "ageRequirement": "18〜32歳まで",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-26",
+      "weatherLocation": {
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-08-27T21:38:21.729+09:00"
+      }
+    },
+    {
+      "id": "to-office-20261220-5n592",
+      "pref": "tokyo",
+      "date": "2026-12-20",
+      "weekday": "日",
+      "title": "陸上自衛官による職業説明会",
+      "place": "西東京地域事務所",
+      "address": "",
+      "time": "10:00～12:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/nishitokyo/img/1220_rikuji_setumei.png",
+      "notes": "掲載元: 西東京地域事務所\n事前予約で自衛隊グッズプレゼント",
+      "ageRequirement": "18歳から32歳まで",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-26",
+      "weatherLocation": {
+        "latitude": 35.726,
+        "longitude": 139.538,
+        "label": "東京都西東京市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-02T08:50:37.016+09:00"
+      }
+    },
+    {
+      "id": "to-office-20261213-4lc67",
+      "pref": "tokyo",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "title": "公務員合同職業説明会",
+      "place": "渋谷募集案内所",
+      "address": "",
+      "time": "09:00～12:00 / 14:00～17:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/shibuya/img/1213_goudou.jpg",
+      "notes": "掲載元: 渋谷募集案内所\n応募者多数の場合は抽選となります。",
+      "ageRequirement": "高校生以上33歳未満",
+      "deadline": "12月3日（木）",
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "deadlineDate": "2026-12-03",
+      "firstSeen": "2026-10-13",
+      "status": "closed",
+      "statusReason": "締切日経過",
+      "statusSource": "ocr",
+      "statusUpdatedAt": "2026-12-08",
+      "statusConfidence": "medium",
+      "statusEvidence": "申込締切 2026-12-03",
+      "weatherLocation": {
+        "latitude": 35.664,
+        "longitude": 139.698,
+        "label": "東京都渋谷区",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-08-27T21:38:20.863+09:00"
+      }
+    },
+    {
+      "id": "to-office-20261218-mxlfs",
+      "pref": "tokyo",
+      "date": "2026-12-18",
+      "weekday": "金",
+      "title": "女性自衛官による女性のための自衛隊職業説明会",
+      "place": "立川地方合同庁舎2階",
+      "address": "",
+      "time": "13:00～17:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/tachikawa/img/1218-1228_josei.png",
+      "notes": "掲載元: 立川出張所\n事前予約制",
+      "ageRequirement": "高校生以上",
+      "deadline": "12月17日（木）",
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "deadlineDate": "2026-12-17",
+      "weatherLocation": {
+        "latitude": 35.714,
+        "longitude": 139.408,
+        "label": "東京都立川市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-20T22:00:42.715+09:00"
       }
     },
     {
@@ -806,33 +1121,6 @@
       }
     },
     {
-      "id": "to-office-20261220-5n592",
-      "pref": "tokyo",
-      "date": "2026-12-20",
-      "weekday": "日",
-      "title": "陸上自衛官による職業説明会",
-      "place": "西東京地域事務所",
-      "address": "",
-      "time": "10:00～12:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/tokyo/nishitokyo/img/1220_rikuji_setumei.png",
-      "notes": "掲載元: 西東京地域事務所\n事前予約で自衛隊グッズプレゼント",
-      "ageRequirement": "18歳から32歳まで",
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-26",
-      "weatherLocation": {
-        "latitude": 35.726,
-        "longitude": 139.538,
-        "label": "東京都西東京市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-07-02T08:50:37.016+09:00"
-      }
-    },
-    {
       "id": "to-office-20261228-vv6wa",
       "pref": "tokyo",
       "date": "2026-12-28",
@@ -857,151 +1145,6 @@
         "accuracy": "venue",
         "source": "gsi",
         "geocodedAt": "2026-08-27T21:38:21.729+09:00"
-      }
-    },
-    {
-      "id": "to-office-20261227-ehhzv",
-      "pref": "tokyo",
-      "date": "2026-12-27",
-      "weekday": "日",
-      "title": "休日説明会",
-      "place": "航空自衛隊 府中基地内 府中分駐所",
-      "address": "",
-      "time": "10:00～12:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/tokyo/fuchu/img/1227_kyujitu.jpg",
-      "notes": "掲載元: 府中分駐所\n保護者の方だけの参加も可",
-      "ageRequirement": "16歳～32歳",
-      "deadline": "12月25日（金）",
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-24",
-      "deadlineDate": "2026-12-25",
-      "weatherLocation": {
-        "latitude": 35.69,
-        "longitude": 139.692,
-        "label": "東京都",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-11-04T00:38:35.826+09:00"
-      }
-    },
-    {
-      "id": "to-office-20270123-k9619",
-      "pref": "tokyo",
-      "date": "2027-01-23",
-      "weekday": "土",
-      "title": "公務員合同説明会",
-      "place": "石神井消防署",
-      "address": "",
-      "time": "10:00～13:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/tokyo/nerima/img/0123_goudou.png",
-      "notes": "掲載元: 練馬地域事務所\n事前予約制",
-      "ageRequirement": "高校生～各団体採用年齢の方",
-      "deadline": "1月21日（水）",
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-30",
-      "deadlineDate": "2027-01-21",
-      "weatherLocation": {
-        "latitude": 35.69,
-        "longitude": 139.692,
-        "label": "東京都",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-11-30T18:59:54.147+09:00"
-      }
-    },
-    {
-      "id": "to-office-20261213-jaof3",
-      "pref": "tokyo",
-      "date": "2026-12-13",
-      "weekday": "日",
-      "title": "海上自衛官による職業説明会",
-      "place": "自衛隊東京地方協力本部西東京地域事務所",
-      "address": "",
-      "time": "13:00～16:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/tokyo/nishitokyo/img/1213_kaiji_setumei.png",
-      "notes": "掲載元: 西東京地域事務所\n事前予約者には自衛隊グッズを当日プレゼント",
-      "ageRequirement": "18〜32歳まで",
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-26",
-      "weatherLocation": {
-        "latitude": 35.69,
-        "longitude": 139.692,
-        "label": "東京都",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-08-27T21:38:21.729+09:00"
-      }
-    },
-    {
-      "id": "to-office-20261213-4lc67",
-      "pref": "tokyo",
-      "date": "2026-12-13",
-      "weekday": "日",
-      "title": "公務員合同職業説明会",
-      "place": "渋谷募集案内所",
-      "address": "",
-      "time": "09:00～12:00 / 14:00～17:00",
-      "category": "広報活動",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/tokyo/shibuya/img/1213_goudou.jpg",
-      "notes": "掲載元: 渋谷募集案内所\n応募者多数の場合は抽選となります。",
-      "ageRequirement": "高校生以上33歳未満",
-      "deadline": "12月3日（木）",
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "deadlineDate": "2026-12-03",
-      "firstSeen": "2026-10-13",
-      "status": "closed",
-      "statusReason": "締切日経過",
-      "statusSource": "ocr",
-      "statusUpdatedAt": "2026-12-08",
-      "statusConfidence": "medium",
-      "statusEvidence": "申込締切 2026-12-03",
-      "weatherLocation": {
-        "latitude": 35.69,
-        "longitude": 139.692,
-        "label": "東京都",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-12-08T06:05:54.861+09:00"
-      }
-    },
-    {
-      "id": "to-office-20261218-mxlfs",
-      "pref": "tokyo",
-      "date": "2026-12-18",
-      "weekday": "金",
-      "title": "女性自衛官による女性のための自衛隊職業説明会",
-      "place": "立川地方合同庁舎2階",
-      "address": "",
-      "time": "13:00～17:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/tokyo/tachikawa/img/1218-1228_josei.png",
-      "notes": "掲載元: 立川出張所\n事前予約制",
-      "ageRequirement": "高校生以上",
-      "deadline": "12月17日（木）",
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-12-08",
-      "deadlineDate": "2026-12-17",
-      "weatherLocation": {
-        "latitude": 35.714,
-        "longitude": 139.408,
-        "label": "東京都立川市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-10-20T22:00:42.715+09:00"
       }
     },
     {
@@ -1156,6 +1299,60 @@
   ],
   "saitama": [
     {
+      "id": "sa-office-20261208-9cx1a",
+      "pref": "saitama",
+      "date": "2026-12-08",
+      "weekday": "火",
+      "title": "自衛隊職業個別相談会inハローワーク浦和",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "個別",
+      "url": "https://www.mod.go.jp/pco/saitama/",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "source_type": "office_html",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.857,
+        "longitude": 139.649,
+        "label": "埼玉県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:19.230+09:00"
+      }
+    },
+    {
+      "id": "sa-office-20261208-aurar",
+      "pref": "saitama",
+      "date": "2026-12-08",
+      "weekday": "火",
+      "title": "自衛隊職業相談会 in ハローワーク草加",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/saitama/",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "source_type": "office_html",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.857,
+        "longitude": 139.649,
+        "label": "埼玉県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:19.230+09:00"
+      }
+    },
+    {
       "id": "s-20261210-k6oxm",
       "pref": "saitama",
       "date": "2026-12-10",
@@ -1265,60 +1462,6 @@
       }
     },
     {
-      "id": "sa-office-20261208-9cx1a",
-      "pref": "saitama",
-      "date": "2026-12-08",
-      "weekday": "火",
-      "title": "自衛隊職業個別相談会inハローワーク浦和",
-      "place": "",
-      "address": "",
-      "time": "",
-      "category": "説明会",
-      "tag": "個別",
-      "url": "https://www.mod.go.jp/pco/saitama/",
-      "notes": "掲載元: 募集案内所・地域事務所",
-      "ageRequirement": null,
-      "deadline": null,
-      "source_type": "office_html",
-      "source_path": "office",
-      "firstSeen": "2026-12-08",
-      "weatherLocation": {
-        "latitude": 35.857,
-        "longitude": 139.649,
-        "label": "埼玉県",
-        "accuracy": "prefecture",
-        "source": "gsi",
-        "geocodedAt": "2026-06-28T22:18:19.230+09:00"
-      }
-    },
-    {
-      "id": "sa-office-20261208-aurar",
-      "pref": "saitama",
-      "date": "2026-12-08",
-      "weekday": "火",
-      "title": "自衛隊職業相談会 in ハローワーク草加",
-      "place": "",
-      "address": "",
-      "time": "",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/saitama/",
-      "notes": "掲載元: 募集案内所・地域事務所",
-      "ageRequirement": null,
-      "deadline": null,
-      "source_type": "office_html",
-      "source_path": "office",
-      "firstSeen": "2026-12-08",
-      "weatherLocation": {
-        "latitude": 35.857,
-        "longitude": 139.649,
-        "label": "埼玉県",
-        "accuracy": "prefecture",
-        "source": "gsi",
-        "geocodedAt": "2026-06-28T22:18:19.230+09:00"
-      }
-    },
-    {
       "id": "s-20261204-gwagc",
       "pref": "saitama",
       "date": "2026-12-04",
@@ -1386,6 +1529,31 @@
       "ageRequirement": null,
       "deadline": null,
       "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 36.391,
+        "longitude": 139.06,
+        "label": "群馬県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-07-27T14:52:18.494+09:00"
+      }
+    },
+    {
+      "id": "gu-20261213-4juzr",
+      "pref": "gunma",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "title": "【高崎市】第12音楽隊クリスマスファミリーコンサート",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "体験",
+      "tag": "家族向け",
+      "url": "https://www.mod.go.jp/pco/gunma/event.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "firstSeen": "2026-12-08",
       "weatherLocation": {
         "latitude": 36.391,
         "longitude": 139.06,
@@ -2590,10 +2758,64 @@
       }
     },
     {
+      "id": "ai-office-20270113-gjpbk",
+      "pref": "aichi",
+      "date": "2027-01-13",
+      "weekday": "水",
+      "title": "防衛省自衛隊制度説明会",
+      "place": "ハローワーク名古屋南1F相談室",
+      "address": "",
+      "time": "13:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/aichi/contact/kanayama/kanayama_hw2701-03.jpg",
+      "notes": "掲載元: 募集案内所・地域事務所\n説明時間：約30分",
+      "ageRequirement": "18歳から33歳未満の男女",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.18,
+        "longitude": 136.907,
+        "label": "愛知県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T21:26:47.954+09:00"
+      }
+    },
+    {
+      "id": "ai-office-20270108-k5u20",
+      "pref": "aichi",
+      "date": "2027-01-08",
+      "weekday": "金",
+      "title": "自衛隊採用制度説明会",
+      "place": "自衛隊愛知地方協力本部金山募集案内所",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/aichi/contact/kanayama/kanayama_270102.jpg",
+      "notes": "掲載元: 募集案内所・地域事務所\n2次元コードから入力フォームで申込",
+      "ageRequirement": null,
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 35.18,
+        "longitude": 136.907,
+        "label": "愛知県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-14T00:44:31.101+09:00"
+      }
+    },
+    {
       "id": "ai-office-20270211-u9f1y",
       "pref": "aichi",
       "date": "2027-02-11",
-      "weekday": "木",
+      "weekday": "木・祝",
       "title": "機関合同見学会",
       "place": "安城募集案内所",
       "address": "",
@@ -2614,6 +2836,114 @@
         "accuracy": "venue",
         "source": "gsi",
         "geocodedAt": "2026-11-25T19:05:29.693+09:00"
+      }
+    },
+    {
+      "id": "ai-office-20270221-qkl2r",
+      "pref": "aichi",
+      "date": "2027-02-21",
+      "weekday": "日",
+      "title": "公安系公務員ガイダンス",
+      "place": "西尾市役所5階51A～C会議室",
+      "address": "",
+      "time": "13:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/aichi/contact/okazaki/seminar/okazaki_2702.jpg",
+      "notes": "掲載元: 岡崎出張所\n予約不要・入退室自由",
+      "ageRequirement": null,
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-24",
+      "weatherLocation": {
+        "latitude": 34.862,
+        "longitude": 137.062,
+        "label": "愛知県西尾市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-24T20:24:54.540+09:00"
+      }
+    },
+    {
+      "id": "ai-office-20270220-2s390",
+      "pref": "aichi",
+      "date": "2027-02-20",
+      "weekday": "土",
+      "title": "豊橋公務員合同採用説明会",
+      "place": "豊橋合同庁舎6階大会議室",
+      "address": "",
+      "time": "09:30～12:30",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/aichi/contact/toyohashi/img/toyohashi_270220.jpg",
+      "notes": "掲載元: 豊橋地域事務所\n定員100名（定員に達し次第、受付終了）",
+      "ageRequirement": "高校生以上",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 34.769,
+        "longitude": 137.391,
+        "label": "愛知県豊橋市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-25T19:05:30.185+09:00"
+      }
+    },
+    {
+      "id": "ai-office-20270130-oz1wm",
+      "pref": "aichi",
+      "date": "2027-01-30",
+      "weekday": "土",
+      "title": "公安系公務員説明会",
+      "place": "豊川市プリオ生涯学習センター（大講義室)",
+      "address": "",
+      "time": "12:30～17:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/aichi/contact/toyokawa/img/toyokawa_270130.jpg",
+      "notes": "掲載元: 豊川地域事務所\n予約なしの参加も可能",
+      "ageRequirement": "高校生～33歳未満",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 34.827,
+        "longitude": 137.376,
+        "label": "愛知県豊川市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-25T19:05:30.503+09:00"
+      }
+    },
+    {
+      "id": "ai-office-20270116-e1cds",
+      "pref": "aichi",
+      "date": "2027-01-16",
+      "weekday": "土",
+      "title": "自衛隊採用制度説明会",
+      "place": "豊田合同庁舎3階",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/aichi/contact/toyota/seminar/toyota_se270103.jpg",
+      "notes": "掲載元: 豊田地域事務所\n保護者同伴可。募集種目によっては年齢制限あり。",
+      "ageRequirement": "18歳以上52歳未満",
+      "deadline": null,
+      "source_type": "office_ocr",
+      "source_path": "office",
+      "firstSeen": "2026-11-24",
+      "weatherLocation": {
+        "latitude": 35.083,
+        "longitude": 137.156,
+        "label": "愛知県豊田市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-18T08:05:18.470+09:00"
       }
     },
     {
@@ -2695,114 +3025,6 @@
         "accuracy": "venue",
         "source": "gsi",
         "geocodedAt": "2026-11-17T18:30:20.199+09:00"
-      }
-    },
-    {
-      "id": "ai-office-20270220-2s390",
-      "pref": "aichi",
-      "date": "2027-02-20",
-      "weekday": "土",
-      "title": "豊橋公務員合同採用説明会",
-      "place": "豊橋合同庁舎6階大会議室",
-      "address": "",
-      "time": "09:30～12:30",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/aichi/contact/toyohashi/img/toyohashi_270220.jpg",
-      "notes": "掲載元: 豊橋地域事務所\n定員100名（定員に達し次第、受付終了）",
-      "ageRequirement": "高校生以上",
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-25",
-      "weatherLocation": {
-        "latitude": 34.769,
-        "longitude": 137.391,
-        "label": "愛知県豊橋市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-11-25T19:05:30.185+09:00"
-      }
-    },
-    {
-      "id": "ai-office-20270116-e1cds",
-      "pref": "aichi",
-      "date": "2027-01-16",
-      "weekday": "土",
-      "title": "自衛隊採用制度説明会",
-      "place": "豊田合同庁舎3階",
-      "address": "",
-      "time": "",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/aichi/contact/toyota/seminar/toyota_se270103.jpg",
-      "notes": "掲載元: 豊田地域事務所\n保護者同伴可。募集種目によっては年齢制限あり。",
-      "ageRequirement": "18歳以上52歳未満",
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-24",
-      "weatherLocation": {
-        "latitude": 35.083,
-        "longitude": 137.156,
-        "label": "愛知県豊田市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-07-18T08:05:18.470+09:00"
-      }
-    },
-    {
-      "id": "ai-office-20270130-oz1wm",
-      "pref": "aichi",
-      "date": "2027-01-30",
-      "weekday": "土",
-      "title": "公安系公務員説明会",
-      "place": "豊川市プリオ生涯学習センター（大講義室)",
-      "address": "",
-      "time": "12:30～17:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/aichi/contact/toyokawa/img/toyokawa_270130.jpg",
-      "notes": "掲載元: 豊川地域事務所\n予約なしの参加も可能",
-      "ageRequirement": "高校生～33歳未満",
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-25",
-      "weatherLocation": {
-        "latitude": 34.827,
-        "longitude": 137.376,
-        "label": "愛知県豊川市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-11-25T19:05:30.503+09:00"
-      }
-    },
-    {
-      "id": "ai-office-20270221-qkl2r",
-      "pref": "aichi",
-      "date": "2027-02-21",
-      "weekday": "日",
-      "title": "公安系公務員ガイダンス",
-      "place": "西尾市役所5階51A～C会議室",
-      "address": "",
-      "time": "13:00～16:00",
-      "category": "説明会",
-      "tag": "",
-      "url": "https://www.mod.go.jp/pco/aichi/contact/okazaki/seminar/okazaki_2702.jpg",
-      "notes": "掲載元: 岡崎出張所\n予約不要・入退室自由",
-      "ageRequirement": null,
-      "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "firstSeen": "2026-11-24",
-      "weatherLocation": {
-        "latitude": 34.862,
-        "longitude": 137.062,
-        "label": "愛知県西尾市",
-        "accuracy": "venue",
-        "source": "gsi",
-        "geocodedAt": "2026-11-24T20:24:54.540+09:00"
       }
     },
     {
@@ -3872,7 +4094,7 @@
         "label": "兵庫県",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-11-27T13:09:05.138+09:00"
+        "geocodedAt": "2026-12-08T21:26:48.311+09:00"
       }
     },
     {
@@ -3898,7 +4120,7 @@
         "label": "兵庫県",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-11-27T13:09:05.616+09:00"
+        "geocodedAt": "2026-12-08T21:26:48.718+09:00"
       }
     },
     {
@@ -3957,7 +4179,7 @@
       "id": "hy-20270223-358ys",
       "pref": "hyogo",
       "date": "2027-02-23",
-      "weekday": "火",
+      "weekday": "火・祝",
       "title": "公務員合同説明会",
       "place": "西宮市市民・大学共創プラザ (アクタ西宮東館6階)",
       "address": "",
@@ -4435,7 +4657,7 @@
       "id": "to-office-20270111-ke523",
       "pref": "tokushima",
       "date": "2027-02-11",
-      "weekday": "木",
+      "weekday": "木・祝",
       "title": "UH-1J体験搭乗（北徳島分屯地）",
       "place": "北徳島分屯地（徳島航空基地）",
       "address": "",
@@ -4450,13 +4672,14 @@
       "source_path": "office",
       "firstSeen": "2026-12-03",
       "weatherLocation": {
-        "latitude": 34.066,
-        "longitude": 134.559,
+        "latitude": 34.126,
+        "longitude": 134.547,
         "label": "徳島県",
-        "accuracy": "prefecture",
+        "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-12-01T19:35:57.414+09:00"
-      }
+        "geocodedAt": "2026-12-08T21:26:49.084+09:00"
+      },
+      "deadlineDate": "2027-01-11"
     }
   ],
   "tottori": [],
@@ -4496,7 +4719,7 @@
       "place": "",
       "address": "",
       "time": "",
-      "category": "広報活動",
+      "category": "説明会",
       "tag": "",
       "url": "https://www.mod.go.jp/pco/okayama/setumei/setumei.html#harowa",
       "notes": "掲載元: 募集案内所・地域事務所",
@@ -4526,11 +4749,11 @@
       "category": "体験",
       "tag": "学生向け",
       "url": "https://www.mod.go.jp/pco/okayama/img/koutou_op.pdf",
-      "notes": "掲載元: 募集案内所・地域事務所\n事前予約制。女子向けの懇談も実施予定。",
+      "notes": "事前予約制。女子向けの懇談も実施予定。",
       "ageRequirement": "15歳以上17歳未満（R9.4.1現在）",
       "deadline": "12月10日（木）",
       "source_type": "office_ocr",
-      "source_path": "office",
+      "source_path": "hq_flyer",
       "firstSeen": "2026-12-03",
       "deadlineDate": "2026-12-10",
       "weatherLocation": {
@@ -4551,7 +4774,7 @@
       "place": "",
       "address": "",
       "time": "",
-      "category": "広報活動",
+      "category": "説明会",
       "tag": "",
       "url": "https://www.mod.go.jp/pco/okayama/setumei/setumei.html#harowa",
       "notes": "掲載元: 募集案内所・地域事務所",
@@ -4578,7 +4801,7 @@
       "place": "",
       "address": "",
       "time": "",
-      "category": "広報活動",
+      "category": "説明会",
       "tag": "",
       "url": "https://www.mod.go.jp/pco/okayama/setumei/setumei.html#harowa",
       "notes": "掲載元: 募集案内所・地域事務所",
@@ -5211,9 +5434,9 @@
         "latitude": 33.238,
         "longitude": 131.613,
         "label": "大分県",
-        "accuracy": "prefecture",
+        "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-06-28T22:18:38.983+09:00"
+        "geocodedAt": "2026-11-19T01:59:14.879+09:00"
       }
     }
   ],
@@ -5224,20 +5447,16 @@
       "pref": "kagoshima",
       "date": "2026-12-13",
       "weekday": "日",
-      "title": "HIMITSUBA PRESENTS クリスマスキッズフェスタ2026",
+      "title": "クリスマスキッズフェスタ",
       "place": "谷山駅北公園及びLa Plus館内",
       "address": "",
       "time": "10:30～15:00",
       "category": "地域参加",
-      "tag": "入場無料",
-      "url": "https://www.mod.go.jp/pco/kagoshima/img/event/20261213christmas-kidsfes-1.jpg",
-      "notes": "雨天開催",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kagoshima/event/index.html",
+      "notes": null,
       "ageRequirement": null,
       "deadline": null,
-      "source_type": "office_ocr",
-      "source_path": "office",
-      "verifiedBy": "llm-recheck",
-      "verifiedAt": "2026-12-08T07:55:40.136Z",
       "firstSeen": "2026-11-28",
       "weatherLocation": {
         "latitude": 31.56,
@@ -5245,10 +5464,10 @@
         "label": "鹿児島県",
         "accuracy": "venue",
         "source": "gsi",
-        "geocodedAt": "2026-11-28T18:24:51.462+09:00"
+        "geocodedAt": "2026-11-27T19:03:41.381+09:00"
       }
     }
   ],
   "okinawa": [],
-  "updatedAt": "2026/12/08 16:55"
+  "updatedAt": "2026/12/08 21:26"
 }

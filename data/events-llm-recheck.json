@@ -2,10 +2,10 @@
   "updatedAt": "2026-12-08",
   "limit": 30,
   "summary": {
-    "checked": 211,
-    "flagged": 12,
-    "attempted": 8,
-    "corrected": 3,
+    "checked": 208,
+    "flagged": 10,
+    "attempted": 6,
+    "corrected": 2,
     "unverified": 4,
     "noSource": 0,
     "overBudget": 0,
@@ -57,36 +57,6 @@
           "field": "notes",
           "from": "昼食は各自用意。受験票・筆記具持参。",
           "to": "試験会場は志願者数により変更になる場合があります。"
-        }
-      ]
-    },
-    {
-      "id": "ka-office-20261213-h84om",
-      "pref": "kagoshima",
-      "source": "https://www.mod.go.jp/pco/kagoshima/img/event/20261213christmas-kidsfes-1.jpg",
-      "reasons": [
-        "イベント語が無く非イベントの兆候がある"
-      ],
-      "changes": [
-        {
-          "field": "title",
-          "from": "列スマスキッズJェスク2026",
-          "to": "HIMITSUBA PRESENTS クリスマスキッズフェスタ2026"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "地域参加"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "入場無料"
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所\n雨天開催",
-          "to": "雨天開催"
         }
       ]
     }
