@@ -1,6 +1,696 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-08",
   "events": [
+    {
+      "id": "to-office-20261207-0pr7w",
+      "pref": "tokyo",
+      "office": "",
+      "date": "2026-12-07",
+      "endDate": "",
+      "weekday": "月",
+      "title": "情報 イベント 現在計画中。掲載までお待ちください。",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/koutou/",
+      "notes": "掲載元: 江東出張所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_html",
+      "firstSeen": "2026-12-07",
+      "weatherLocation": {
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-07-04T08:19:18.955+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ky-set-20261207-cctw7",
+      "pref": "kyoto",
+      "office": "",
+      "date": "2026-12-07",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛官 就職・進学説明会",
+      "place": "ハローワーク京都七条",
+      "address": "",
+      "time": "14:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kyoto/boshuka/jieikan/setsumeikai.html",
+      "notes": "担当: 京都募集案内所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-12-01",
+      "weatherLocation": {
+        "latitude": 35.021,
+        "longitude": 135.756,
+        "label": "京都府",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:30.769+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "hy-20261207-bcvii",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-07",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛隊が姫路駅にやってくる",
+      "place": "姫路駅北にぎわい交流広場(地下)",
+      "address": "",
+      "time": "10:00～16:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/event/index.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-03",
+      "weatherLocation": {
+        "latitude": 34.815,
+        "longitude": 134.686,
+        "label": "兵庫県姫路市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-21T22:13:53.925+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ya-office-20261207-qpvdn",
+      "pref": "yamaguchi",
+      "office": "",
+      "date": "2026-12-07",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛隊採用説明会",
+      "place": "ハローワーク徳山",
+      "address": "",
+      "time": "14:00～15:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/yamaguchi/setumeikai_syu081207.pdf",
+      "notes": "掲載元: 募集案内所・地域事務所\n服装自由、予約不要",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-01",
+      "weatherLocation": {
+        "latitude": 34.186,
+        "longitude": 131.471,
+        "label": "山口県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-09-03T09:01:53.292+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ak-20261206-wmgb0",
+      "pref": "akita",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "みんなの防災+ソナエ（自衛隊ブース出展）",
+      "place": "秋田市",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://calendar.google.com/calendar/embed?src=3n2esbei0vm8qte2chsohavldc%40group.calendar.google.com&ctz=Asia%2FTokyo",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-12-05",
+      "weatherLocation": {
+        "latitude": 39.72,
+        "longitude": 140.104,
+        "label": "秋田県秋田市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-16T08:54:58.270+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "t-20261206-1k1dz",
+      "pref": "tokyo",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "百里基地航空祭バスツアー",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "体験",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/event2/1206_hyakuri.html",
+      "notes": "・百里基地航空祭見学",
+      "ageRequirement": "日本国籍を持つ18歳以上32歳以下の方",
+      "deadline": "11月27日（金）",
+      "deadlineDate": "2026-11-27",
+      "status": "closed",
+      "statusReason": "締切日経過",
+      "statusSource": "html",
+      "statusUpdatedAt": "2026-12-08",
+      "source_type": "office_html",
+      "firstSeen": "2026-10-26",
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "t-20261206-s9i66",
+      "pref": "tokyo",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "自衛隊体験イベント",
+      "place": "立川出張所",
+      "address": "",
+      "time": "",
+      "category": "体験",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/tachikawa/index.html#1206",
+      "notes": "・迷彩服の試着\n・ＶＲ体験\n・パネル展示\n応募締切: 当日参加可能\nアンケートに答えてオリジナルグッズをGETしよう",
+      "ageRequirement": "どなたでも参加可能",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_html",
+      "firstSeen": "2026-11-04",
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "to-office-20261206-ym5gy",
+      "pref": "tokyo",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "公務員合同説明会",
+      "place": "千住消防署3階",
+      "address": "",
+      "time": "13:00～15:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/adachi/img/1206_goudou.jpg",
+      "notes": "掲載元: 足立地域事務所",
+      "ageRequirement": "高校生～34歳",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-11-12",
+      "weatherLocation": {
+        "latitude": 35.694,
+        "longitude": 139.754,
+        "label": "東京都千代田区",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-12T17:43:32.049+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "verified-hyakuri-koukusai-2026",
+      "pref": "ibaraki",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "百里基地航空祭",
+      "place": "航空自衛隊百里基地",
+      "address": "茨城県小美玉市",
+      "time": "08:30～14:00",
+      "category": "一般公開",
+      "tag": "",
+      "url": "https://www.mod.go.jp/asdf/hyakuri/2-5_pr/2-5-1_koukuusai_Pmoushikomi.html",
+      "notes": "百里基地の公式資料（令和8年10月1日付）で日時を確認。日時は予定で、天候等により規模・日時の変更や中止の場合があります。来場方法・交通規制は公式ページでご確認ください。",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "verified_source",
+      "firstSeen": "2026-11-24",
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "to-office-20261206-axpwv",
+      "pref": "tochigi",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "かぬまっこ にこにこフェスタ2026",
+      "place": "鹿沼市民情報センター",
+      "address": "",
+      "time": "10:00～14:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tochigi/event.html",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_html",
+      "firstSeen": "2026-12-04",
+      "weatherLocation": {
+        "latitude": 36.567,
+        "longitude": 139.745,
+        "label": "栃木県鹿沼市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-04T11:33:40.216+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "to-off-20261206-ca86i",
+      "pref": "tochigi",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "広重商工まつり",
+      "place": "那珂川町馬頭商店街",
+      "address": "",
+      "time": "10:00～15:00",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tochigi/doc/event/information/20261206_hiroshige_shoukoumatsuri.pdf",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-05",
+      "weatherLocation": {
+        "latitude": 36.734,
+        "longitude": 140.171,
+        "label": "栃木県那珂川町",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-05T18:23:42.007+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "fu-20261206-6jj77",
+      "pref": "fukui",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "こどもシゴト博",
+      "place": "福井産業会館１号館展示場",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/fukui/contents/9-event/9-event.html",
+      "notes": "自衛隊車両展示・広報ブース等",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-18",
+      "weatherLocation": {
+        "latitude": 36.064,
+        "longitude": 136.22,
+        "label": "福井県福井市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-18T17:57:57.061+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ai-20261206-6h2zz",
+      "pref": "aichi",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "豊田所｜自衛隊制度説明会",
+      "place": "豊田合同庁舎",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdomGqRoJho3yDh-o6P02IAfMI7Ig49m0i2sA9zIITSsu1dyg/viewform?usp=header",
+      "notes": "自衛隊制度\n保護者同伴可。募集種目年齢制限あり。",
+      "ageRequirement": "18歳以上55歳未満",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-09-16",
+      "weatherLocation": {
+        "latitude": 35.083,
+        "longitude": 137.156,
+        "label": "愛知県豊田市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-09-16T21:55:41.810+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "hy-20261206-49i2i",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "公務員合同合同説明会",
+      "place": "西宮地域事務所",
+      "address": "",
+      "time": "13:30～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/want/setumeikai.html",
+      "notes": "事前申し込み不要、服装自由",
+      "ageRequirement": "高校2年生以下は保護者同伴",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-12",
+      "weatherLocation": {
+        "latitude": 34.738,
+        "longitude": 135.342,
+        "label": "兵庫県西宮市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-05T08:55:00.375+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "hy-20261206-yquh7",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "自衛隊が姫路駅にやってくる",
+      "place": "姫路駅北にぎわい交流広場(地下)",
+      "address": "",
+      "time": "10:00～16:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/event/index.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-03",
+      "weatherLocation": {
+        "latitude": 34.815,
+        "longitude": 134.686,
+        "label": "兵庫県姫路市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-21T22:13:53.925+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "hy-20261206-ty1md",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "就職・転職説明会",
+      "place": "川西地域事務所",
+      "address": "",
+      "time": "10:00～11:00 / 13:00～14:00 / 15:00～16:00 / 16:00～17:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/want/setumeikai.html",
+      "notes": null,
+      "ageRequirement": "18歳～33歳未満の方 お申し込み お申し込みはこちらから ※メールソフトが起動します。ソフトが起動しない場合は 件名:就職・転職説明会 本文:①氏名(兵庫 太郎) ②ふりがな(ひょうご たろう) ③生年月日（西暦:20▲▲.▲▲.▲▲） ④住所（○○県○○市～） ⑤職業（会社名:△△株式会社） または学校名（学年:●●高校■年生） ⑥連絡先(電話番号) ⑦希望",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-24",
+      "weatherLocation": {
+        "latitude": 34.83,
+        "longitude": 135.417,
+        "label": "兵庫県川西市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-05T08:54:38.633+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ok-20261206-y8ixi",
+      "pref": "okayama",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "防災フェス＠イオンモール津山インター",
+      "place": "イオンモール津山インター F駐車場",
+      "address": "",
+      "time": "",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/okayama/iku/kohogyoumu.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-30",
+      "weatherLocation": {
+        "latitude": 34.662,
+        "longitude": 133.935,
+        "label": "岡山県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-30T01:51:10.261+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "hi-20261206-mv8vp",
+      "pref": "hiroshima",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "第24回呉商フェスタ",
+      "place": "",
+      "address": "",
+      "time": "09:00",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hiroshima/events/4542/",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 34.397,
+        "longitude": 132.46,
+        "label": "広島県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:36.248+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "hi-20261206-q7hrx",
+      "pref": "hiroshima",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "北広島町防災フェア",
+      "place": "",
+      "address": "",
+      "time": "10:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hiroshima/events/4540/",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 34.397,
+        "longitude": 132.46,
+        "label": "広島県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:36.248+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ng-20261206-8xie7",
+      "pref": "nagasaki",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "海上自衛隊 大村航空基地 おおむらキッズフェスタ2026",
+      "place": "海上自衛隊 大村航空基地",
+      "address": "",
+      "time": "一般開放:8:30～15:30",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/nagasaki/event/index.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-26",
+      "weatherLocation": {
+        "latitude": 32.75,
+        "longitude": 129.867,
+        "label": "大村",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-26T18:54:17.582+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
+    {
+      "id": "ng-20261206-cysct",
+      "pref": "nagasaki",
+      "office": "",
+      "date": "2026-12-06",
+      "endDate": "",
+      "weekday": "日",
+      "title": "雲仙市産業まつり",
+      "place": "JA全農ながさき県南畜産市場（雲仙市吾妻町）",
+      "address": "",
+      "time": "09:00～15:00",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/nagasaki/event/index.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-26",
+      "weatherLocation": {
+        "latitude": 32.75,
+        "longitude": 129.867,
+        "label": "ながさき県南畜産市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-26T18:54:17.928+09:00"
+      },
+      "archivedAt": "2026-12-08"
+    },
     {
       "id": "iw-office-20261205-rma4x",
       "pref": "iwate",
@@ -33,7 +723,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-30T10:10:12.229+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "iw-office-20261205-bvcmn",
@@ -67,7 +757,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-30T23:26:09.880+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "t-20261205-tfh54",
@@ -90,10 +780,10 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-12-06",
+      "statusUpdatedAt": "2026-12-08",
       "source_type": "office_html",
       "firstSeen": "2026-10-21",
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "gu-20261205-z2fz1",
@@ -127,7 +817,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-27T14:52:18.494+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "gu-20261205-29ym5",
@@ -161,7 +851,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-27T14:52:18.494+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "gu-office-20261205-keyrc",
@@ -195,7 +885,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-26T13:03:27.473+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "to-office-20261205-nenfz",
@@ -204,7 +894,7 @@
       "date": "2026-12-05",
       "endDate": "",
       "weekday": "土",
-      "title": "キャンドルナイト2026 上三川いきいきプラザ（上三川町） 真岡募集案内所",
+      "title": "キャンドルナイト2026",
       "place": "上三川いきいきプラザ（上三川町）",
       "address": "",
       "time": "",
@@ -229,7 +919,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-15T08:54:01.613+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ya-20261205-5ge8h",
@@ -263,7 +953,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-17T13:09:53.559+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ya-office-20261205-haqln",
@@ -297,7 +987,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-17T13:09:53.881+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ai-20261205-itnlb",
@@ -331,7 +1021,7 @@
         "source": "gsi",
         "geocodedAt": "2026-08-19T07:57:21.238+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ai-20261205-ev9bq",
@@ -365,7 +1055,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T00:44:31.101+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ai-office-20261205-x2g72",
@@ -399,7 +1089,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-01T05:43:58.073+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "mi-office-20261205-potk7",
@@ -433,7 +1123,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ky-set-20261205-zpkqv",
@@ -467,7 +1157,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-04T10:54:31.796+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "os-set-20261205-h5els",
@@ -501,7 +1191,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-16T08:55:03.418+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "hy-20261205-65gnc",
@@ -535,7 +1225,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-21T22:13:53.925+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "hy-20261205-eluk6",
@@ -569,7 +1259,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:54:38.633+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "hi-20261205-3opem",
@@ -603,7 +1293,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "hi-20261205-23s21",
@@ -637,7 +1327,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "fu-off-20261205-1xb0p",
@@ -671,7 +1361,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-10T08:35:10.076+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ng-20261205-pd31h",
@@ -705,7 +1395,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-05T02:29:15.957+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "s-20261204-gwagc",
@@ -739,7 +1429,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-09T11:11:02.911+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "na-20261204-iyqmu",
@@ -773,7 +1463,7 @@
         "source": "gsi",
         "geocodedAt": "2026-09-28T15:46:15.310+09:00"
       },
-      "archivedAt": "2026-12-05"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ai-20261204-zflsn",
@@ -807,7 +1497,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T00:44:31.101+09:00"
       },
-      "archivedAt": "2026-12-05"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "hy-20261204-6o4p5",
@@ -841,7 +1531,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-21T22:13:53.925+09:00"
       },
-      "archivedAt": "2026-12-05"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "fu-off-20261204-19ial",
@@ -1011,7 +1701,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.433+09:00"
       },
-      "archivedAt": "2026-12-06"
+      "archivedAt": "2026-12-08"
     },
     {
       "id": "ng-20261201-5awte",
