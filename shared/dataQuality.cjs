@@ -3,7 +3,7 @@
 'use strict';
 
 const { isRealDate } = require('./weather.cjs');
-const { isJunkOrStubTitle, isSuspiciousTitle, isNonEventDocument, suspiciousFutureDate, isEligibleForStructuredEvent } = require('./titleQuality.cjs');
+const { isJunkOrStubTitle, isSuspiciousTitle, isNonEventDocument, suspiciousFutureDate, isEligibleForStructuredEvent, applyVerifiedOverrides } = require('./titleQuality.cjs');
 const reg = require('./eventRegression.cjs');
 const { STATUS_VALUES } = require('./eventStatus.cjs');
 
@@ -197,7 +197,9 @@ function validateEventsData(data, opts = {}) {
 /** 前回との比較で「現行の品質基準なら公開される」イベントか（品質ルール追加による正当な減少を除く）。 */
 function isCountableEvent(ev) {
   return !!(ev && ev.title && !isJunkOrStubTitle(ev.title) && !isSuspiciousTitle(ev.title) && !isNonEventDocument(ev)
-    && ev.source_type !== 'office_notice');
+    && ev.source_type !== 'office_notice'
+    // 一次ソースの照合でイベントではない・重複と確定したもの（VERIFIED_OVERRIDES の drop）は数えない・引き継がない
+    && !applyVerifiedOverrides(ev).__verifiedDrop);
 }
 
 const shortVal = (v) => (v == null ? 'null' : JSON.stringify(v));
