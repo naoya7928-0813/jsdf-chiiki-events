@@ -55,6 +55,7 @@ const parserHealth = require('../shared/parserHealth.cjs');
 // イベントIDの引き継ぎ（取得経路・表記ゆれで ID＝個別ページの URL が変わるのを防ぐ）
 const { carryOverEventIds } = require('../shared/eventIdContinuity.cjs');
 // イベント名の品質管理（検証済み修正・整形・junk判定・年ズレ判定・重複統合）。最終出力の防御に使う
+const { flyerFileDate, shouldOcrDatedFlyer } = require('../shared/flyerFileDate.cjs');
 const { applyVerifiedOverrides, cleanEventTitle, cleanEventTitleWithPlace, cleanPlaceText, splitPlaceAddress, cleanTimeText, cleanDeadlineText, isJunkOrStubTitle, isSuspiciousTitle, isStaleDatedEvent, dedupEvents, isArchivableEvent, safeUrl, isNonEventDocument, suspiciousFutureDate, isLikelySameEvent } = require('../shared/titleQuality.cjs');
 const eventRegression = require('../shared/eventRegression.cjs');
 const { isCountableEvent } = require('../shared/dataQuality.cjs');
@@ -3910,14 +3911,12 @@ function extractKantoOfficeCandidateAssets($, url) {
         let abs; try { abs = new URL(href, url).href; } catch { return; }
         const text = (($(el).attr('alt') || '') + ' ' + ($(el).text() || '')).replace(/\s+/g, ' ').trim();
         if (isExcludedSource({ url: abs, text })) return;
-        const m = abs.match(/(?:^|[\/_])R?(\d{1,2})\.(\d{1,2})\.(\d{1,2})/);
-        if (m) {
-          const mo = parseInt(m[2], 10), dy = parseInt(m[3], 10);
-          if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31) {
-            const ds = `${reiwaToAD(parseInt(m[1], 10))}-${padTwo(mo)}-${padTwo(dy)}`;
-            if (!isPast(ds)) candidates.push({ url: abs, text, forceOcr: true });   // 将来日付チラシ
-            return;                                                  // 過去日付チラシはOCRしない
-          }
+        // ファイル名の日付は開催日のことも掲載日のこともある（神奈川「kawa8.12.1.jpg」は 12/1 に載せた 12/15 の説明会）。
+        // 先の日付・最近の日付なら読み、古いものだけ読まない（shared/flyerFileDate.cjs）
+        const fileDate = flyerFileDate(abs);
+        if (fileDate) {
+          if (shouldOcrDatedFlyer(fileDate, jstTodayStr())) candidates.push({ url: abs, text, forceOcr: true });
+          return;
         }
         // 日付なしでもイベント系の PDF はチラシの可能性が高いので対象にする。
         // 画像（PNG/JPG）はカレンダー見出し等のUI装飾が多く誤検出するため除外。
@@ -4792,6 +4791,8 @@ async function writeOutput(data, timeCutoff = null) {
       if (!ev.title || /^お知らせ$/.test(ev.title.trim())) return false;
       // OCR残骸・申し込み案内・住所混入・中身なしスタブを除外（全経路の最終防御）
       if (isJunkOrStubTitle(ev.title)) return false;
+      // 一次ソースの照合でイベントではない・重複と確定したもの（VERIFIED_OVERRIDES の drop）
+      if (ev.__verifiedDrop) return false;
       // 過去年のイベントが現在年の日付で再登録されたもの（年ズレ）を除外
       if (isStaleDatedEvent(ev)) return false;
       // 段3で一次ソースの裏付けが取れなかったものは公開しない

@@ -345,3 +345,9 @@ test('scraper/index.js の writeOutput は終了直後のイベントの引き�
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'scraper', 'index.js'), 'utf8');
   assert.match(src, /eventRegression\.carryOverRecentlyEnded\(prevData, data, \{ today, cutoff, isCountable, excludeIds: scrapedIds \}\)/);
 });
+
+test('照合済みの削除指定（drop）で外したイベントは「原因不明の消失」にしない', () => {
+  const ev = { id: 'x', pref: 'niigata', date: '2027-01-10', title: '歩兵第16聯隊の奮戦記録',
+    url: 'https://www.mod.go.jp/pco/niigata/files/sirakabe/a.pdf' };
+  assert.equal(isCountableEvent(ev), false);
+});

@@ -11,6 +11,18 @@
  */
 export const UPDATE_NOTES = [
   {
+    date:    '2026-12-08',
+    version: '1.52.55',
+    type:    'fix',
+    content: '広さくらべの面積を修正しました。',
+  },
+  {
+    date:    '2026-12-08',
+    version: '1.52.54',
+    type:    'fix',
+    content: 'イベント情報を修正しました。',
+  },
+  {
     date:    '2026-12-07',
     version: '1.52.53',
     type:    'fix',

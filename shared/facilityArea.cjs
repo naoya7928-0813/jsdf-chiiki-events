@@ -4,7 +4,8 @@
 //  - src: 'pub'  … 自治体の資料・報道で公表された面積（from に出どころ）
 //  - src: 'wiki' … Wikipedia に出典付きで記載された面積
 //  - src: 'osm'  … OpenStreetMap（© OpenStreetMap contributors・ODbL）の敷地の形から計算した面積
-//    （2026-10-14 取得。公表値のある施設で突き合わせ、帯広 260→253ha・神町 170→169ha・那覇 212→211ha とほぼ一致）
+//    （2026-10-14 取得。公表値のある施設で突き合わせ、帯広 260→253ha・那覇 211ha とほぼ一致）
+// 2026-12-07 に Wikipedia の各記事・元記事と全件を突き合わせ直した（横田・那覇・神町・朝霞を修正。滑走路は全件一致）。
 // 地図データが敷地の一部しか表していないもの（駐機場だけ等）は載せない。分からない施設は表示しない（推測で埋めない）。
 // 施設を足すときは name を src/data/jsdfFacilities.js の施設名（「陸上自衛隊」等を除いた部分）と揃える。
 
@@ -18,9 +19,9 @@ const REFERENCES = [
 
 const FACILITY_AREAS = [
   { name: '千歳基地', pref: 'sapporo', branch: 'air', ha: 1060, src: 'pub', from: '乗りものニュース（2020年）' },
-  { name: '横田基地', pref: 'tokyo', branch: 'air', ha: 663, src: 'osm' },
+  { name: '横田基地', pref: 'tokyo', branch: 'air', ha: 713.6, src: 'wiki', note: '在日米軍の横田飛行場全体の広さ（航空自衛隊はその一部を使用）' },
   { name: '厚木航空基地', pref: 'kanagawa', branch: 'navy', ha: 505.6, src: 'wiki' },
-  { name: '東千歳駐屯地', pref: 'sapporo', branch: 'army', ha: 672, src: 'pub', from: '乗りものニュース（2020年）' },
+  { name: '東千歳駐屯地', pref: 'sapporo', branch: 'army', ha: 672, src: 'pub', from: '乗りものニュース（2020年）', note: '資料によっては約590haとするものもある' },
   { name: '鹿屋航空基地', pref: 'kagoshima', branch: 'navy', ha: 392, src: 'osm' },
   { name: '岐阜基地', pref: 'gifu', branch: 'air', ha: 387, src: 'osm' },
   { name: '松島基地', pref: 'miyagi', branch: 'air', ha: 377, src: 'osm' },
@@ -33,15 +34,15 @@ const FACILITY_AREAS = [
   { name: '名寄駐屯地', pref: 'asahikawa', branch: 'army', ha: 254, src: 'osm' },
   { name: '築城基地', pref: 'fukuoka', branch: 'air', ha: 252, src: 'osm' },
   { name: '木更津駐屯地', pref: 'chiba', branch: 'army', ha: 220, src: 'osm' },
-  { name: '那覇基地', pref: 'okinawa', branch: 'air', ha: 212, src: 'wiki' },
+  { name: '那覇基地', pref: 'okinawa', branch: 'air', ha: 211, src: 'osm', note: '那覇空港（全体 約490ha）のうち航空自衛隊の区域' },
   { name: '三軒屋駐屯地', pref: 'okayama', branch: 'army', ha: 190, src: 'osm' },
   { name: '北千歳駐屯地', pref: 'sapporo', branch: 'army', ha: 174, src: 'osm' },
-  { name: '神町駐屯地', pref: 'yamagata', branch: 'army', ha: 170, src: 'wiki' },
+  { name: '神町駐屯地', pref: 'yamagata', branch: 'army', ha: 174, src: 'wiki' },
   { name: '小牧基地', pref: 'aichi', branch: 'air', ha: 137, src: 'osm' },
   { name: '旭川駐屯地', pref: 'asahikawa', branch: 'army', ha: 121, src: 'osm' },
   { name: '那覇駐屯地', pref: 'okinawa', branch: 'army', ha: 120, src: 'osm' },
   { name: '立川駐屯地', pref: 'tokyo', branch: 'army', ha: 110, src: 'osm' },
-  { name: '朝霞駐屯地', pref: 'saitama', branch: 'army', ha: 93, src: 'osm' },
+  { name: '朝霞駐屯地', pref: 'saitama', branch: 'army', ha: 91, src: 'wiki' },
   { name: '相浦駐屯地', pref: 'nagasaki', branch: 'army', ha: 92.7, src: 'wiki' },
   { name: '武山駐屯地', pref: 'kanagawa', branch: 'army', ha: 92, src: 'osm' },
   { name: '宇都宮駐屯地', pref: 'tochigi', branch: 'army', ha: 83, src: 'osm' },

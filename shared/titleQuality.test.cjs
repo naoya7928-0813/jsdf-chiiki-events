@@ -1004,3 +1004,45 @@ test('照合済みの修正: 栃木の広重商工まつり・かぬまっこに
   const b = Q.applyVerifiedOverrides({ pref: 'tochigi', date: '2026-12-06', title: 'かぬまっこ にこにこフェスタ2026', place: '鹿沼市情報センター（鹿沼市）' });
   assert.equal(b.place, '鹿沼市民情報センター');
 });
+
+test('2026-12-07 全件照合: 試験案内・募集告知・休業のお知らせは除外し、正規イベントは残す', () => {
+  const Q = require('./titleQuality.cjs');
+  for (const t of ['採用試験案内', '試験日程', '種目 試験日 受付期間', '航空要員', 'まだまだ間に合う！',
+    '【自衛官候補生】募集', '一般曹候補生募集中', '来所が難しい方はオンラインでも対応可能です', '駐車場工事', '年末年始の休業のお知らせ']) {
+    assert.equal(Q.isJunkOrStubTitle(t), true, t);
+  }
+  for (const t of ['採用試験説明会', '自衛官候補生募集説明会', '体験ツアー参加者募集', '公務員合同説明会', '防衛省自衛隊個別説明会']) {
+    assert.equal(Q.isJunkOrStubTitle(t), false, t);
+  }
+});
+
+test('2026-12-07 全件照合: 重なった語・会場名の二重を直す', () => {
+  const Q = require('./titleQuality.cjs');
+  assert.equal(Q.cleanEventTitle('公務員合同合同説明会'), '公務員合同説明会');
+  assert.equal(Q.cleanPlaceText('ソレイユさがみソレイユさがみ'), 'ソレイユさがみ');
+  // 正しく繰り返す地名は短いので触らない
+  assert.equal(Q.cleanPlaceText('ハローワーク横須賀'), 'ハローワーク横須賀');
+});
+
+test('照合済みの削除指定（drop）は __verifiedDrop の印を付ける', () => {
+  const Q = require('./titleQuality.cjs');
+  const a = Q.applyVerifiedOverrides({ pref: 'fukuoka', date: '2027-01-10', title: '試験',
+    url: 'https://www.mod.go.jp/pco/fukuoka/recruit/results/x.pdf' });
+  assert.equal(a.__verifiedDrop, true);
+  const b = Q.applyVerifiedOverrides({ pref: 'fukuoka', date: '2027-01-10', title: '説明会', url: 'https://www.mod.go.jp/pco/fukuoka/event/a.html' });
+  assert.equal(b.__verifiedDrop, undefined);
+});
+
+test('照合済みの修正: 茨城の陸自見学ツアーは直した名前のほうを残す・岩手 2/7 の北上には花巻の修正を当てない', () => {
+  const Q = require('./titleQuality.cjs');
+  const fixed = Q.applyVerifiedOverrides({ pref: 'ibaraki', date: '2027-01-08', title: '陸自見学ツター 空挺降下訓練始め（予行）' });
+  assert.equal(fixed.title, '陸自見学ツアー（空挺降下訓練始め予行）');
+  assert.equal(fixed.__verifiedDrop, undefined);
+  // 次の回は直した名前が前回データとして来る。これを落とさない
+  assert.equal(Q.applyVerifiedOverrides({ ...fixed }).__verifiedDrop, undefined);
+  assert.equal(Q.applyVerifiedOverrides({ pref: 'ibaraki', date: '2027-01-08', title: '陸自見学ツアー' }).__verifiedDrop, true);
+  const kitakami = Q.applyVerifiedOverrides({ pref: 'iwate', date: '2027-02-07', title: '公務員合同説明会', place: '北上市生涯学習センター',
+    url: 'https://www.mod.go.jp/pco/iwate/assets/img/event/until20270207/hanakita.jpg' });
+  assert.equal(kitakami.date, '2027-02-07');
+  assert.equal(kitakami.place, '北上市生涯学習センター');
+});

@@ -37,6 +37,9 @@ function normalizeVerifiedEvent(raw, prefKeys) {
     source_type: 'verified_source', verifiedBy: 'primary-source', verifiedAt: ev.checkedAt,
   };
   if (e.endDate) out.endDate = e.endDate;
+  if (e.ageRequirement) out.ageRequirement = String(e.ageRequirement);
+  if (e.deadline) out.deadline = String(e.deadline);
+  if (e.imageUrl && isHttp(e.imageUrl)) out.imageUrl = e.imageUrl;
   return { event: out };
 }
 

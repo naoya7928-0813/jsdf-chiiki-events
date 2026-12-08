@@ -327,6 +327,12 @@ function cleanTitleCore(raw, out) {
   if (/^[一-鿿ぁ-んァ-ヶーa-zA-Z0-9０-９]{2,10}(?:募集案内所|地域事務所|出張所)$/.test(t)) {
     t = `自衛隊説明会（${t}）`;
   }
+  // ハローワーク名だけのタイトルも会場名がタイトル化した説明会（岡山の説明会一覧「倉敷わかものハローワーク」）
+  if (/^(?:ハローワーク[一-鿿ぁ-んァ-ヶー]{1,10}|[一-鿿ぁ-んァ-ヶー]{1,10}ハローワーク)$/.test(t)) {
+    t = `自衛隊説明会（${t}）`;
+  }
+  // 語の重複（兵庫「公務員合同合同説明会」。一覧の見出しと本文の連結の残り）
+  t = t.replace(/(合同|説明会|公務員)\1/g, '$1');
   return t;
 }
 
@@ -352,6 +358,18 @@ function isJunkOrStubTitle(title) {
   // 採用試験の試験日そのもの（受験案内であり参加型イベントではない。「〜試験説明会」等は通す）
   if (/(?:採用|資格)試験$/.test(t)
       && !/説明会|見学|体験|相談|ガイダンス|フェア|セミナー/.test(t)) return true;
+  // 採用試験の案内・日程表（2026-12-07 一次ソースで確認。旭川「冬の自衛官採用試験案内」・福岡/和歌山の
+  // 「種目 試験日 受付期間」の表・徳島「まだまだ間に合う!!」の試験日程。どれも受付期間・試験日が開催日になっていた）
+  if (/(?:採用)?試験(?:案内|日程)$/.test(t) && !/説明会|見学|体験|相談|ガイダンス|セミナー/.test(t)) return true;
+  if (/^種\s*目\s*(?:試\s*験\s*日|区\s*分|受\s*付)/.test(t)) return true; // 試験日程表の見出し行
+  if (/^(?:航空|飛行|海上|陸上)?要員$/.test(t)) return true;              // 合格者一覧の区分見出しだけ
+  if (/^まだまだ間に合う/.test(t))                return true;              // 受験の呼びかけ（試験日程表の見出し）
+  // 隊員の募集告知（「採用試験情報 募集中 【高等工科学校生徒（一般）】募集」「陸上自衛隊高等工科学校生徒募集」。
+  // 岡山・愛媛で受付締切日・試験日が開催日になっていた。参加者を募るイベント（「見学会参加者募集」等）は残す）
+  if (/(?:】|生徒|奨学生|自衛官|候補生|学生)\s*募集(?:中)?$/.test(t)
+      && !/説明会|見学|体験|相談|ガイダンス|フェア|セミナー|参加者|ツアー|コンサート|演奏会/.test(t)) return true;
+  if (/来所が難しい|オンラインでも対応可能/.test(t)) return true;           // 事務所の案内文（東京・練馬の12月の案内チラシ）
+  if (/(?:工事|休業|休所|臨時休館)(?:の(?:お知らせ|ご案内))?$/.test(t)) return true; // 事務所の工事・休業のお知らせ（「のお知らせ」は整形で先に落ちる）
   if (/タイトル不明/.test(t))                  return true; // OCRフォールバックの残骸
   // 申込・料金の表示だけ（「《要事前予約」「事前申込制」「予約不要」「入場無料」。2026-12 鹿児島:
   // ハロウィンフェスタのチラシの「〈要事前予約〉」だけがイベント名になり、休園日の日付で2か月公開されていた）
@@ -915,6 +933,64 @@ const VERIFIED_OVERRIDES = [
   // 広島: WPページ名がそのままで名称不足（ページ: マイナビ転職 7/25(土)10:00～16:00 広島コンベンションホール・自衛隊ブース出展）
   { urlIncludes: '/hiroshima/events/3830/',
     set: { title: 'マイナビ転職（自衛隊ブース出展）', place: '広島コンベンションホール', time: '10:00～16:00' } },
+
+  // ── 2026-12-07 全件の一次ソース照合（チラシ・PDF 実物で確認） ─────────────────────
+  // drop: true はイベントではない資料・重複（writeOutput が公開しない）
+  // 新潟: 白壁兵舎広報史料館の歴史解説の読み物（「新発田の白壁兵舎と雪中行軍」等）。開催日の無い文章
+  { urlIncludes: '/pco/niigata/files/sirakabe/', drop: true },
+  // 福岡: 採用試験の日程表（「種 目 試 験 日 受付期間」）と合格者の受験番号一覧（「航空要員」）
+  { pref: 'fukuoka', urlIncludes: 'shiken.pdf', drop: true },
+  { pref: 'fukuoka', urlIncludes: '/recruit/results/', drop: true },
+  // 和歌山: 採用試験の日程表（「種目 区分 受付期間 試験会場」）
+  { urlIncludes: '1ea1f18115b216b4e712ba35cb2c4520.pdf', drop: true },
+  // 旭川: 「冬の自衛官採用試験案内」（任期制自衛官の試験日程）
+  { urlIncludes: '/pco/asahikawa/01_recruit/r9.01siken01', drop: true },
+  // 愛媛: 高等工科学校生徒の試験案内（試験日 1/9～11 が開催日になっていた）
+  { urlIncludes: '/pco/ehime/event/2026/kotokoka1', drop: true },
+  // 徳島: 「まだまだ間に合う!!」＝試験日程表。「冬の大空へ！」＝UH-1J 体験搭乗（開催 2/11・締切 1/11 を開催日と誤読）
+  { urlIncludes: '/pco/tokushima/images/top/recruitmaniau', drop: true },
+  { urlIncludes: '/pco/tokushima/images/uh1j_20270211',
+    set: { title: 'UH-1J体験搭乗（北徳島分屯地）', date: '2027-02-11', place: '北徳島分屯地（徳島航空基地）',
+           category: '体験', deadline: '1月11日（月）', notes: '予備日なし。申込締切 1月11日（月・祝）' } },
+  // 東京: 練馬の「12月説明会開催中」は受付中の採用種目の案内（「来所が難しい方…」がイベント名になっていた）
+  { urlIncludes: '/pco/tokyo/nerima/img/2026_12', drop: true },
+  // 東京: 渋谷「公務員合同職業説明会」（令和8年12月13日 午前の部 09:00～12:00／午後の部 14:00～17:00）
+  { urlIncludes: '/pco/tokyo/shibuya/img/1213_goudou',
+    set: { title: '公務員合同職業説明会', place: '渋谷募集案内所', time: '09:00～12:00 / 14:00～17:00' } },
+  // 東京: カレンダーとチラシの二重登録（同じ事務所・同じ日時）。チラシの会場・カレンダーの名前にそろえて統合する
+  { urlIncludes: '/pco/tokyo/bunkyo/img/1218_kensyu', set: { title: '専門部隊研修（システム開発隊）' } },
+  { urlIncludes: '/pco/tokyo/bunkyo/index.html#1218', set: { place: '防衛省（市ヶ谷駐屯地）' } },
+  { urlIncludes: '/pco/tokyo/kita/img/0108_kuutei', set: { title: '第1空挺団 空挺降下訓練始め予行見学バスツアー' } },
+  { urlIncludes: '/pco/tokyo/kita/index.html#0108', set: { place: '習志野演習場' } },
+  { urlIncludes: '/pco/tokyo/tachikawa/img/0115_sensuikan', set: { title: '海上自衛隊 潜水艦見学' } },
+  { urlIncludes: '/pco/tokyo/tachikawa/index.html#0115', set: { place: '海上自衛隊横須賀基地' } },
+  // 群馬: 「き疑にも念防か」は「MEWKS祭」（12/12）のチラシの読み違い。同じイベントが地本ページから掲載済み
+  { urlIncludes: '/pco/gunma/sozai/event/20261212-2', drop: true },
+  // 群馬: 第12音楽隊ファミリーコンサート（12/13・群馬町自衛隊協力会主催）の二重登録を同じ名前で統合
+  { pref: 'gunma', date: '2026-12-13', titleIncludes: '第12音楽隊クリスマスファミリーコンサート',
+    set: { title: '陸上自衛隊第12音楽隊ファミリーコンサート' } },
+  { urlIncludes: '/pco/gunma/sozai/event/20261213-1', set: { time: '11:00', notes: '午前の部 11:00～／午後の部 13:30～。観覧無料' } },
+  // 岩手: 一関「Workin みんなのお仕事相談会」は 2027年1月27日（PDF 版を 2027-12-21 と誤読していた）
+  { urlIncludes: '/pco/iwate/assets/img/event/until20270127/ichinoseki',
+    set: { title: 'Workin みんなのお仕事相談会', date: '2027-01-27', place: '一関文化センター 展示室', time: '12:00～15:00' } },
+  // 岩手: 盛岡の採用説明会（12/13）は同じチラシの PDF 版と画像版。同じ名前で統合
+  { urlIncludes: '/pco/iwate/assets/img/event/until20261213/nenmatsu',
+    set: { title: '採用説明会', place: '盛岡合同庁舎5階共用会議室', time: '13:00～13:30 / 14:30～15:00' } },
+  // 岩手: 公務員合同説明会は 花巻 2/6（まなび学園）と 北上 2/7 の2回。2/6 の会場に北上が混ざっていた（北上は照合済み追加イベント）
+  { urlIncludes: '/pco/iwate/assets/img/event/until20270207/hanakita', date: '2027-02-06',
+    set: { title: '公務員合同説明会', date: '2027-02-06', place: 'まなび学園（生涯学園都市会館）', time: '13:00～15:50',
+           deadline: '2月3日（水）', tag: '事前申込制' } },
+  // 茨城: 航空中央音楽隊クリスマスコンサートは 2026-12-19。2027-12-19 は同じ公演の年の取り違え
+  { pref: 'ibaraki', date: '2027-12-19', titleIncludes: 'クリスマスコンサート', drop: true },
+  // 茨城: 「陸自見学ツター」（読み違い）と同じ日の「陸自見学ツアー」の二重登録
+  { pref: 'ibaraki', date: '2027-01-08', titleIncludes: '陸自見学ツター', set: { title: '陸自見学ツアー（空挺降下訓練始め予行）' } },
+  // （名前を直した地本ページ側を落とさないよう、題名が「陸自見学ツアー」だけの募集案内所チラシ側に限る）
+  { pref: 'ibaraki', date: '2027-01-08', titleIncludes: '陸自見学ツアー', titleEquals: '陸自見学ツアー', drop: true },
+  // 大分: 同じチラシ（2026_1214_sate.jpg）の HTML 版と OCR 版。「×」と「X」の違いで統合されていなかった
+  { urlIncludes: '/pco/oita/03_event/images/2026_1214_sate',
+    set: { title: '自衛隊サテライトブース×ジュンファント作品展', place: 'JR大分駅ビル1階「タイムズスクエア」', time: '10:00～19:00' } },
+  // 鹿児島: クリスマスキッズフェスタ（12/13）の会場表記ゆれ（「&」と「及び」）で統合されていなかった
+  { urlIncludes: '/pco/kagoshima/img/event/20261213christmas-kidsfes', set: { place: '谷山駅北公園及びLa Plus館内' } },
 ];
 
 /** イベントに検証済み修正を適用する（writeOutput から毎回呼ばれる） */
@@ -927,8 +1003,10 @@ function applyVerifiedOverrides(ev) {
     if (!o.urlIncludes && !o.titleIncludes) continue;
     if (o.urlIncludes && !u.includes(o.urlIncludes)) continue;
     if (o.titleIncludes && !String(ev.title || '').includes(o.titleIncludes)) continue;
+    if (o.titleEquals && String(ev.title || '').trim() !== o.titleEquals) continue;
     if (o.pref && ev.pref !== o.pref) continue;
     if (o.date && ev.date !== o.date) continue;
+    if (o.drop) return { ...out, __verifiedDrop: true }; // イベントではない資料・重複（公開しない）
     out = { ...out, ...o.set };
   }
   return out;
@@ -966,6 +1044,8 @@ function cleanPlaceText(raw) {
   // 地本の担当部署名だけ（「募集課」「援護課」「広報室」）は会場ではない（主催・問い合わせ先が会場欄に入ったもの。
   // 2026-12-06 東京「百里基地航空祭バスツアー」の会場が「募集課」になっていた）。誤った場所より空欄が良い
   if (DEPARTMENT_ONLY_RE.test(p)) return '';
+  // 施設名の末尾の重複（兵庫「和田山ジュピターホールジュピターホール」「香住文化会館文化会館」）
+  p = p.replace(/([一-鿿ぁ-んァ-ヶー]{3,})\1$/u, '$1');
   return p;
 }
 // 地本の部署名だけの会場欄（「自衛隊東京地方協力本部 募集課」も含む）
