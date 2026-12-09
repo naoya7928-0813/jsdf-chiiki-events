@@ -1,42 +1,18 @@
 {
   "updatedAt": "2026-12-09",
-  "count": 5,
+  "count": 3,
   "events": [
     {
-      "id": "as-off-20270128-tr87l",
-      "pref": "asahikawa",
+      "id": "mi-off-20270128-u7giv",
+      "pref": "mie",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用試験予定表",
+      "title": "令和8年度自衛官等採用案内はこちら",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-09",
       "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "as-off-20270128-i34vl",
-      "pref": "asahikawa",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用試験予定表",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-09",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "eh-office-20270102-uve5r",
-      "pref": "ehime",
-      "date": "2027-01-02",
-      "endDate": "",
-      "title": "自衛隊コーナー tトラックの展示/ 自衛隊の制服試着体験/ デジタルサイネージ・パネル展示",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/ehime/event.html",
-      "source_type": "office_html",
-      "quarantinedAt": "2026-12-09",
-      "reason": ""
     },
     {
       "id": "eh-office-20270102-codfy",
@@ -51,16 +27,16 @@
       "reason": ""
     },
     {
-      "id": "eh-office-20261210-228d6",
-      "pref": "ehime",
-      "date": "2026-12-10",
+      "id": "ka-off-20270128-d6sn5",
+      "pref": "kagawa",
+      "date": "2027-01-28",
       "endDate": "",
-      "title": "高等工科に興味のある方ならどなたでも参加出来ます！ ※申込は締切・事前予約制 学校紹介/ 施設見学/ 部活見学",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/ehime/event.html",
-      "source_type": "office_html",
+      "title": "令和8年度自衛官等募集案内はこちら",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
+      "source_type": "office_ocr",
       "quarantinedAt": "2026-12-09",
-      "reason": ""
+      "reason": "日付がタイトルになっている"
     }
   ]
 }
