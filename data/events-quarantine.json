@@ -1,15 +1,27 @@
 {
   "updatedAt": "2026-12-09",
-  "count": 3,
+  "count": 4,
   "events": [
     {
-      "id": "mi-off-20270128-u7giv",
-      "pref": "mie",
+      "id": "as-off-20270128-tr87l",
+      "pref": "asahikawa",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用案内はこちら",
+      "title": "令和8年度自衛官等採用試験予定表",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-09",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "as-off-20270128-i34vl",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-09",
       "reason": "日付がタイトルになっている"
