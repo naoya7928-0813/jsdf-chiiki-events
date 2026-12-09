@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "limit": 30,
   "summary": {
-    "checked": 210,
-    "flagged": 9,
-    "attempted": 7,
-    "corrected": 4,
-    "unverified": 3,
+    "checked": 204,
+    "flagged": 5,
+    "attempted": 3,
+    "corrected": 1,
+    "unverified": 2,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -47,91 +47,6 @@
           "field": "notes",
           "from": null,
           "to": "二会場同時開催"
-        }
-      ]
-    },
-    {
-      "id": "eh-office-20270109-e5hr3",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
-      "reasons": [
-        "タイトルが短すぎる"
-      ],
-      "changes": [
-        {
-          "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
-        },
-        {
-          "field": "endDate",
-          "from": null,
-          "to": "2027-01-11"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "学生向け"
-        },
-        {
-          "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270109-tmghl",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "notes",
-          "from": "日時、場所については、変更する場合があります。",
-          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270123-516jb",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "tag",
-          "from": "学生向け",
-          "to": null
-        },
-        {
-          "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
         }
       ]
     }
