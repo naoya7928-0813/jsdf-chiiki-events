@@ -1,41 +1,17 @@
 {
-  "updatedAt": "2026-12-10",
-  "count": 5,
+  "updatedAt": "2026-12-11",
+  "count": 2,
   "events": [
     {
-      "id": "iw-office-20270117-0cwox",
-      "pref": "iwate",
-      "date": "2027-01-17",
-      "endDate": "",
-      "title": "自衛隊を もっと 知る！自衛隊を もっと 体験できる！一日限りのスペシャルイベント",
-      "place": "イオンモール盛岡南センターコート",
-      "url": "https://www.mod.go.jp/pco/iwate/assets/img/event/until20270117/southernaeon.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-10",
-      "reason": "同じ語句が繰り返されている（複数イベントの連結）"
-    },
-    {
-      "id": "ai-office-20270411-44e7n",
-      "pref": "aichi",
-      "date": "2027-04-11",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用案内 ＋",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/aichi/event/r8saiyouannai.jpg",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-10",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "mi-off-20270128-u7giv",
-      "pref": "mie",
+      "id": "as-office-20270128-80r9k",
+      "pref": "asahikawa",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用案内はこちら",
+      "title": "令和8年度自衛官等採用試験予定表",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-10",
+      "quarantinedAt": "2026-12-11",
       "reason": "日付がタイトルになっている"
     },
     {
@@ -47,20 +23,8 @@
       "place": "",
       "url": "https://www.mod.go.jp/pco/ehime/event.html",
       "source_type": "office_html",
-      "quarantinedAt": "2026-12-10",
+      "quarantinedAt": "2026-12-11",
       "reason": ""
-    },
-    {
-      "id": "ka-off-20270128-d6sn5",
-      "pref": "kagawa",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等募集案内はこちら",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-10",
-      "reason": "日付がタイトルになっている"
     }
   ]
 }
