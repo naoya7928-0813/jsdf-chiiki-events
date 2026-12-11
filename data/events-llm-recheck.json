@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-11",
   "limit": 30,
   "summary": {
-    "checked": 244,
-    "flagged": 4,
-    "attempted": 2,
+    "checked": 250,
+    "flagged": 7,
+    "attempted": 5,
     "corrected": 2,
-    "unverified": 0,
+    "unverified": 3,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,77 +16,47 @@
   },
   "corrections": [
     {
-      "id": "mi-off-20261216-9i16q",
-      "pref": "miyagi",
-      "source": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/8.12.16tome.pdf",
+      "id": "eh-off-20270109-tmghl",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
       "reasons": [
-        "イベント語が無く非イベントの兆候がある"
+        "日付がタイトルになっている"
       ],
       "changes": [
         {
-          "field": "title",
-          "from": "自衛隊宮城地方協力本部",
-          "to": "自衛隊説明会"
-        },
-        {
-          "field": "place",
-          "from": "登米地域事務所",
-          "to": "ハローワーク迫 / ハローワーク気仙沼"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "説明会"
-        },
-        {
-          "field": "tag",
+          "field": "address",
           "from": null,
-          "to": "入場無料"
+          "to": "松山市南梅本町乙115番地"
         },
         {
           "field": "notes",
-          "from": null,
-          "to": "二会場同時開催"
+          "from": "日時、場所については、変更する場合があります。",
+          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
         }
       ]
     },
     {
-      "id": "eh-office-20270109-e5hr3",
+      "id": "eh-off-20270123-516jb",
       "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
       "reasons": [
-        "タイトルが短すぎる"
+        "日付がタイトルになっている"
       ],
       "changes": [
         {
-          "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
-        },
-        {
-          "field": "endDate",
+          "field": "address",
           "from": null,
-          "to": "2027-01-11"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
+          "to": "松山市南梅本町乙115番地"
         },
         {
           "field": "tag",
-          "from": null,
-          "to": "学生向け"
-        },
-        {
-          "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
+          "from": "学生向け",
+          "to": null
         },
         {
           "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
+          "from": "昼食は各自用意。受験票・筆記具持参。",
+          "to": "試験会場は志願者数により変更になる場合があります。"
         }
       ]
     }
