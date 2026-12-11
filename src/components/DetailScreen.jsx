@@ -8,7 +8,6 @@ import { EventGuideSection, EventFaqSection } from './EventGuide';
 import EventImages from './EventImages';
 import { recordView } from '../utils/viewTracker';
 import AccessGuide from './AccessGuide';
-import SizeCompare from './SizeCompare';
 import { useElementWidth, isTouchPhone, useIsShortViewport } from '../hooks/useBreakpoint';
 import { googleCalendarUrl, downloadIcs } from '../utils/calendar';
 import { useOnline } from '../hooks/useOnline';
@@ -625,8 +624,7 @@ export default function DetailScreen({ event, onBack, theme, favorites, applied,
         {/* ここまでが 開催場所 / 天気 の横並びブロック */}
 
 
-        {/* 会場の広さくらべ（駐屯地・基地のときだけ。東京ドーム・ディズニーと比べる） */}
-        <SizeCompare ev={ev} />
+        {/* 会場の広さくらべは詳細画面に出さない（2026-12-11 運営の指示）。ホーム右上の「広さ比較」からだけ開く */}
 
         {/* 参加資格・締切 */}
         {(ev.ageRequirement || ev.deadline) && (

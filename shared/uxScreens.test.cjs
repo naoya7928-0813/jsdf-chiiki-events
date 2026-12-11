@@ -128,3 +128,12 @@ test('公開アプリ・運営画面とも新しい版に切り替わったら�
   // 画面を閉じたら印を外す（unmount で解除）
   assert.match(read('src/utils/unsavedGuard.js'), /return \(\) => \{ sources\.delete\(token\); \};/);
 });
+
+test('イベント詳細には広さくらべを出さない（ホームの「広さ比較」からだけ開く。2026-12-11）', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const detail = fs.readFileSync(path.join(__dirname, '../src/components/DetailScreen.jsx'), 'utf8');
+  assert.doesNotMatch(detail, /import SizeCompare|<SizeCompare\b/);
+  const modal = fs.readFileSync(path.join(__dirname, '../src/components/SizeCompareModal.jsx'), 'utf8');
+  assert.match(modal, /<SizeCompare\b/);
+});

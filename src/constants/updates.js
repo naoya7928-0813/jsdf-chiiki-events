@@ -11,6 +11,12 @@
  */
 export const UPDATE_NOTES = [
   {
+    date:    '2026-12-11',
+    version: '1.52.56',
+    type:    'improvement',
+    content: '表示を調整しました。',
+  },
+  {
     date:    '2026-12-08',
     version: '1.52.55',
     type:    'fix',

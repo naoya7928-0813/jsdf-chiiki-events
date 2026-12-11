@@ -4,13 +4,54 @@
     {
       "id": "GHSA-wx4j-mvgx-mqwp",
       "package": "satori",
-      "projects": ["root"],
+      "projects": [
+        "root"
+      ],
       "severity": "moderate",
       "reviewedAt": "2026-10-28",
       "expires": "2027-01-31",
       "reason": "@vercel/og 0.11.1 に同梱（バンドル済み）の satori 0.25.0 の SVG エスケープ漏れ。修正版 satori 0.33.5 を含む @vercel/og 1.0.3 は、Edge 用ビルドが同梱されていない hb.wasm を読みに行き OGP 画像を描画できない（2026-10-28 に検証）。overrides では同梱コードは変わらない。",
       "mitigation": "攻撃者が決められる文字列を satori に渡さない（公式の回避策）。api/og.js のクエリはすべて shared/ogText.cjs の ogSafeText で < > & \" ' を全角化してから描画する（shared/ogText.test.cjs が漏れを検出）。出力は resvg で PNG にしてから返すため SVG はブラウザへ届かない。",
       "resolveBy": "@vercel/og の Edge ビルドが直った版（1.0.4 以降など）で OGP 画像の描画を確認できたら更新し、この項目を消す"
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "projects": [
+        "scraper"
+      ],
+      "severity": "moderate",
+      "reviewedAt": "2026-12-11",
+      "expires": "2027-03-11",
+      "reason": "cheerio 1.2.0 → cheerio-select 2.1.0 が css-what ^6 を指定しており、修正版は css-what 8.1.0（メジャー更新）だけ。npm audit の提案は cheerio 0.22.0 への巻き戻しで、overrides で 8 系を差し込むのは互換性の保証が無い（強制的な更新で互換性を壊さない方針）。",
+      "mitigation": "いずれも『攻撃者が決められる CSS セレクタ』を css-what に渡したときの問題。スクレイパーのセレクタはすべてコードに書いた固定の文字列で、取得した HTML やURLからセレクタを作らない（2026-12-11 に scraper/ 全体を確認）。HTML 本文は解析対象であってセレクタにはならない。スクレイパーは GitHub Actions で動くだけで、公開サイトには含まれない。",
+      "resolveBy": "cheerio / cheerio-select が css-what 8.1 以降に対応した版を出したら更新し、この項目を消す"
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "projects": [
+        "scraper"
+      ],
+      "severity": "moderate",
+      "reviewedAt": "2026-12-11",
+      "expires": "2027-03-11",
+      "reason": "cheerio 1.2.0 → cheerio-select 2.1.0 が css-what ^6 を指定しており、修正版は css-what 8.1.0（メジャー更新）だけ。npm audit の提案は cheerio 0.22.0 への巻き戻しで、overrides で 8 系を差し込むのは互換性の保証が無い（強制的な更新で互換性を壊さない方針）。",
+      "mitigation": "いずれも『攻撃者が決められる CSS セレクタ』を css-what に渡したときの問題。スクレイパーのセレクタはすべてコードに書いた固定の文字列で、取得した HTML やURLからセレクタを作らない（2026-12-11 に scraper/ 全体を確認）。HTML 本文は解析対象であってセレクタにはならない。スクレイパーは GitHub Actions で動くだけで、公開サイトには含まれない。",
+      "resolveBy": "cheerio / cheerio-select が css-what 8.1 以降に対応した版を出したら更新し、この項目を消す"
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "projects": [
+        "scraper"
+      ],
+      "severity": "moderate",
+      "reviewedAt": "2026-12-11",
+      "expires": "2027-03-11",
+      "reason": "cheerio 1.2.0 → cheerio-select 2.1.0 が css-what ^6 を指定しており、修正版は css-what 8.1.0（メジャー更新）だけ。npm audit の提案は cheerio 0.22.0 への巻き戻しで、overrides で 8 系を差し込むのは互換性の保証が無い（強制的な更新で互換性を壊さない方針）。",
+      "mitigation": "いずれも『攻撃者が決められる CSS セレクタ』を css-what に渡したときの問題。スクレイパーのセレクタはすべてコードに書いた固定の文字列で、取得した HTML やURLからセレクタを作らない（2026-12-11 に scraper/ 全体を確認）。HTML 本文は解析対象であってセレクタにはならない。スクレイパーは GitHub Actions で動くだけで、公開サイトには含まれない。",
+      "resolveBy": "cheerio / cheerio-select が css-what 8.1 以降に対応した版を出したら更新し、この項目を消す"
     }
   ]
 }
