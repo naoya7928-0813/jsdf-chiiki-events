@@ -1,6 +1,610 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "events": [
+    {
+      "id": "mi-20261212-bpy4m",
+      "pref": "miyagi",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "はたらくくるま in イオンタウン仙台泉大沢",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/miyagi/miyagitop/index.html",
+      "notes": "陸上自衛隊の車両と一緒に写真が撮れる！",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-12-07",
+      "weatherLocation": {
+        "latitude": 38.269,
+        "longitude": 140.872,
+        "label": "宮城県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:09.635+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "fs-20261212-ne9cy",
+      "pref": "fukushima",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "自衛隊女子会(12/12 いわき)",
+      "place": "いわきワシントンホテル",
+      "address": "いわき市平字一町目1番地",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/pr/event.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-10-26",
+      "weatherLocation": {
+        "latitude": 37.055,
+        "longitude": 140.889,
+        "label": "福島県いわき市",
+        "accuracy": "address",
+        "source": "gsi",
+        "geocodedAt": "2026-10-26T15:25:31.949+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "verified-kanagawa-ichigao-koan-20261212",
+      "pref": "kanagawa",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "公安系公務員合同説明会",
+      "place": "公益社団法人緑法人会 会議室",
+      "address": "",
+      "time": "13:30～17:00",
+      "category": "説明会",
+      "tag": "事前申込制",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/ichigao/ichigao.html",
+      "notes": "自衛隊・神奈川県警察・横浜市消防局の合同説明会（東急田園都市線 市が尾駅 徒歩7分）。二次元コードから申込み。",
+      "ageRequirement": "15歳以上32歳未満",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "verified_source",
+      "firstSeen": "2026-12-08",
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ka-office-20261212-1rsin",
+      "pref": "kanagawa",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "備えるフェスタ2026",
+      "place": "川崎市役所",
+      "address": "",
+      "time": "10:00～15:00",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/kawasaki/kawa8.12.8.jpg",
+      "notes": "掲載元: 川崎出張所\n迷彩服試着体験、自衛隊車両展示、パネル展示、豚汁炊き出し訓練あり",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-09",
+      "weatherLocation": {
+        "latitude": 35.531,
+        "longitude": 139.703,
+        "label": "神奈川県川崎市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-09T05:07:20.347+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "gu-20261212-1y24e",
+      "pref": "gunma",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "【太田市】自衛隊ふれあいDAY",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/gunma/event.html",
+      "notes": "広報展示ブース装備品展示制服等試着記念撮影OK",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 36.391,
+        "longitude": 139.06,
+        "label": "群馬県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-07-27T14:52:18.494+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "gu-20261212-zj3lf",
+      "pref": "gunma",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "【邑楽郡千代田町】MEWKS祭",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/gunma/event.html",
+      "notes": "広報展示ブース制服等試着記念撮影OK",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 36.391,
+        "longitude": 139.06,
+        "label": "群馬県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-07-27T14:52:18.494+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "to-office-20261212-tw38b",
+      "pref": "tochigi",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "渡良瀬遊水地フェスティバル2026（通称・わたフェス）",
+      "place": "藤岡渡良瀬運動公園（栃木市）",
+      "address": "",
+      "time": "",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tochigi/event.html",
+      "notes": "掲載元: 募集案内所・地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_html",
+      "firstSeen": "2026-12-10",
+      "weatherLocation": {
+        "latitude": 36.566,
+        "longitude": 139.884,
+        "label": "瀬運動公園（栃木市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-10T07:35:15.435+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ni-office-20261212-1kchd",
+      "pref": "niigata",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "イオンスタイル三条須頃『そよら』に自衛隊がやってくる",
+      "place": "イオンスタイル三条須頃『そよら』",
+      "address": "",
+      "time": "10:00～21:00",
+      "category": "地域参加",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/niigata/images/honbu/R8.1212-19kamosateraito.jpg",
+      "notes": "掲載元: 加茂地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-11-14",
+      "weatherLocation": {
+        "latitude": 37.902,
+        "longitude": 139.023,
+        "label": "新潟県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-14T00:52:32.869+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ni-office-20261212-7hmrj",
+      "pref": "niigata",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "自衛隊職業相談会",
+      "place": "ラボルテ五泉",
+      "address": "",
+      "time": "11:00～15:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/niigata/images/honbu/r8.12.12-19kamosetumeikai.jpg",
+      "notes": "掲載元: 加茂地域事務所\n参加費不要",
+      "ageRequirement": "中学生から32歳",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-11-13",
+      "weatherLocation": {
+        "latitude": 37.902,
+        "longitude": 139.023,
+        "label": "新潟県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-13T01:35:51.554+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "to-off-20261212-b8a1m",
+      "pref": "toyama",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "睦友会奉仕活動",
+      "place": "ＪＲ富山駅周辺",
+      "address": "",
+      "time": "07:00～07:30",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/toyama/images/bokuyuukai12.pdf",
+      "notes": "雨天・荒天の場合は中止",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-03",
+      "weatherLocation": {
+        "latitude": 36.695,
+        "longitude": 137.211,
+        "label": "富山県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-09-04T08:47:27.263+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ai-20261212-mcui2",
+      "pref": "aichi",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "豊田所｜自衛隊制度説明会",
+      "place": "豊田合同庁舎",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdomGqRoJho3yDh-o6P02IAfMI7Ig49m0i2sA9zIITSsu1dyg/viewform?usp=header",
+      "notes": "自衛隊制度\n保護者同伴可。募集種目年齢制限あり。",
+      "ageRequirement": "18歳以上55歳未満",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-09-16",
+      "weatherLocation": {
+        "latitude": 35.083,
+        "longitude": 137.156,
+        "label": "愛知県豊田市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-09-16T21:55:41.810+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ai-20261212-b4sg9",
+      "pref": "aichi",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "防衛医科大学校 医学科学生 第1次試験合格者説明会",
+      "place": "中日ホール＆カンファレンス",
+      "address": "",
+      "time": "10:00～12:00",
+      "category": "採用イベント",
+      "tag": "学生向け",
+      "url": "https://www.mod.go.jp/pco/aichi/calendar.html",
+      "notes": "合格者説明会",
+      "ageRequirement": "高校生以上21歳未満",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-09",
+      "weatherLocation": {
+        "latitude": 35.18,
+        "longitude": 136.907,
+        "label": "愛知県",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-09T11:11:08.446+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "hy-20261212-q09lz",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "サテライトブース2026冬in JR三ノ宮駅",
+      "place": "JR三ノ宮駅東口 神戸市総合インフォーメーションセンター前",
+      "address": "",
+      "time": "14:00～18:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/event/index.html",
+      "notes": "制服試着・職業紹介・くじ引き",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-26",
+      "weatherLocation": {
+        "latitude": 34.691,
+        "longitude": 135.183,
+        "label": "神戸市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-03T18:08:44.662+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "hy-20261212-si74g",
+      "pref": "hyogo",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "就職・転職説明会",
+      "place": "川西地域事務所",
+      "address": "",
+      "time": "10:00～11:00 / 13:00～14:00 / 15:00～16:00 / 16:00～17:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hyogo/want/setumeikai.html",
+      "notes": null,
+      "ageRequirement": "18歳～33歳未満の方 お申し込み お申し込みはこちらから ※メールソフトが起動します。ソフトが起動しない場合は 件名:就職・転職説明会 本文:①氏名(兵庫 太郎) ②ふりがな(ひょうご たろう) ③生年月日（西暦:20▲▲.▲▲.▲▲） ④住所（○○県○○市～） ⑤職業（会社名:△△株式会社） または学校名（学年:●●高校■年生） ⑥連絡先(電話番号) ⑦希望",
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "hyogo_html",
+      "firstSeen": "2026-11-24",
+      "weatherLocation": {
+        "latitude": 34.83,
+        "longitude": 135.417,
+        "label": "兵庫県川西市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-10-05T08:54:38.633+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "em-20261212-yw2n6",
+      "pref": "ehime",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "VIKES Fan festival",
+      "place": "大街道商店街",
+      "address": "",
+      "time": "11:00～18:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/ehime/event.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-10-19",
+      "weatherLocation": {
+        "latitude": 33.506,
+        "longitude": 132.544,
+        "label": "愛媛県大洲市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-09-29T00:18:49.544+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "hi-20261212-gjrk4",
+      "pref": "hiroshima",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "広島適職フェア",
+      "place": "",
+      "address": "",
+      "time": "11:30",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/hiroshima/events/4552/",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 34.397,
+        "longitude": 132.46,
+        "label": "広島県",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:36.248+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ym-20261212-r7gwf",
+      "pref": "yamaguchi",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "道の駅潮彩市場矯正展",
+      "place": "潮彩市場防府",
+      "address": "",
+      "time": "09:00～15:00",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/yamaguchi/event.html",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-12-08",
+      "weatherLocation": {
+        "latitude": 34.186,
+        "longitude": 131.471,
+        "label": "山口県潮彩市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-08T16:56:09.178+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
+    {
+      "id": "ng-20261212-bemcu",
+      "pref": "nagasaki",
+      "office": "",
+      "date": "2026-12-12",
+      "endDate": "",
+      "weekday": "土",
+      "title": "こどもシゴト博2026in長崎",
+      "place": "長崎松が枝国際ターミナル イベントホール",
+      "address": "",
+      "time": "11:00～16:00",
+      "category": "広報活動",
+      "tag": "要予約",
+      "url": "https://www.mod.go.jp/pco/nagasaki/event/index.html",
+      "notes": "事前申し込み必要",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-26",
+      "weatherLocation": {
+        "latitude": 32.75,
+        "longitude": 129.88,
+        "label": "長崎県長崎市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-12-05T02:29:16.305+09:00"
+      },
+      "archivedAt": "2026-12-13"
+    },
     {
       "id": "mi-office-20261211-06kd5",
       "pref": "mie",
@@ -33,7 +637,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "s-20261210-k6oxm",
@@ -56,7 +660,7 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-12-12",
+      "statusUpdatedAt": "2026-12-13",
       "source_type": "",
       "firstSeen": "2026-09-28",
       "weatherLocation": {
@@ -67,7 +671,7 @@
         "source": "gsi",
         "geocodedAt": "2026-09-28T15:46:14.123+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "sa-office-20261210-915nw",
@@ -101,7 +705,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:19.230+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "sa-office-20261210-k6igs",
@@ -135,7 +739,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:19.230+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "sa-office-20261210-7z8gb",
@@ -169,7 +773,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:19.230+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ib-20261210-f1a45",
@@ -195,7 +799,7 @@
       "statusUpdatedAt": "",
       "source_type": "",
       "firstSeen": "2026-11-05",
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "wa-office-20261210-ifsb0",
@@ -229,7 +833,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-15T15:12:43.625+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "wa-off-20261210-urhd9",
@@ -263,7 +867,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.433+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "wa-off-20261210-txy8n",
@@ -297,7 +901,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.433+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "eh-office-20261210-cooux",
@@ -320,7 +924,7 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "ocr",
-      "statusUpdatedAt": "2026-12-12",
+      "statusUpdatedAt": "2026-12-13",
       "source_type": "office_ocr",
       "firstSeen": "2026-11-18",
       "weatherLocation": {
@@ -331,7 +935,7 @@
         "source": "gsi",
         "geocodedAt": "2026-08-04T14:27:17.248+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ai-20261209-ur62v",
@@ -365,7 +969,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-04T08:54:42.848+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "os-set-20261209-3p5zi",
@@ -399,7 +1003,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:35.074+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261209-u8zk4",
@@ -433,7 +1037,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:55:19.217+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261209-5uuf9",
@@ -467,7 +1071,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-10T10:26:24.082+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ok-office-20261209-1u0nn",
@@ -501,7 +1105,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.000+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "sa-office-20261208-9cx1a",
@@ -535,7 +1139,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:19.230+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "sa-office-20261208-aurar",
@@ -569,7 +1173,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:19.230+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "os-office-20261208-y5lzi",
@@ -603,7 +1207,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-03T18:08:44.294+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ym-20261208-y7fxk",
@@ -637,7 +1241,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-01T19:35:57.761+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "to-office-20261207-0pr7w",
@@ -671,7 +1275,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-04T08:19:18.955+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ky-set-20261207-cctw7",
@@ -705,7 +1309,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:30.769+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261207-bcvii",
@@ -739,7 +1343,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-21T22:13:53.925+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ya-office-20261207-qpvdn",
@@ -773,7 +1377,7 @@
         "source": "gsi",
         "geocodedAt": "2026-09-03T09:01:53.292+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "verified-kanagawa-odawara-hw-20261207",
@@ -799,7 +1403,7 @@
       "statusUpdatedAt": "",
       "source_type": "verified_source",
       "firstSeen": "2026-12-08",
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ak-20261206-wmgb0",
@@ -833,7 +1437,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-16T08:54:58.270+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "t-20261206-1k1dz",
@@ -856,10 +1460,10 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-12-12",
+      "statusUpdatedAt": "2026-12-13",
       "source_type": "office_html",
       "firstSeen": "2026-10-26",
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "t-20261206-s9i66",
@@ -885,7 +1489,7 @@
       "statusUpdatedAt": "",
       "source_type": "office_html",
       "firstSeen": "2026-11-04",
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "to-office-20261206-ym5gy",
@@ -919,7 +1523,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-12T17:43:32.049+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "verified-hyakuri-koukusai-2026",
@@ -945,7 +1549,7 @@
       "statusUpdatedAt": "",
       "source_type": "verified_source",
       "firstSeen": "2026-11-24",
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "to-office-20261206-axpwv",
@@ -979,7 +1583,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-04T11:33:40.216+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "to-off-20261206-ca86i",
@@ -1013,7 +1617,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-05T18:23:42.007+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "fu-20261206-6jj77",
@@ -1047,7 +1651,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-18T17:57:57.061+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ai-20261206-6h2zz",
@@ -1081,7 +1685,7 @@
         "source": "gsi",
         "geocodedAt": "2026-09-16T21:55:41.810+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261206-49i2i",
@@ -1115,7 +1719,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:55:00.375+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261206-yquh7",
@@ -1149,7 +1753,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-21T22:13:53.925+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261206-ty1md",
@@ -1183,7 +1787,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:54:38.633+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ok-20261206-y8ixi",
@@ -1217,7 +1821,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-30T01:51:10.261+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hi-20261206-mv8vp",
@@ -1251,7 +1855,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hi-20261206-q7hrx",
@@ -1285,7 +1889,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ng-20261206-8xie7",
@@ -1319,7 +1923,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-26T18:54:17.582+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ng-20261206-cysct",
@@ -1353,7 +1957,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-26T18:54:17.928+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "iw-office-20261205-rma4x",
@@ -1387,7 +1991,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-30T10:10:12.229+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "iw-office-20261205-bvcmn",
@@ -1421,7 +2025,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-30T23:26:09.880+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "t-20261205-tfh54",
@@ -1447,7 +2051,7 @@
       "statusUpdatedAt": "2026-12-12",
       "source_type": "office_html",
       "firstSeen": "2026-10-21",
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "gu-20261205-z2fz1",
@@ -1481,7 +2085,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-27T14:52:18.494+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "gu-20261205-29ym5",
@@ -1515,7 +2119,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-27T14:52:18.494+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "gu-office-20261205-keyrc",
@@ -1549,7 +2153,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-26T13:03:27.473+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "to-office-20261205-nenfz",
@@ -1583,7 +2187,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-15T08:54:01.613+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ya-20261205-5ge8h",
@@ -1617,7 +2221,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-17T13:09:53.559+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ya-office-20261205-haqln",
@@ -1651,7 +2255,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-17T13:09:53.881+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ai-20261205-itnlb",
@@ -1685,7 +2289,7 @@
         "source": "gsi",
         "geocodedAt": "2026-08-19T07:57:21.238+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ai-20261205-ev9bq",
@@ -1719,7 +2323,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T00:44:31.101+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ai-office-20261205-x2g72",
@@ -1753,7 +2357,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-01T05:43:58.073+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "mi-office-20261205-potk7",
@@ -1787,7 +2391,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ky-set-20261205-zpkqv",
@@ -1821,7 +2425,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-04T10:54:31.796+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "os-set-20261205-h5els",
@@ -1855,7 +2459,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-16T08:55:03.418+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261205-65gnc",
@@ -1889,7 +2493,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-21T22:13:53.925+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hy-20261205-eluk6",
@@ -1923,7 +2527,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:54:38.633+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hi-20261205-3opem",
@@ -1957,7 +2561,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "hi-20261205-23s21",
@@ -1991,7 +2595,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "fu-off-20261205-1xb0p",
@@ -2025,7 +2629,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-10T08:35:10.076+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "ng-20261205-pd31h",
@@ -2059,7 +2663,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-05T02:29:15.957+09:00"
       },
-      "archivedAt": "2026-12-12"
+      "archivedAt": "2026-12-13"
     },
     {
       "id": "s-20261204-gwagc",
