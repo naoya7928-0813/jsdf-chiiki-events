@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-12",
   "limit": 30,
   "summary": {
-    "checked": 242,
-    "flagged": 7,
-    "attempted": 5,
-    "corrected": 2,
-    "unverified": 3,
+    "checked": 245,
+    "flagged": 3,
+    "attempted": 1,
+    "corrected": 1,
+    "unverified": 0,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,27 +16,27 @@
   },
   "corrections": [
     {
-      "id": "mi-off-20261216-9i16q",
-      "pref": "miyagi",
-      "source": "https://www.mod.go.jp/pco/miyagi/miyagitop/image/8.12.16tome.pdf",
+      "id": "ka-office-20261213-h84om",
+      "pref": "kagoshima",
+      "source": "https://www.mod.go.jp/pco/kagoshima/img/event/20261213christmas-kidsfes-1.jpg",
       "reasons": [
         "イベント語が無く非イベントの兆候がある"
       ],
       "changes": [
         {
           "field": "title",
-          "from": "自衛隊宮城地方協力本部",
-          "to": "自衛隊説明会"
+          "from": "列スマスキッズJェスク2026",
+          "to": "HIMITSUBA PRESENTS クリスマスキッズフェスタ2026"
         },
         {
           "field": "place",
-          "from": "登米地域事務所",
-          "to": "ハローワーク迫 / ハローワーク気仙沼"
+          "from": "谷山駅北公園及びLa Plus館内",
+          "to": "谷山駅北公園 & La Plus館内"
         },
         {
           "field": "category",
           "from": "広報活動",
-          "to": "説明会"
+          "to": "地域参加"
         },
         {
           "field": "tag",
@@ -45,48 +45,8 @@
         },
         {
           "field": "notes",
-          "from": null,
-          "to": "二会場同時開催"
-        }
-      ]
-    },
-    {
-      "id": "eh-office-20270109-e5hr3",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
-      "reasons": [
-        "タイトルが短すぎる"
-      ],
-      "changes": [
-        {
-          "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
-        },
-        {
-          "field": "endDate",
-          "from": null,
-          "to": "2027-01-11"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "学生向け"
-        },
-        {
-          "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
+          "from": "掲載元: 募集案内所・地域事務所\n雨天開催",
+          "to": "雨天開催"
         }
       ]
     }
