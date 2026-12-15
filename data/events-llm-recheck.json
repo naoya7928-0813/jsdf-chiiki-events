@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-15",
   "limit": 30,
   "summary": {
-    "checked": 210,
-    "flagged": 3,
-    "attempted": 2,
-    "corrected": 0,
-    "unverified": 2,
+    "checked": 213,
+    "flagged": 7,
+    "attempted": 6,
+    "corrected": 2,
+    "unverified": 4,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -14,7 +14,53 @@
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
-  "corrections": [],
+  "corrections": [
+    {
+      "id": "eh-off-20270109-tmghl",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
+      "reasons": [
+        "日付がタイトルになっている"
+      ],
+      "changes": [
+        {
+          "field": "address",
+          "from": null,
+          "to": "松山市南梅本町乙115番地"
+        },
+        {
+          "field": "notes",
+          "from": "日時、場所については、変更する場合があります。",
+          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
+        }
+      ]
+    },
+    {
+      "id": "eh-off-20270123-516jb",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
+      "reasons": [
+        "日付がタイトルになっている"
+      ],
+      "changes": [
+        {
+          "field": "address",
+          "from": null,
+          "to": "松山市南梅本町乙115番地"
+        },
+        {
+          "field": "tag",
+          "from": "学生向け",
+          "to": null
+        },
+        {
+          "field": "notes",
+          "from": "昼食は各自用意。受験票・筆記具持参。",
+          "to": "試験会場は志願者数により変更になる場合があります。"
+        }
+      ]
+    }
+  ],
   "skipped": [
     {
       "id": "em-20270226-5oqvl",
