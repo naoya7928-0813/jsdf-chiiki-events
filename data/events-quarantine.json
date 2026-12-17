@@ -1,54 +1,66 @@
 {
   "updatedAt": "2026-12-17",
-  "count": 4,
+  "count": 5,
   "events": [
     {
-      "id": "as-office-20270128-80r9k",
-      "pref": "asahikawa",
+      "id": "mi-off-20270128-u7giv",
+      "pref": "mie",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用試験予定表",
+      "title": "令和8年度自衛官等採用案内はこちら",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-17",
       "reason": "日付がタイトルになっている"
     },
     {
-      "id": "as-off-20270128-tr87l",
-      "pref": "asahikawa",
+      "id": "na-off-20261217-8v402",
+      "pref": "nara",
+      "date": "2026-12-17",
+      "endDate": "",
+      "title": "愛知陸9091 大阪陸8151 大阪空8644 和歌山陸1206 岡山陸5135 徳島陸1307",
+      "place": "",
+      "url": "https://www.mod.go.jp/gsdf/mae/contents/6-1-bosyu/pdf/soukou_1ji.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-17",
+      "reason": "タイトルが長すぎる（説明文・別イベントの混入）"
+    },
+    {
+      "id": "na-off-20261217-8v402",
+      "pref": "nara",
+      "date": "2026-12-17",
+      "endDate": "",
+      "title": "愛知陸9091 大阪陸8151 大阪空8644 和歌山陸1206 岡山陸5135 徳島陸1307",
+      "place": "",
+      "url": "https://www.mod.go.jp/gsdf/mae/contents/6-1-bosyu/pdf/soukou_1ji.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-17",
+      "reason": "タイトルが長すぎる（説明文・別イベントの混入）"
+    },
+    {
+      "id": "eh-off-20270301-6s6yc",
+      "pref": "ehime",
+      "date": "2027-03-01",
+      "endDate": "",
+      "title": "平和を、仕事に甘る。",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/ehime/recruit/img/r8annai.png",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-17",
+      "reason": "イベント語が無く非イベントの兆候がある"
+    },
+    {
+      "id": "ka-off-20270128-d6sn5",
+      "pref": "kagawa",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用試験予定表",
+      "title": "令和8年度自衛官等募集案内はこちら",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-17",
       "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "as-off-20270128-i34vl",
-      "pref": "asahikawa",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用試験予定表",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-17",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "iw-office-20270117-0cwox",
-      "pref": "iwate",
-      "date": "2027-01-17",
-      "endDate": "",
-      "title": "自衛隊を もっと 知る！自衛隊を もっと 体験できる！一日限りのスペシャルイベント",
-      "place": "イオンモール盛岡南センターコート",
-      "url": "https://www.mod.go.jp/pco/iwate/assets/img/event/until20270117/southernaeon.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-17",
-      "reason": "同じ語句が繰り返されている（複数イベントの連結）"
     }
   ]
 }
