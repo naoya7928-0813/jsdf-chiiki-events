@@ -1,42 +1,30 @@
 {
   "updatedAt": "2026-12-17",
-  "count": 5,
+  "count": 4,
   "events": [
     {
-      "id": "mi-off-20270128-u7giv",
-      "pref": "mie",
+      "id": "as-off-20270128-tr87l",
+      "pref": "asahikawa",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等採用案内はこちら",
+      "title": "令和8年度自衛官等採用試験予定表",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-17",
       "reason": "日付がタイトルになっている"
     },
     {
-      "id": "na-off-20261217-8v402",
-      "pref": "nara",
-      "date": "2026-12-17",
+      "id": "as-off-20270128-i34vl",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
       "endDate": "",
-      "title": "愛知陸9091 大阪陸8151 大阪空8644 和歌山陸1206 岡山陸5135 徳島陸1307",
-      "place": "",
-      "url": "https://www.mod.go.jp/gsdf/mae/contents/6-1-bosyu/pdf/soukou_1ji.pdf",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-17",
-      "reason": "タイトルが長すぎる（説明文・別イベントの混入）"
-    },
-    {
-      "id": "na-off-20261217-8v402",
-      "pref": "nara",
-      "date": "2026-12-17",
-      "endDate": "",
-      "title": "愛知陸9091 大阪陸8151 大阪空8644 和歌山陸1206 岡山陸5135 徳島陸1307",
-      "place": "",
-      "url": "https://www.mod.go.jp/gsdf/mae/contents/6-1-bosyu/pdf/soukou_1ji.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-17",
-      "reason": "タイトルが長すぎる（説明文・別イベントの混入）"
+      "reason": "日付がタイトルになっている"
     },
     {
       "id": "eh-off-20270301-6s6yc",
@@ -51,16 +39,16 @@
       "reason": "イベント語が無く非イベントの兆候がある"
     },
     {
-      "id": "ka-off-20270128-d6sn5",
-      "pref": "kagawa",
+      "id": "ka-off-20270128-vovto",
+      "pref": "kagoshima",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等募集案内はこちら",
+      "title": "平和を、仕事にする。",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
+      "url": "https://www.mod.go.jp/pco/kagoshima/img/jieikan/recruit/2026recruitment-map.jpg",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-17",
-      "reason": "日付がタイトルになっている"
+      "reason": "イベント語が無く非イベントの兆候がある"
     }
   ]
 }
