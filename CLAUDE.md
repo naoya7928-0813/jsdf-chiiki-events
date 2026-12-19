@@ -47,9 +47,15 @@ jsdf-chiiki-events/
 │   ├── generate-events-html.mjs # events.html / events/<pref>.html / sitemap.xml 生成
 │   ├── generate-manifests.mjs   # 配色ごとの manifest-<scheme>.webmanifest 生成
 │   └── generate-icons.mjs       # PWA アイコン・ショートカットアイコン生成
-└── .github/workflows/
-    ├── scrape.yml              # スクレイプ自動化（1日3回 + Vercel デプロイ）
-    └── deploy.yml              # フロントエンド変更時の自動デプロイ（push トリガー）
+├── cloudflare/                 # Cloudflare Workers の入口（2026-12-19 に Vercel から移行）
+│   ├── worker.js               # 振り分け（静的ファイル／/api/*／/event/<id>／SPAのパス）
+│   └── nodeAdapter.js          # Vercel 形式の (req,res) ハンドラーを Workers で動かす変換
+├── wrangler.jsonc              # Workers の設定（無料プラン前提。詳細は docs/CLOUDFLARE_MIGRATION.md）
+└── .github/
+    ├── actions/deploy-site/    # 本番デプロイ（Cloudflare。トークンが無ければ旧 Vercel）
+    └── workflows/
+        ├── scrape.yml          # スクレイプ自動化（1日3回 + 本番デプロイ）
+        └── deploy.yml          # フロントエンド変更時の自動デプロイ（push トリガー）
 ```
 
 ## 主要コマンド
@@ -67,14 +73,29 @@ cd scraper && node index.js
 
 ## デプロイ
 
-- **scrape.yml**: データ変更時のみ Vercel デプロイ（`changed=true` の場合）
-- **deploy.yml**: `src/`, `public/`, `scripts/`, `index.html`, `vite.config.js`, `vercel.json`, `package.json` の変更時に自動デプロイ
+- **本番は Cloudflare Workers（無料プラン）**（2026-12-19 に Vercel から移行。Vercel の Hobby 枠超過でサイト全体が 402 で止まったため）。
+  手順・利用者側の作業は **`docs/CLOUDFLARE_MIGRATION.md`**。デプロイは `.github/actions/deploy-site`（`CLOUDFLARE_API_TOKEN` があれば
+  `wrangler deploy`＋サーバー用シークレットの同期、無ければ旧 Vercel）
+- **scrape.yml**: データ変更時のみ本番デプロイ（`changed=true` の場合）
+- **deploy.yml**: `src/`, `public/`, `scripts/`, `cloudflare/`, `wrangler.jsonc`, `index.html`, `vite.config.js`, `vercel.json`, `package.json` の変更時に自動デプロイ
 - 手動デプロイ: `gh workflow run deploy.yml`
-- 必要シークレット: `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `OCR_SPACE_API_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `NTFY_ADMIN_TOPIC`（管理者向け監視通知）, `NTFY_TOPIC`（旧・地域別の ntfy 配信。scrape.yml が使用）
-- ⚠️ **Vercel は Hobby プランのため、サーバー関数は1デプロイ12個まで**（Edge の `api/og.js` は数えない）。
-  超えるとビルドは通ってもデプロイが「No more than 12 Serverless Functions」で失敗する（2026-10-13 に運営API追加で18個になり発生）。
-  **運営API（`/api/admin/*`）は `api/admin/[action].js` が振り分ける**。処理本体は `api/admin/_<名前>.js`（先頭 `_` は関数にならない）に置き、
-  `[action].js` の `HANDLERS` に足すこと。公開APIを増やすときも数に注意（`shared/vercelFunctions.test.cjs` が上限超過・登録漏れで CI を落とす）
+- 必要シークレット: `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `OCR_SPACE_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+  サーバー用（デプロイ時に Workers のシークレットへ同期）`ADMIN_ACCOUNTS_B64`, `NOTIFY_SECRET`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`,
+  `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_EMAIL`, `VIEW_HASH_SALT`, `SITE_URL`、`NTFY_ADMIN_TOPIC`（管理者向け監視通知）, `NTFY_TOPIC`（旧・地域別の ntfy 配信。scrape.yml が使用）。
+  旧 `VERCEL_*` は切り戻し用に残してよい
+- ⚠️ **無料プランの上限: Worker の実行は1日10万回・1回あたり CPU 10ms**。静的ファイル（`dist/` の中身）は Worker を通さず無料・無制限。
+  - Worker を通すのは `wrangler.jsonc` の `run_worker_first` に書いたパスだけ（`/`・`/api/*`・`/event/*`・SPA のパス・`/admin/*`）。
+    **静的ファイルのパスを足さないこと**（全リクエストで Worker が動き、上限を使い切る。Vercel で止まった原因と同じ。テストが検出）
+  - CPU を食う処理をサーバーに置かない: 運営ログインの scrypt は**ブラウザで計算**し（`src/utils/adminKdf.js`）、サーバーは SHA-256 の照合だけ
+    （パスワードの保存形式は `scryptc$`。`scripts/admin-accounts.mjs convert` が旧 `scrypt$` をパスワード無しで変換する）。
+    Web Push は `scripts/send-web-push.mjs` が `/api/notify` を `limit`/`after` で小分けに呼ぶ（1回8件）
+  - 共有画像（OGP）は**サイト共通の1枚**（`middleware.js` の `OGP_IMAGE`）。画像生成（旧 `/api/og`）は CPU が重いので廃止した。
+    og:title・og:description はイベントごとのまま
+- 応答ヘッダーは `vercel.json` の `headers` が唯一の出どころ。ビルド時に `scripts/prepare-cloudflare.mjs` が `dist/_headers` を作り、
+  Worker の応答にも同じものを付ける（`shared/hostHeaders.cjs`）
+- **運営API（`/api/admin/*`）は `api/admin/[action].js` が振り分ける**。処理本体は `api/admin/_<名前>.js` に置き、
+  `[action].js` の `HANDLERS` に足すこと。公開APIを足したら `cloudflare/worker.js` の `API_ROUTES` にも登録する
+  （`shared/cloudflareWorker.test.cjs` が登録漏れを検出。Vercel の関数数の上限は切り戻し用に `shared/vercelFunctions.test.cjs` が引き続き検査）
 - **deploy.yml のトリガーには `shared/**` と `middleware.js` も含める**。フロントは `shared/*.cjs` を直接 import しているため、ここが漏れると shared だけの修正がサイトに反映されない（2026-08-29 に漏れていたのを修正）
 
 ## スクレイパー仕様
@@ -660,7 +681,7 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
   会場名検索の座標は地本の県名を前置して引いているため、会場名に別の県名があるときは使わない
 - **一覧の段階描画**: 最初は24件だけ描き、残りはブラウザの手が空いたときに全部描く（低速端末で1秒以上固まっていた）。
   ⚠️ 小分けに足す方式は描画済みカードも毎回描き直して却って遅い（実測）。スプラッシュ・近くの施設・大きさくらべ・カレンダーは遅延読込
-- 表示速度のラボ計測: `node scripts/measure-web-vitals.mjs <URL> / /list`（低速4G相当・CPU4倍遅延。改善前後の比較用。実利用者の値は Speed Insights）
+- 表示速度のラボ計測: `node scripts/measure-web-vitals.mjs <URL> / /list`（低速4G相当・CPU4倍遅延。改善前後の比較用。Speed Insights・Vercel Analytics は 2026-12-19 の Cloudflare 移行で廃止）
 - **プッシュ通知**: Web Push（`/api/subscribe` に購読を保存 → `/api/notify` で配信）。
   旧 ntfy.sh トピック方式（`NTFY_TOPIC` / NtfyGuideModal）はアプリ側では廃止済みで、
   ntfy は scrape.yml からの管理者・地域別通知にのみ残っている（`src/config.js` 冒頭の注記を参照）
@@ -758,11 +779,13 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
 | 経路 | 担当 | HTTPステータス |
 |---|---|---|
 | SPA の不明なURL・掲載終了イベント（`/event/:id`） | `src/components/NotFoundScreen.jsx` | 200（SPA のため）＋ `robots: noindex, follow` を動的付与 |
-| 静的パス（`/events/<県>.html`・`/data/*` 等） | `public/404.html` | 404（Vercel が自動で返す） |
+| 静的パス（`/events/<県>.html`・`/data/*` 等） | `public/404.html` | 404（Cloudflare の `not_found_handling: "404-page"`。旧 Vercel も自動で返す） |
 
 - `NotFoundScreen` は理由を出し分ける（`reason='event'`＝掲載終了の可能性 / `'path'`＝不明なURL）
 - 行き止まりにしないため、開催が近いイベントを最大4件提示する
-- `vercel.json` の rewrite 除外リストに `404\.html` を入れてある（入れないと rewrite に飲まれて index.html が返る）
+- `vercel.json` の rewrite 除外リストに `404\.html` を入れてある（入れないと rewrite に飲まれて index.html が返る）。
+  Cloudflare では SPA のパスを `cloudflare/worker.js` の `SPA_PATHS` に列挙し、それ以外の無いファイルは 404.html になる。
+  **画面（`App.jsx` の `ROUTE_SCREENS`）を足したら `SPA_PATHS` と `wrangler.jsonc` の `run_worker_first` にも足す**（テストが検出）
 
 ## 利用規約・プライバシーポリシーの同意（2026-08-26 導入）
 
@@ -954,7 +977,6 @@ PC幅では従来どおり折り返し表示。
 - **依存パッケージの脆弱性は `node scripts/audit-deps.mjs` で監査する**（PR チェック・週1回の `security-audit.yml`）。
   `security/audit-allowlist.json` に無い指摘・期限切れで失敗する。直せない指摘だけを理由・対策・期限（最長6か月）つきで足す。
   `pr-check.yml` を `npm audit` 単体に戻さないこと（修正版の無い指摘で全 PR が赤になり、ゲートとして機能していなかった）。経緯は `docs/security-audit-20261028.md`
-- `/api/og` のクエリは**必ず `shared/ogText.cjs` の `ogSafeText` を通す**（satori の SVG エスケープ漏れ GHSA-wx4j-mvgx-mqwp の回避策。テストが漏れを検出）
 - 運営APIの処理は `api/admin/_<名前>.js` に書き、`api/admin/[action].js` の `HANDLERS` に登録する（関数数の上限対策。上記「デプロイ」参照）。
 
 ### 過去イベント閲覧（管理・閲覧専用）
@@ -968,9 +990,10 @@ PC幅では従来どおり折り返し表示。
   - 運営（`data/events-archive.json`）… **期限を切らずに蓄積**する。`ARCHIVE_RETENTION_DAYS` を
     明示的に設定したときだけ日数で打ち切る（既定 0 = 無期限）。件数上限 `ARCHIVE_MAX`（既定 200000）は暴走防止の安全弁。
   - **アーカイブは `public/` の外に置く**。`public/data/` に置くと静的配信されて誰でも全履歴を
-    取得でき、この保存方針が成立しない。運営APIは HTTP ではなく**ファイルシステム**から読む
-    （`vercel.json` の `functions["api/admin/[action].js"].includeFiles: "data/**"` で関数バンドルへ同梱。
-    `EVENTS_ARCHIVE_PATH` で配置を差し替え可能）。
+    取得でき、この保存方針が成立しない。運営APIは**ファイルシステム**から読む
+    （Vercel では `includeFiles: "data/**"` で関数バンドルへ同梱。`EVENTS_ARCHIVE_PATH` で配置を差し替え可能）。
+    Cloudflare ではファイルシステムが無いため、ビルド時に `dist/_internal/events-archive.json` へ置き、
+    Worker が `/_internal/*` への外からのアクセスを 404 にしたうえで、内部からだけ読む（`api/admin/_past-events.js`）。
   - `data/**` を変更したらデプロイが必要（関数バンドルに載るため）。scrape.yml / deploy.yml のトリガーに追加済み。
   - 手動イベント（Redis）は削除まで残る。
 - UI: 運営画面に「現在・今後／下書き／**過去イベント**」タブ（`src/components/PastEventsPanel.jsx`、閲覧専用）。監査履歴は別表示。
@@ -981,8 +1004,8 @@ PC幅では従来どおり折り返し表示。
 - 2026-09-23 から前回（git HEAD）の events.json 全体と比較する差分検査を追加（地本件数・重要項目の消失・未終了イベントの消失。判定は `shared/eventRegression.cjs`、詳細は「イベントデータの非退行原則」）。結果は GitHub Actions のジョブサマリにも表で出る。
 - deploy.yml / scrape.yml で `npm test` ＋ このチェックが通った場合のみデプロイ。
 
-### 主な環境変数（Vercel / GitHub Secrets）
-- 認証: `ADMIN_ACCOUNTS_B64`（base64 JSON配列: `{user,pass,organization|pref,office,role,displayId,enabled,sessionVersion}`）, `ADMIN_SECRET`（旧共通PW・既定無効。`LEGACY_ADMIN_SECRET=true` の時のみ有効。office ロールは `office` 必須＝未設定だと deny-by-default で操作不可）
+### 主な環境変数（GitHub Secrets → デプロイ時に Cloudflare Workers のシークレットへ同期）
+- 認証: `ADMIN_ACCOUNTS_B64`（base64 JSON配列: `{user,pass,organization|pref,office,role,displayId,enabled,sessionVersion}`。`pass` は `scryptc$`／旧 `scrypt$`。デプロイ時に `scryptc$` へ変換して送る）, `ADMIN_SECRET`（旧共通PW・既定無効。`LEGACY_ADMIN_SECRET=true` の時のみ有効。office ロールは `office` 必須＝未設定だと deny-by-default で操作不可）
 - セッション: `ADMIN_SESSION_TTL`(既定28800), `ADMIN_SESSION_IDLE`(既定3600), `SESSION_INSECURE`(ローカルHTTP検証のみ true)
 - CSRF: `INTERNAL_API_SECRET`（任意。非ブラウザ正当経路が Origin 無しで状態変更する場合のみ）
 - 移行フラグ: `LEGACY_PLAINTEXT_PASSWORDS`(既定true→正式運用前 false), **`LEGACY_HEADER_AUTH`(既定false。2026-08-26 に既定を反転)**, `LEGACY_ADMIN_SECRET`(既定false。ADMIN_SECRET経路を使う移行時のみtrue), `ENABLE_DEV_STAFF`(既定false)
@@ -1016,6 +1039,8 @@ ErrorBoundary（`src/components/ErrorBoundary.jsx`）のフォールバックが
 
 ### 4. デプロイ失敗・サイトに反映されない
 1. `gh run list --workflow=deploy.yml --limit 3` で状態確認。push 後に deploy.yml が発火するのは `src/` `public/` 等の変更時のみ
+   - サイト全体が 402・1027 等で止まったら、ホスティングの無料枠の超過を疑う（2026-12-19 Vercel 402 `DEPLOYMENT_DISABLED`）。
+     Cloudflare では Worker の1日10万回の上限（`run_worker_first` に静的パスが紛れていないか）を確認する
 2. 手動デプロイ: `gh workflow run deploy.yml`
 3. 反映が遅い場合はキャッシュを考慮して数分待つ（events.json は CDN が `s-maxage=600`＝10分、Service Worker は NetworkFirst で通常は常に取りに行き、失敗時のみ最大30日の保存分を返す）
 

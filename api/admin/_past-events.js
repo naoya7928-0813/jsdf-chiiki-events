@@ -14,7 +14,7 @@ import past from '../../shared/pastEvents.cjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeOrigin, DEFAULT_SITE_URL } from '../../shared/siteUrl.cjs';
+import { normalizeOrigin, DEFAULT_SITE_URL, siteUrl } from '../../shared/siteUrl.cjs';
 
 const MKEY = 'manual:events';
 const OKEY = 'manual:overrides';
@@ -56,13 +56,25 @@ let archiveCache = { at: 0, events: null };
  * EVENTS_ARCHIVE_PATH を設定すればそこを最優先で読む（別ボリュームへ置く場合・テスト用）。
  */
 function archiveCandidates() {
-  const here = path.dirname(fileURLToPath(import.meta.url));   // api/admin
   const explicit = String(process.env.EVENTS_ARCHIVE_PATH || '').trim();
-  return [
-    ...(explicit ? [explicit] : []),
-    path.join(process.cwd(), 'data/events-archive.json'),
-    path.join(here, '../../data/events-archive.json'),
-  ];
+  const list = [...(explicit ? [explicit] : [])];
+  try { list.push(path.join(process.cwd(), 'data/events-archive.json')); } catch { /* 作業ディレクトリが無い環境 */ }
+  try {
+    const here = path.dirname(fileURLToPath(import.meta.url));   // api/admin
+    list.push(path.join(here, '../../data/events-archive.json'));
+  } catch { /* Cloudflare Workers（ファイルの場所を持たない） */ }
+  return list;
+}
+
+// Cloudflare Workers はファイルを読めないため、ビルド時に dist/_internal/ へ同梱したものを読む
+// （scripts/prepare-cloudflare.mjs。外からは cloudflare/worker.js が 404 にし、この内部の fetch だけが ASSETS から読める）
+async function loadArchiveFromAssets() {
+  try {
+    const r = await fetch(`${siteUrl(process.env)}/_internal/events-archive.json`, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok || !String(r.headers.get('content-type') || '').includes('json')) return null;
+    const j = await r.json();
+    return Array.isArray(j?.events) ? j.events : null;
+  } catch { return null; }
 }
 
 export async function loadArchive() {
@@ -78,6 +90,7 @@ export async function loadArchive() {
       if (e && e.code !== 'ENOENT') console.error(`[past-events] archive 読み込み失敗(${p}): ${e.message}`);
     }
   }
+  if (events.length === 0) events = (await loadArchiveFromAssets()) || [];
   if (events.length === 0) console.warn('[past-events] アーカイブが読めませんでした（過去分は手動イベントと events.json のみ）');
   archiveCache = { at: now, events };
   return events;

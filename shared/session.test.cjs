@@ -3,11 +3,65 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const S = require('./session.cjs');
 
-test('hashPassword/verifyPassword: scrypt ラウンドトリップ', () => {
+test('hashPassword/verifyPassword: scrypt ラウンドトリップ（新規は scryptc 形式）', () => {
   const stored = S.hashPassword('correct horse');
-  assert.ok(stored.startsWith('scrypt$'));
+  assert.ok(stored.startsWith('scryptc$'));
   assert.equal(S.verifyPassword('correct horse', stored), true);
   assert.equal(S.verifyPassword('wrong', stored), false);
+});
+
+// ── ブラウザで鍵を作るログイン（scryptc。2026-12-19 Cloudflare 無料プランの処理時間対策） ──
+const nodeCrypto = require('node:crypto');
+const legacyHash = (pw) => {
+  const salt = nodeCrypto.randomBytes(16);
+  const h = nodeCrypto.scryptSync(pw, salt, 32, { N: 16384 });
+  return ['scrypt', 16384, salt.toString('hex'), h.toString('hex')].join('$');
+};
+const clientKey = (pw, stored) => {
+  const p = S.kdfParams(stored);
+  return nodeCrypto.scryptSync(pw, Buffer.from(p.salt, 'hex'), p.dkLen, { N: p.N, r: p.r, p: p.p }).toString('hex');
+};
+
+test('旧形式 scrypt$ はパスワード無しで scryptc$ に変換でき、同じパスワードで通る', () => {
+  const old = legacyHash('pw-1');
+  assert.equal(S.verifyPassword('pw-1', old), true);
+  const conv = S.toClientKdfHash(old);
+  assert.ok(conv.startsWith('scryptc$16384$'));
+  assert.equal(S.verifyProof(clientKey('pw-1', conv), conv), true);
+  assert.equal(S.verifyProof(clientKey('pw-2', conv), conv), false);
+  assert.equal(S.verifyPassword('pw-1', conv), true);   // サーバーで計算する経路も通る
+  assert.equal(S.verifyPassword('pw-2', conv), false);
+  assert.equal(S.toClientKdfHash(conv), conv);           // 2回変換しても変わらない
+  assert.equal(S.toClientKdfHash('plain'), 'plain');
+});
+
+test('保存値（verifier）そのものを送ってもログインできない（保存値が漏れても使えない）', () => {
+  const stored = S.hashPassword('pw');
+  const verifier = stored.split('$')[3];
+  assert.equal(S.verifyProof(verifier, stored), false);
+  // 旧形式の hashHex（＝鍵そのもの）は、変換後は保存値に残らない
+  const old = legacyHash('pw');
+  const conv = S.toClientKdfHash(old);
+  assert.ok(!conv.includes(old.split('$')[3]));
+});
+
+test('verifyProof は形式違い・scryptc 以外の保存値を受け付けない', () => {
+  const stored = S.hashPassword('pw');
+  assert.equal(S.verifyProof('zz', stored), false);
+  assert.equal(S.verifyProof('', stored), false);
+  assert.equal(S.verifyProof(clientKey('pw', stored), legacyHash('pw')), false);
+  assert.equal(S.verifyProof(clientKey('pw', stored), 'pw'), false);
+});
+
+test('dummyKdfParams はユーザー名ごとに決まった値（実在アカウントと形が同じ）', () => {
+  const a = S.dummyKdfParams('nobody', 'secret');
+  assert.deepEqual(a, S.dummyKdfParams('nobody', 'secret'));
+  assert.notEqual(a.salt, S.dummyKdfParams('other', 'secret').salt);
+  assert.notEqual(a.salt, S.dummyKdfParams('nobody', 'secret2').salt);
+  const real = S.kdfParams(S.hashPassword('pw'));
+  assert.deepEqual(Object.keys(a).sort(), Object.keys(real).sort());
+  assert.equal(a.salt.length, real.salt.length);
+  assert.equal(a.N, real.N);
 });
 test('verifyPassword: 旧平文は allowPlaintext のときのみ許可', () => {
   assert.equal(S.verifyPassword('p', 'p', { allowPlaintext: true }), true);

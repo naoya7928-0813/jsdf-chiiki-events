@@ -3,9 +3,13 @@
 //   events があれば、端末ごとに「地域・種目」の絞り込み（購読時に保存）に当てはまる新着だけで通知文を作り、
 //   当てはまらない端末には送らない（shared/pushFilter.cjs）。
 //   batchId があれば同じ batchId の二度目以降の呼び出しは送らない（再試行による重複通知の防止・1日保持）
+//   limit / after（2026-12-19。Cloudflare の無料プランは1回の処理が10ミリ秒までのため）:
+//     購読者を endpoint 順に並べ、after より後ろを limit 件だけ送る。応答の next を次の after にして呼び直す
+//     （scripts/send-web-push.mjs が繰り返す）。limit が無ければ従来どおり全員に送る。
+//     重複防止は「batchId ＋ その回の開始位置」ごと（途中で失敗して呼び直しても、送り終えた分は二度送らない）
 // NOTIFY_SECRET 環境変数と一致した場合のみ全購読者にプッシュ通知を送信する
 import webpush from 'web-push';
-import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual, createHash } from 'node:crypto';
 import { Redis } from '@upstash/redis';
 import { rateLimit } from './_security.js';
 import { usableSubscription, clearWatchList } from './_push.js';
@@ -33,7 +37,8 @@ export default async function handler(req, res) {
   }
 
   // ── 認証チェック（総当たり抑止のレートリミット付き） ──────────
-  if (!await rateLimit(req, res, 'notify', 10, 600)) return; // 10回/10分/IP
+  // 小分け送信で1回の配信に複数回呼ぶため 60回/10分/IP（シークレットは推測できない長さの乱数）
+  if (!await rateLimit(req, res, 'notify', 60, 600)) return;
   const secret = req.headers['x-notify-secret'] || req.body?.secret;
   if (!secretMatches(secret, process.env.NOTIFY_SECRET)) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -45,6 +50,9 @@ export default async function handler(req, res) {
   // 新着の実数（上限で切った回の判定用）。送られてこなければ件数どおり
   const newCount = Number.isFinite(Number(req.body?.count)) ? Math.max(Number(req.body.count), newEvents.length) : newEvents.length;
   const batchId = typeof req.body?.batchId === 'string' ? req.body.batchId.slice(0, 64) : '';
+  const limitRaw = Number(req.body?.limit);
+  const limit = Number.isInteger(limitRaw) && limitRaw > 0 ? Math.min(limitRaw, 200) : 0; // 0 = 全員
+  const after = typeof req.body?.after === 'string' ? req.body.after.slice(0, 2048) : '';
 
   // ── VAPID 設定 ────────────────────────────────────────────
   const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_EMAIL } = process.env;
@@ -68,8 +76,12 @@ export default async function handler(req, res) {
 
   // 同じ回の通知を二度送らない（curl の再試行・ワークフローの再実行）。Redis が使えなければ送る（可用性優先）
   if (batchId) {
+    // 先頭の回は従来と同じキー（小分けにしない呼び出しと重複を判定し合える）
+    const key = after
+      ? `push:batch:${batchId}:${createHash('sha256').update(after).digest('hex').slice(0, 16)}`
+      : `push:batch:${batchId}`;
     try {
-      const first = await redis.set(`push:batch:${batchId}`, '1', { nx: true, ex: 86400 });
+      const first = await redis.set(key, '1', { nx: true, ex: 86400 });
       if (first === null) return res.status(200).json({ sent: 0, failed: 0, duplicate: true });
     } catch { /* 判定できないときは送る */ }
   }
@@ -86,7 +98,14 @@ export default async function handler(req, res) {
   // ハッシュのフィールド名（保存時の endpoint）で消す。値が壊れていても確実に消せるように
   const invalidFields = [];
   const subs = [];
-  for (const [field, raw] of Object.entries(allSubs)) {
+  // endpoint 順に並べ、今回の範囲（after より後ろを limit 件）だけを扱う。
+  // 位置ではなく endpoint で区切るので、途中で失効した購読を消しても次の回がずれない
+  const fields = Object.keys(allSubs).sort();
+  const start = after ? fields.findIndex(f => f > after) : 0;
+  const slice = start < 0 ? [] : (limit ? fields.slice(start, start + limit) : fields.slice(start));
+  const next = limit && start >= 0 && start + limit < fields.length ? slice[slice.length - 1] : null;
+  for (const field of slice) {
+    const raw = allSubs[field];
     const sub = usableSubscription(raw);
     if (sub) subs.push(sub);
     else invalidFields.push(field);
@@ -124,5 +143,8 @@ export default async function handler(req, res) {
     console.warn(`[notify] 送信に使えない購読を ${invalidFields.length} 件削除しました`);
   }
 
-  return res.status(200).json({ sent, failed, skipped, removed: staleEndpoints.length, invalid: invalidFields.length });
+  return res.status(200).json({
+    sent, failed, skipped, removed: staleEndpoints.length, invalid: invalidFields.length,
+    total: fields.length, next,
+  });
 }

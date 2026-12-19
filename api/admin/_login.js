@@ -1,8 +1,14 @@
 // POST /api/admin/login  – アカウント検証 → サーバー側セッション発行（HttpOnly Cookie）。
 //   成功: Set-Cookie(jsdf_admin_session) ＋ {ok, account, pref, label}
 //   失敗: 401（監査ログに失敗を記録）。連続失敗で一時ロック（下記）。
-// パスワードは平文/scrypt 両対応（移行期）。後方互換: x-admin-secret も受理。
-import { checkOrigin, noStore, requireSameOrigin, rateLimit, verifyCredentials, startSession, writeAudit, redis } from '../_security.js';
+// パスワードは平文/scrypt/scryptc 対応（移行期）。後方互換: x-admin-secret も受理。
+//
+// 2026-12-19（Cloudflare 移行）からログインは2段階:
+//   1. POST { step: 'kdf', user }   → 鍵の作り方 { kdf:'scrypt', N, r, p, dkLen, salt }（存在しないユーザーにもダミーを返す）
+//   2. POST { user, proof, pass }   → proof はブラウザが scrypt(パスワード, salt) で作った鍵（hex）
+// サーバーは SHA-256 で照合するだけなので、無料プランの処理時間（10ミリ秒）に収まる（shared/session.cjs の scryptc）。
+// pass も一緒に送るのは、まだ scryptc に変換していないアカウント（平文・旧 scrypt$）でもログインできるようにするため。
+import { checkOrigin, noStore, requireSameOrigin, rateLimit, verifyCredentials, loginKdfParams, startSession, writeAudit, redis } from '../_security.js';
 import authz from '../../shared/authz.cjs';
 import S from '../../shared/session.cjs';
 
@@ -32,8 +38,15 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (!await requireSameOrigin(req, res)) return; // CSRF: 状態変更は同一オリジンのみ
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  if (!await rateLimit(req, res, 'admin-login', 10, 600)) return; // 10回/10分/IP（IP単位の粗い層）
   if (!process.env.ADMIN_ACCOUNTS_B64 && !process.env.ADMIN_SECRET) return res.status(503).json({ error: 'admin not configured' });
+
+  // ① の前段: 鍵の作り方の問い合わせ。資格情報を検証しないので失敗回数・ロックには数えない
+  if (req.body?.step === 'kdf') {
+    if (!await rateLimit(req, res, 'admin-login-kdf', 30, 600)) return;
+    const u = String(req.body?.user || '').slice(0, 64);
+    return res.status(200).json(loginKdfParams(u));
+  }
+  if (!await rateLimit(req, res, 'admin-login', 10, 600)) return; // 10回/10分/IP（IP単位の粗い層）
 
   const user = req.headers['x-admin-user'] || req.body?.user;
   const pass = req.headers['x-admin-pass'] || req.body?.pass || req.headers['x-admin-secret'] || req.body?.secret;
@@ -51,7 +64,8 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'locked', message: lockedMsg(lockTtl) });
   }
 
-  const account = verifyCredentials(uname, pass);
+  const proof = typeof req.body?.proof === 'string' ? req.body.proof.slice(0, 128) : '';
+  const account = verifyCredentials(uname, pass, proof);
   if (!account) {
     // ② 失敗回数を加算（ATTEMPT_WIN_SEC の窓でスライド集計）
     let n = 1;

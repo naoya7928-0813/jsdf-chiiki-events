@@ -21,19 +21,23 @@ on:
       # イベント個別URLのOGP注入（Edge Middleware）。デプロイしないと反映されない
       - 'middleware.js'
       - 'vercel.json'
+      # Cloudflare Workers の入口・設定・デプロイ手順（2026-12-19 移行）
+      - 'cloudflare/**'
+      - 'wrangler.jsonc'
+      - '.github/actions/deploy-site/**'
       - 'package.json'
       - 'package-lock.json'
 
   # GitHub Actions UI から手動実行も可能
   workflow_dispatch:
 
-# リポジトリへは書き込まない（Vercel へのデプロイは VERCEL_TOKEN で行う）ため読み取りのみ
+# リポジトリへは書き込まない（デプロイは CLOUDFLARE_API_TOKEN／VERCEL_TOKEN で行う）ため読み取りのみ
 permissions:
   contents: read
 
 jobs:
   deploy:
-    name: Vercel 本番デプロイ
+    name: 本番デプロイ（Cloudflare／Vercel）
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -73,38 +77,25 @@ jobs:
       - name: データ品質チェック（エラーでデプロイ停止）
         run: node scripts/check-data-quality.mjs
 
-      - name: Vercel に本番デプロイ
-        # トークンは別名 env で受け取り改行を除去してから --token に渡す
-        # （VERCEL_TOKEN シークレットに改行が混入しており CLI が拒否するため）
-        # デプロイは同一コミットの再実行で冪等なため、一時的な通信断はリトライで吸収する
-        run: |
-          CLEAN_TOKEN=$(printf '%s' "$VTOKEN" | tr -d '\r\n')
-          ARGS=""
-          if [ -n "$ADMIN_SECRET" ];   then ARGS="$ARGS -e ADMIN_SECRET=$ADMIN_SECRET"; fi
-          if [ -n "$ADMIN_ACCOUNTS_B64" ]; then ARGS="$ARGS -e ADMIN_ACCOUNTS_B64=$ADMIN_ACCOUNTS_B64"; fi
-          ATTEMPTS=3
-          OK=0
-          for i in $(seq 1 "$ATTEMPTS"); do
-            if npx vercel --prod --token "$CLEAN_TOKEN" $ARGS; then
-              OK=1
-              break
-            fi
-            if [ "$i" -lt "$ATTEMPTS" ]; then
-              WAIT=$((i * 60))
-              echo "::warning::Vercel デプロイに失敗（試行 ${i}/${ATTEMPTS}）。通信の一時障害の可能性。${WAIT}秒後に再試行します。"
-              sleep "$WAIT"
-            fi
-          done
-          if [ "$OK" != "1" ]; then
-            echo "::error::Vercel デプロイに失敗しました（${ATTEMPTS} 回試行）"
-            exit 1
-          fi
-        env:
-          VTOKEN:            ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID:     ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          ADMIN_SECRET:      ${{ secrets.ADMIN_SECRET }}
-          ADMIN_ACCOUNTS_B64: ${{ secrets.ADMIN_ACCOUNTS_B64 }}
+      # CLOUDFLARE_API_TOKEN があれば Cloudflare（上でビルドした dist/ を配信）、無ければ Vercel
+      - name: 本番デプロイ
+        uses: ./.github/actions/deploy-site
+        with:
+          cloudflare-api-token:  ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          vercel-token:          ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id:         ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id:     ${{ secrets.VERCEL_PROJECT_ID }}
+          site-url:              ${{ secrets.SITE_URL }}
+          admin-accounts-b64:    ${{ secrets.ADMIN_ACCOUNTS_B64 }}
+          admin-secret:          ${{ secrets.ADMIN_SECRET }}
+          notify-secret:         ${{ secrets.NOTIFY_SECRET }}
+          kv-rest-api-url:       ${{ secrets.KV_REST_API_URL }}
+          kv-rest-api-token:     ${{ secrets.KV_REST_API_TOKEN }}
+          vapid-public-key:      ${{ secrets.VAPID_PUBLIC_KEY }}
+          vapid-private-key:     ${{ secrets.VAPID_PRIVATE_KEY }}
+          vapid-email:           ${{ secrets.VAPID_EMAIL }}
+          view-hash-salt:        ${{ secrets.VIEW_HASH_SALT }}
 
       - name: IndexNow へURL送信（Bing/Yandex等。Google非対応はsitemap巡回）
         # 本番反映後にキーファイルが公開されている前提で送信。失敗してもデプロイは成功扱い。

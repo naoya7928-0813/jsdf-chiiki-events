@@ -8,7 +8,6 @@
  * 使う側:
  *   - scripts/generate-events-html.mjs … canonical / sitemap / JSON-LD の URL
  *   - scripts/indexnow.mjs             … 通知するホスト
- *   - api/og.js                        … OGP 画像に描くサイト名と絶対URL
  *   - api/_security.js                 … 書き込みAPIの許可オリジン
  *   - api/admin/*.js                   … 公開データを取りにいく際のベースURL
  *   - vite.config.js                   … index.html の canonical / og:url / og:image

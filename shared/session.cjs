@@ -6,14 +6,65 @@
 const crypto = require('node:crypto');
 
 // ── パスワード（scrypt。Node 標準。ネイティブビルド不要） ────────
-// 保存形式: "scrypt$<N>$<saltHex>$<hashHex>"。旧データ（平文）は移行期間のみ許可。
+// 保存形式は2つ。旧データ（平文）は移行期間のみ許可。
+//   "scrypt$<N>$<saltHex>$<hashHex>"      … サーバーが scrypt を計算して照合する（旧形式）
+//   "scryptc$<N>$<saltHex>$<verifierHex>" … ブラウザが scrypt で鍵を作り、サーバーは SHA-256 で照合する（2026-12-19〜）
+//
+// scryptc を足した理由: Cloudflare の無料プランは1回の処理（CPU）が10ミリ秒までで、
+// サーバーで scrypt（N=16384・約40ミリ秒）を計算するとログインが打ち切られる。
+//   - ブラウザ: key = scrypt(パスワード, salt, N, r=8, p=1, 32バイト)。salt と N はログイン前の問い合わせで受け取る
+//   - 保存値:   verifier = SHA-256(key)。サーバーは SHA-256(送られた key) と比べるだけ（1ミリ秒未満）
+//   - 保存値が漏れても、ログインに使える key は SHA-256 を逆算できないので得られない。
+//     パスワードを当てるには従来どおり1回ごとに scrypt が要る（総当りの手間は変わらない）
+//   - 旧形式の hashHex は key そのものなので、パスワードを知らなくても scryptc へ変換できる（toClientKdfHash）
 const SCRYPT_N = 16384, SCRYPT_KEYLEN = 32;
+const SCRYPTC = 'scryptc$';
+const KDF_RE = /^scryptc?\$(\d+)\$([0-9a-f]+)\$([0-9a-f]+)$/i;
 
-/** 平文パスワードを scrypt でハッシュ化（移行・新規アカウント生成用）。 */
+const sha256Hex = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+
+/** 平文パスワードを scryptc 形式でハッシュ化（新規アカウント・パスワード変更用）。 */
 function hashPassword(plain) {
   const salt = crypto.randomBytes(16);
-  const hash = crypto.scryptSync(String(plain), salt, SCRYPT_KEYLEN, { N: SCRYPT_N });
-  return `scrypt$${SCRYPT_N}$${salt.toString('hex')}$${hash.toString('hex')}`;
+  const key = crypto.scryptSync(String(plain), salt, SCRYPT_KEYLEN, { N: SCRYPT_N });
+  return `${SCRYPTC}${SCRYPT_N}$${salt.toString('hex')}$${sha256Hex(key)}`;
+}
+
+/** 旧形式 scrypt$ を scryptc$ に変換する（パスワード不要）。それ以外の値はそのまま返す。 */
+function toClientKdfHash(stored) {
+  if (typeof stored !== 'string' || !stored.startsWith('scrypt$')) return stored;
+  const m = stored.match(KDF_RE);
+  if (!m || m[3].length % 2) return stored;
+  return `${SCRYPTC}${Number(m[1])}$${m[2].toLowerCase()}$${sha256Hex(Buffer.from(m[3], 'hex'))}`;
+}
+
+/** 保存値から鍵の作り方（N・salt・鍵の長さ）を取り出す。scrypt$ / scryptc$ 以外は null。 */
+function kdfParams(stored) {
+  if (typeof stored !== 'string') return null;
+  const m = stored.match(KDF_RE);
+  if (!m || !Number(m[1])) return null;
+  const dkLen = stored.startsWith(SCRYPTC) ? SCRYPT_KEYLEN : m[3].length / 2;
+  return { kdf: 'scrypt', N: Number(m[1]), r: 8, p: 1, dkLen, salt: m[2].toLowerCase() };
+}
+
+/**
+ * 存在しないユーザー（または鍵を使わない平文アカウント）に返すダミーの鍵の作り方。
+ * 同じユーザー名には毎回同じ値を返し、実在するアカウントと見分けられないようにする（ユーザー名の列挙対策）。
+ * @param {string} user
+ * @param {string} serverSecret 外から分からないサーバー側の値（アカウント設定そのもの等）
+ */
+function dummyKdfParams(user, serverSecret) {
+  const salt = crypto.createHmac('sha256', String(serverSecret || 'jsdf-admin'))
+    .update(`kdf:${String(user || '')}`).digest('hex').slice(0, 32);
+  return { kdf: 'scrypt', N: SCRYPT_N, r: 8, p: 1, dkLen: SCRYPT_KEYLEN, salt };
+}
+
+/** ブラウザが作った鍵（hex）を scryptc の保存値と照合する（軽い・タイミングセーフ）。 */
+function verifyProof(proofHex, stored) {
+  if (typeof stored !== 'string' || !stored.startsWith(SCRYPTC)) return false;
+  if (typeof proofHex !== 'string' || !/^[0-9a-f]{64}$/i.test(proofHex)) return false;
+  const verifier = (stored.split('$')[3] || '').toLowerCase();
+  return timingSafeEqualStr(sha256Hex(Buffer.from(proofHex, 'hex')), verifier);
 }
 
 /** タイミングセーフ比較（長さ不一致は false）。 */
@@ -24,20 +75,21 @@ function timingSafeEqualStr(a, b) {
 }
 
 /**
- * パスワード検証。stored が "scrypt$..." なら scrypt 検証。
+ * パスワード検証（サーバーで scrypt を計算する。Cloudflare の無料プランでは重いので、ログイン画面は verifyProof を使う）。
+ * stored が "scrypt$..." / "scryptc$..." なら scrypt 検証。
  * それ以外は平文比較（移行期間のみ。allowPlaintext=false で拒否可能）。
  */
 function verifyPassword(plain, stored, { allowPlaintext = true } = {}) {
   if (typeof stored !== 'string' || !stored) return false;
-  if (stored.startsWith('scrypt$')) {
-    const [, nStr, saltHex, hashHex] = stored.split('$');
-    const N = Number(nStr);
-    if (!N || !saltHex || !hashHex) return false;
+  const params = kdfParams(stored);
+  if (params) {
     let derived;
-    try { derived = crypto.scryptSync(String(plain), Buffer.from(saltHex, 'hex'), hashHex.length / 2, { N }); }
+    try { derived = crypto.scryptSync(String(plain), Buffer.from(params.salt, 'hex'), params.dkLen, { N: params.N }); }
     catch { return false; }
-    return timingSafeEqualStr(derived.toString('hex'), hashHex);
+    if (stored.startsWith(SCRYPTC)) return verifyProof(derived.toString('hex'), stored);
+    return timingSafeEqualStr(derived.toString('hex'), stored.split('$')[3].toLowerCase());
   }
+  if (stored.startsWith('scrypt$') || stored.startsWith(SCRYPTC)) return false; // 壊れたハッシュ
   // 旧方式（平文）
   if (!allowPlaintext) return false;
   return timingSafeEqualStr(plain, stored);
@@ -168,6 +220,7 @@ function lockDurationForLevel(level, { baseSec = 300, factor = 2, maxSec = 3600 
 
 module.exports = {
   hashPassword, verifyPassword, timingSafeEqualStr, newToken, newRequestId,
+  toClientKdfHash, kdfParams, dummyKdfParams, verifyProof, SCRYPT_N, SCRYPT_KEYLEN,
   COOKIE_NAME, serializeSessionCookie, clearSessionCookie, parseCookies, getSessionToken,
   STATE_CHANGING, csrfDecision, sessionStillValid, lockDurationForLevel,
 };

@@ -18,6 +18,7 @@ import { useIsDesktop } from '../hooks/useBreakpoint';
 import { useUnsavedInput } from '../utils/unsavedGuard';
 import { swipeDirection, neighborTab } from '../../shared/swipe.cjs';
 import { prefFromAdminPath, adminPathFor, adminPageRelation } from '../../shared/adminPref.cjs';
+import { isUsableKdf, deriveLoginProof } from '../utils/adminKdf';
 
 // 地本別の運営画面（/admin/<地本>）。URL で権限は広がらない（担当範囲はサーバーがアカウントから決める）
 const PAGE_PREF = typeof window !== 'undefined' ? prefFromAdminPath(window.location.pathname, PREFECTURE_INFO) : null;
@@ -248,7 +249,16 @@ export default function AdminScreen({ theme, onBack, mode = 'login', onLoggedIn,
     setAuthErr(''); setBusy(true);
     try {
       // パスワードはこのリクエストでのみ送信し、保存しない。成功でセッション Cookie が発行される。
-      const r = await adminFetch('/api/admin/login', { method: 'POST', body: JSON.stringify({ user: uInput.trim(), pass: pInput }) });
+      // 先に鍵の作り方（scrypt の salt 等）を受け取り、ブラウザで鍵を作って送る（サーバーは軽い照合だけ。
+      // Cloudflare の無料プランは1回の処理が10ミリ秒まで）。問い合わせに失敗したときはパスワードだけで試す。
+      const user = uInput.trim();
+      let proof = '';
+      try {
+        const k = await adminFetch('/api/admin/login', { method: 'POST', body: JSON.stringify({ step: 'kdf', user }) });
+        const params = k.ok ? await k.json() : null;
+        if (isUsableKdf(params)) proof = await deriveLoginProof(pInput, params);
+      } catch { /* 鍵を作れなければパスワードだけで試す */ }
+      const r = await adminFetch('/api/admin/login', { method: 'POST', body: JSON.stringify({ user, pass: pInput, ...(proof ? { proof } : {}) }) });
       if (r.ok) {
         const j = await r.json();
         const acc = j.account || { organization: j.pref, label: j.label };

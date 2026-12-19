@@ -1,0 +1,39 @@
+// Cloudflare Workers の設定（2026-12-19 に Vercel から移行。手順は docs/CLOUDFLARE_MIGRATION.md）
+// ⚠️ 無料プラン前提: Worker は1日10万回・1回10ミリ秒まで。静的ファイルは Worker を通さない（回数に数えない）。
+//    run_worker_first に足すほど Worker の回数が増えるので、本当に必要なパスだけにする。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jsdf-chiiki-events",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-01",
+  // process.env・Buffer・node:crypto などを使う（api/ は Node 形式で書かれている）
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /events.html 等の URL をそのまま使う（既定だと .html を外した URL へ転送してしまい、canonical・sitemap とずれる）
+    "html_handling": "none",
+    // 無いパスは 404.html を 404 で返す（SPA の画面URLは Worker が index.html を返す）
+    "not_found_handling": "404-page",
+    // Worker を通すパス。src/App.jsx の ROUTE_SCREENS を変えたらここと cloudflare/worker.js の SPA_PATHS も直す
+    // （shared/cloudflareWorker.test.cjs が突き合わせる）
+    "run_worker_first": [
+      "/",
+      "/api/*",
+      "/event/*",
+      "/_internal/*",
+      "/list",
+      "/favorites",
+      "/settings",
+      "/notifications",
+      "/admin/*"
+    ]
+  },
+  "vars": {
+    // api/_security.js の「本番か」の判定（本番は自サイト以外のオリジンからの書き込みを拒否）
+    "APP_ENV": "production",
+    // 運営アカウントの平文パスワードを拒否（ハッシュのみ。Vercel でも 2026-10-29 から false）
+    "LEGACY_PLAINTEXT_PASSWORDS": "false"
+  },
+  "observability": { "enabled": true }
+}

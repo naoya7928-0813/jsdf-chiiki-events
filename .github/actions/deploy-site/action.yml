@@ -1,0 +1,48 @@
+name: サイトを本番へデプロイ（Cloudflare / Vercel）
+description: >-
+  CLOUDFLARE_API_TOKEN があれば Cloudflare Workers へ、無ければ従来どおり Vercel へデプロイする（2026-12-19 に Cloudflare へ移行）。
+  Cloudflare では、GitHub の Secrets にある設定値（運営アカウント・通知・データベース等）を Worker の秘密の設定へ写す
+  （GitHub の Secrets を唯一の置き場にする。運営アカウントはブラウザで鍵を作る形式 scryptc に変換してから写す）。
+  手順書: docs/CLOUDFLARE_MIGRATION.md
+inputs:
+  cloudflare-api-token: { required: false, default: '' }
+  cloudflare-account-id: { required: false, default: '' }
+  vercel-token: { required: false, default: '' }
+  vercel-org-id: { required: false, default: '' }
+  vercel-project-id: { required: false, default: '' }
+  site-url: { required: false, default: '' }
+  admin-accounts-b64: { required: false, default: '' }
+  admin-secret: { required: false, default: '' }
+  notify-secret: { required: false, default: '' }
+  kv-rest-api-url: { required: false, default: '' }
+  kv-rest-api-token: { required: false, default: '' }
+  vapid-public-key: { required: false, default: '' }
+  vapid-private-key: { required: false, default: '' }
+  vapid-email: { required: false, default: '' }
+  view-hash-salt: { required: false, default: '' }
+outputs:
+  target:
+    description: デプロイ先（cloudflare / vercel）
+    value: ${{ steps.deploy.outputs.target }}
+runs:
+  using: composite
+  steps:
+    - id: deploy
+      shell: bash
+      run: bash "${{ github.action_path }}/deploy.sh"
+      env:
+        CF_TOKEN: ${{ inputs.cloudflare-api-token }}
+        CF_ACCOUNT: ${{ inputs.cloudflare-account-id }}
+        VTOKEN: ${{ inputs.vercel-token }}
+        VERCEL_ORG_ID: ${{ inputs.vercel-org-id }}
+        VERCEL_PROJECT_ID: ${{ inputs.vercel-project-id }}
+        SITE_URL: ${{ inputs.site-url }}
+        S_ADMIN_ACCOUNTS_B64: ${{ inputs.admin-accounts-b64 }}
+        S_ADMIN_SECRET: ${{ inputs.admin-secret }}
+        S_NOTIFY_SECRET: ${{ inputs.notify-secret }}
+        S_KV_REST_API_URL: ${{ inputs.kv-rest-api-url }}
+        S_KV_REST_API_TOKEN: ${{ inputs.kv-rest-api-token }}
+        S_VAPID_PUBLIC_KEY: ${{ inputs.vapid-public-key }}
+        S_VAPID_PRIVATE_KEY: ${{ inputs.vapid-private-key }}
+        S_VAPID_EMAIL: ${{ inputs.vapid-email }}
+        S_VIEW_HASH_SALT: ${{ inputs.view-hash-salt }}

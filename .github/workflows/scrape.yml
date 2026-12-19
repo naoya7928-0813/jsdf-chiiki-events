@@ -566,44 +566,42 @@ jobs:
           # デプロイ・通知は public/ 配下（公開データ）が変わった場合のみ発火させる
           echo "changed=${DEPLOY_NEEDED}" >> "$GITHUB_OUTPUT"
 
-      # ── Vercel に本番デプロイ ─────────────────────────────
-      - name: Vercel に本番デプロイ
+      # ── 本番デプロイ（Cloudflare／Vercel） ─────────────────────
+      # CLOUDFLARE_API_TOKEN があれば Cloudflare（ここでビルドして dist/ を配信）、無ければ Vercel（向こうでビルド）。
+      # 中身は .github/actions/deploy-site（一時的な通信断はリトライで吸収する）
+      - name: 本番デプロイの準備
         if: steps.commit.outputs.changed == 'true'
-        # トークンは別名 env で受け取り改行を除去してから --token に渡す
-        # （VERCEL_TOKEN シークレットに改行が混入しており CLI が拒否するため）
-        # デプロイは push 済みデータの再実行で冪等なため、一時的な通信断
-        # （2026-07-17 の「Error: fetch failed」等）はリトライで吸収する
+        run: echo "STAGE=deploy" >> "$GITHUB_ENV"
+
+      - name: 本番デプロイ
+        id: deploy
+        if: steps.commit.outputs.changed == 'true'
+        uses: ./.github/actions/deploy-site
+        with:
+          cloudflare-api-token:  ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          vercel-token:          ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id:         ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id:     ${{ secrets.VERCEL_PROJECT_ID }}
+          site-url:              ${{ secrets.SITE_URL }}
+          admin-accounts-b64:    ${{ secrets.ADMIN_ACCOUNTS_B64 }}
+          admin-secret:          ${{ secrets.ADMIN_SECRET }}
+          notify-secret:         ${{ secrets.NOTIFY_SECRET }}
+          kv-rest-api-url:       ${{ secrets.KV_REST_API_URL }}
+          kv-rest-api-token:     ${{ secrets.KV_REST_API_TOKEN }}
+          vapid-public-key:      ${{ secrets.VAPID_PUBLIC_KEY }}
+          vapid-private-key:     ${{ secrets.VAPID_PRIVATE_KEY }}
+          vapid-email:           ${{ secrets.VAPID_EMAIL }}
+          view-hash-salt:        ${{ secrets.VIEW_HASH_SALT }}
+
+      - name: デプロイ結果を記録
+        if: always() && steps.commit.outputs.changed == 'true'
         run: |
-          echo "STAGE=deploy" >> "$GITHUB_ENV"
-          CLEAN_TOKEN=$(printf '%s' "$VTOKEN" | tr -d '\r\n')
-          ARGS=""
-          if [ -n "$ADMIN_SECRET" ];   then ARGS="$ARGS -e ADMIN_SECRET=$ADMIN_SECRET"; fi
-          if [ -n "$ADMIN_ACCOUNTS_B64" ]; then ARGS="$ARGS -e ADMIN_ACCOUNTS_B64=$ADMIN_ACCOUNTS_B64"; fi
-          ATTEMPTS=3
-          OK=0
-          for i in $(seq 1 "$ATTEMPTS"); do
-            if npx vercel --prod --token "$CLEAN_TOKEN" $ARGS; then
-              OK=1
-              break
-            fi
-            if [ "$i" -lt "$ATTEMPTS" ]; then
-              WAIT=$((i * 60))
-              echo "::warning::Vercel デプロイに失敗（試行 ${i}/${ATTEMPTS}）。通信の一時障害の可能性。${WAIT}秒後に再試行します。"
-              sleep "$WAIT"
-            fi
-          done
-          if [ "$OK" != "1" ]; then
-            echo "::error::Vercel デプロイに失敗しました（${ATTEMPTS} 回試行）"
+          if [ "${{ steps.deploy.outcome }}" = "success" ]; then
+            echo "DEPLOY_RESULT=成功（${{ steps.deploy.outputs.target }}）" >> "$GITHUB_ENV"
+          else
             echo "DEPLOY_RESULT=失敗" >> "$GITHUB_ENV"
-            exit 1
           fi
-          echo "DEPLOY_RESULT=成功" >> "$GITHUB_ENV"
-        env:
-          VTOKEN:            ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID:     ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          ADMIN_SECRET:      ${{ secrets.ADMIN_SECRET }}
-          ADMIN_ACCOUNTS_B64: ${{ secrets.ADMIN_ACCOUNTS_B64 }}
 
       # ── ntfy.sh でプッシュ通知送信 ────────────────────────
       - name: CDN 伝播待機（公開サイトが新しいデータを返すまで）
@@ -788,30 +786,18 @@ jobs:
           fi
 
       # ── Web Push 送信（アプリを閉じていても届く購読者向け） ────────────
-      # 送信タイミングは commit → push → Vercel デプロイ → CDN 伝播待機 → ntfy
+      # 送信タイミングは commit → push → 本番デプロイ → CDN 伝播待機 → ntfy
       # スロット待機の「後」（このステップ位置）。以前はスクレイプ中に送信しており、
       # 通知タップ時にまだ旧データが CDN に載っている問題があった（Issue #16 解消）。
       # ペイロードは scraper が push-payload.json に書き出し済み（新着0なら count:0）。
       - name: Web Push を送信（デプロイ反映後）
         if: steps.commit.outputs.changed == 'true' && github.event.inputs.source_update_mode != 'true'
-        run: |
-          if [ ! -f scraper/push-payload.json ]; then
-            echo "[WebPush] ペイロードなし。スキップ"; exit 0
-          fi
-          CNT=$(node -p "try{require('./scraper/push-payload.json').count||0}catch{0}")
-          if [ "$CNT" -le 0 ]; then
-            echo "[WebPush] 新着0件。スキップ"; exit 0
-          fi
-          echo "[WebPush] 新着 ${CNT} 件を購読者へ送信します（デプロイ反映後）"
-          BODY=$(node -e "const p=require('./scraper/push-payload.json');process.stdout.write(JSON.stringify({title:p.title,body:p.body,url:p.url||'/',events:p.events||[],count:p.count||0,batchId:p.batchId||''}))")
-          curl -sS --retry 3 --retry-all-errors --retry-max-time 60 --connect-timeout 10 --max-time 30 \
-            -X POST \
-            -H "Content-Type: application/json" \
-            -H "x-notify-secret: ${{ secrets.NOTIFY_SECRET }}" \
-            -d "$BODY" \
-            "${{ secrets.SITE_URL }}/api/notify" \
-            && echo "[WebPush] 送信完了" \
-            || echo "::warning::Web Push の送信に失敗しました（データ更新自体は成功しています）"
+        # Cloudflare の無料プランは1回の処理が10ミリ秒までのため、購読者を小分けにして /api/notify を繰り返し呼ぶ
+        # （scripts/send-web-push.mjs。失敗してもジョブは落とさない）
+        env:
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: node scripts/send-web-push.mjs scraper/push-payload.json
 
       # ── 失敗段階を特定して管理者に通知 ──────────────────────
       # 一律の「スクレイピング失敗」ではなく、実際に停止した段階を表示する。

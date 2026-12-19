@@ -92,7 +92,7 @@ node scripts/admin-accounts.mjs add --user shibuya-mgr --org tokyo --office shib
 node scripts/admin-accounts.mjs list
 node scripts/admin-accounts.mjs check
 
-# 4. Vercel に入れる値（ADMIN_ACCOUNTS_B64）を出す → 下記 4 の手順で設定・再デプロイ
+# 4. GitHub の Secret に入れる値（ADMIN_ACCOUNTS_B64）を出す → 下記 4 の手順で設定・再デプロイ
 node scripts/admin-accounts.mjs encode
 
 # パスワードの再発行（旧ログインはすぐ無効）／停止／再開
@@ -103,7 +103,7 @@ node scripts/admin-accounts.mjs enable --user tokyo-admin
 
 - `*.local.json`・`*.local.csv` は **.gitignore 済み**（コミットされません）。それでも**共有フォルダ・チャット・メールに置かない**でください
 - 初期パスワードの一覧（`…-passwords.local.csv`）は、各地本へ**安全な方法で渡し終えたら削除**してください
-- 変更のたびに `encode` → Vercel の `ADMIN_ACCOUNTS_B64` を更新 → 再デプロイ、で反映されます（下記 4）
+- 変更のたびに `encode` → GitHub の Secret `ADMIN_ACCOUNTS_B64` を更新 → 再デプロイ、で反映されます（下記 4）
 - 推奨の構成: 各地本に地本管理者（`pco_admin`）を1人以上。事務所ごとに担当者を置く場合は `office_manager`／`office_editor` を足す（`--office` 必須）
 - 地本の初回ログイン後は、各地本の担当者が自分でパスワードを変える運用にする場合も、変更は管理者が `passwd` で行います（画面からのパスワード変更機能はありません）
 
@@ -111,7 +111,7 @@ node scripts/admin-accounts.mjs enable --user tokyo-admin
 
 ## 0. 用語と前提（かんたん説明）
 - **アカウント**: ログインに使う「ユーザー名」と「パスワード」、および「どこまで操作できるか（役割・担当範囲）」の組。
-- アカウントは **1つの設定値**（`ADMIN_ACCOUNTS_B64`）にまとめて、ホスティング（Vercel）の「環境変数」に登録します。
+- アカウントは **1つの設定値**（`ADMIN_ACCOUNTS_B64`）にまとめて、GitHub の Secrets に登録します（デプロイ時にホスティング＝Cloudflare へ送られます）。
 - パスワードは**そのままでは保存せず**、計算した「ハッシュ」という形で保存します（漏れても元のパスワードが分かりにくいため）。
 - 設定を変えたら**反映（再デプロイ）**が必要です。
 - 作業には、リポジトリを手元に用意し、`node`（Node.js）が使える環境が必要です。
@@ -204,10 +204,13 @@ node -e "console.log(Buffer.from(require('fs').readFileSync('accounts.json','utf
 
 ---
 
-## 4. ホスティング（Vercel）へ設定して反映
-1. Vercel のプロジェクト → **Settings → Environment Variables**。
-2. `ADMIN_ACCOUNTS_B64` を追加（または更新）し、手順3-2の値を貼り付け（Production 環境）。
-3. 保存後、**再デプロイ**して反映（GitHub の Actions「フロントエンド デプロイ」を実行、または対象を更新して push）。
+## 4. ホスティング（Cloudflare）へ設定して反映
+2026-12-19 から本番は Cloudflare です。アカウントは **GitHub の Secrets に入れるだけ**で、デプロイのたびに Cloudflare へ送られます。
+1. GitHub のリポジトリ → **Settings → Secrets and variables → Actions**。
+2. `ADMIN_ACCOUNTS_B64` を更新し、手順3-2の値を貼り付け。
+3. **再デプロイ**して反映（Actions「フロントエンド デプロイ」を Run workflow）。
+   - デプロイ時に、パスワードの保存形式を自動で `scryptc$`（ログインの重い計算をブラウザで行う形式）へ変換して送ります。
+     パスワード自体は変わりません（手で変換する場合は `node scripts/admin-accounts.mjs convert`）。
 4. 反映後、各地本の運営画面（上記 A の URL。共通の `/admin.html` でも可）でログインを確認。
 
 > 設定値（実際のユーザー名・パスワード・base64）は、画面共有・チャット・スクリーンショットに残さないようご注意ください。
@@ -218,7 +221,7 @@ node -e "console.log(Buffer.from(require('fs').readFileSync('accounts.json','utf
 1. 手順2で**新しいパスワードのハッシュ**を作る。
 2. `accounts.json` の該当アカウントの `pass` を新しいハッシュへ差し替える。
 3. **`sessionVersion` を 1 増やす**（例: `1` → `2`）。← これで、古い端末のログインがすぐ使えなくなります。
-4. 手順3-2・4 で base64 化 → Vercel 更新 → 再デプロイ。
+4. 手順3-2・4 で base64 化 → GitHub の Secret 更新 → 再デプロイ。
 
 ---
 

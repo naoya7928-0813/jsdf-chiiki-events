@@ -13,13 +13,18 @@
 //   node scripts/admin-accounts.mjs disable --user U      停止（enable で再開）
 //   node scripts/admin-accounts.mjs list                  一覧（パスワード・ハッシュは表示しない）
 //   node scripts/admin-accounts.mjs check                 形式の検査（重複・役割・事務所の指定漏れ・平文の混入）
-//   node scripts/admin-accounts.mjs encode                Vercel の ADMIN_ACCOUNTS_B64 に入れる値を出力
+//   node scripts/admin-accounts.mjs encode                サーバー（Cloudflare）の ADMIN_ACCOUNTS_B64 に入れる値を出力
+//   node scripts/admin-accounts.mjs convert               今の ADMIN_ACCOUNTS_B64（標準入力か同名の環境変数）を
+//                                                        ブラウザで鍵を作る形式（scryptc）に変換して出力（パスワード不要）
+//
+// 2026-12-19: Cloudflare の無料プランは1回の処理が10ミリ秒までで、サーバーで scrypt を計算するとログインが
+// 打ち切られる。encode・convert は旧形式（scrypt$）を scryptc$ に変換して出力する（shared/session.cjs）。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { hashPassword } = require('../shared/session.cjs');
+const { hashPassword, toClientKdfHash } = require('../shared/session.cjs');
 const { ALL_ROLES } = require('../shared/authz.cjs');
 
 // 地本キーと名称（src/data/regionMap.js の PREFECTURE_INFO と同じ。テストで一致を検査）
@@ -47,6 +52,11 @@ export function generatePassword(len = 20) {
   return out.join('');
 }
 
+/** 旧形式（scrypt$）のパスワードハッシュを scryptc$ に変える（パスワード不要・同じパスワードでログインできる） */
+export function toClientKdfAccounts(list) {
+  return list.map(a => ({ ...a, pass: toClientKdfHash(a.pass) }));
+}
+
 /** アカウント一覧の検査。問題があれば説明の配列を返す（空なら問題なし） */
 export function checkAccounts(list) {
   const errs = [];
@@ -58,7 +68,7 @@ export function checkAccounts(list) {
     if (!USER_RE.test(String(a.user || ''))) errs.push(`${at}: ユーザー名は英小文字・数字・._- の3〜40文字`);
     if (seen.has(a.user)) errs.push(`${at}: ユーザー名が重複`);
     seen.add(a.user);
-    if (!String(a.pass || '').startsWith('scrypt$')) errs.push(`${at}: pass が scrypt ハッシュではない（平文を書かない）`);
+    if (!/^scryptc?\$/.test(String(a.pass || ''))) errs.push(`${at}: pass が scrypt ハッシュではない（平文を書かない）`);
     const org = a.organization ?? a.pref;
     if (org !== '*' && !PREFS[org]) errs.push(`${at}: organization が不明（${org}）`);
     if (a.role && !ALL_ROLES.includes(a.role)) errs.push(`${at}: role が不明（${a.role}）`);
@@ -156,11 +166,24 @@ function main() {
     case 'encode': {
       const list = load(); const errs = checkAccounts(list);
       if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
-      console.log(toBase64(list));
+      console.log(toBase64(toClientKdfAccounts(list)));
+      break;
+    }
+    case 'convert': {
+      const input = String(process.env.ADMIN_ACCOUNTS_B64 || fs.readFileSync(0, 'utf8')).trim();
+      let list;
+      try { list = JSON.parse(Buffer.from(input, 'base64').toString('utf8')); }
+      catch { console.error('ADMIN_ACCOUNTS_B64 の値を読めません（base64 の JSON 配列を渡してください）'); process.exit(1); }
+      const errs = checkAccounts(list);
+      if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+      const converted = toClientKdfAccounts(list);
+      const n = converted.filter((a, i) => a.pass !== list[i].pass).length;
+      console.error(`${list.length} 件中 ${n} 件を変換しました（パスワード・権限は変わりません）`);
+      console.log(toBase64(converted));
       break;
     }
     default:
-      console.log('使い方: node scripts/admin-accounts.mjs <init|add|passwd|disable|enable|list|check|encode> [--file F] …（詳細はファイル冒頭・docs/ADMIN_ACCOUNT_SETUP.md）');
+      console.log('使い方: node scripts/admin-accounts.mjs <init|add|passwd|disable|enable|list|check|encode|convert> [--file F] …（詳細はファイル冒頭・docs/ADMIN_ACCOUNT_SETUP.md）');
   }
 }
 

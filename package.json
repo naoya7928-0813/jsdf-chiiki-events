@@ -1,11 +1,11 @@
 {
   "name": "jsdf-chiiki-events",
-  "version": "1.52.56",
+  "version": "1.52.57",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-icons.mjs && node scripts/generate-manifests.mjs && node scripts/generate-events-html.mjs && vite build",
+    "build": "node scripts/generate-icons.mjs && node scripts/generate-manifests.mjs && node scripts/generate-events-html.mjs && vite build && node scripts/prepare-cloudflare.mjs",
     "preview": "vite preview",
     "generate-icons": "node scripts/generate-icons.mjs",
     "generate-manifests": "node scripts/generate-manifests.mjs",
@@ -15,10 +15,8 @@
     "@fontsource-variable/noto-sans-jp": "^5.2.10",
     "@fontsource-variable/noto-serif-jp": "^5.2.9",
     "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@noble/hashes": "^2.5.1",
     "@upstash/redis": "^1.38.0",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/og": "^0.11.1",
-    "@vercel/speed-insights": "^2.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "web-push": "^3.6.7",
@@ -31,7 +29,8 @@
     "@vitejs/plugin-react": "^4.3.4",
     "sharp": "^0.35.5",
     "vite": "^6.3.2",
-    "vite-plugin-pwa": "^0.21.1"
+    "vite-plugin-pwa": "^0.21.1",
+    "wrangler": "^4.176.0"
   },
   "overrides": {
     "sharp": "^0.35.5",

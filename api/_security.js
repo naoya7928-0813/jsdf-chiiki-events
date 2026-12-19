@@ -20,7 +20,8 @@ const redis = new Redis({
 // localhost は開発時だけ許可する。本番で許可し続けると、利用者の端末で動く
 // ローカルのページを起点にした書き込みが Origin 検証を素通りしてしまう
 // （SameSite=Strict Cookie と Sec-Fetch-Site でも止まるが、层を減らさない）。
-const IS_PRODUCTION = process.env.VERCEL_ENV === 'production';
+// Vercel は VERCEL_ENV、Cloudflare は wrangler.jsonc の vars.APP_ENV で本番を示す（2026-12-19）
+const IS_PRODUCTION = process.env.VERCEL_ENV === 'production' || process.env.APP_ENV === 'production';
 // 許可オリジンの組み立ては shared/siteUrl.cjs に集約している（ドメイン移行時に
 // ここを含め各所を書き換えて回らなくて済むように）。SITE_URL / SITE_ORIGINS で足せる。
 const ALLOWED_ORIGINS = new Set(allowedOrigins(process.env, !IS_PRODUCTION));
@@ -207,16 +208,37 @@ const allowAdminSecret = () => process.env.LEGACY_ADMIN_SECRET === 'true';
 
 let plaintextWarned = false;
 
-/** user/pass を検証してアカウントを返す（平文/scrypt両対応・無効アカウントは拒否）。 */
-export function verifyCredentials(user, pass) {
-  if (!user || !pass) return null;
+/**
+ * ログイン前の問い合わせに返す「鍵の作り方」（scrypt の N・salt）。
+ * 鍵をブラウザで作るアカウント（scryptc$）は実際の値、それ以外・存在しないユーザーは
+ * ユーザー名ごとに決まったダミーを返す（実在するかどうかを応答から見分けられないようにする）。
+ */
+export function loginKdfParams(user) {
+  const name = String(user || '');
+  const acc = name ? loadAccounts().find(a => a.user === name) : null;
+  const real = acc && typeof acc.pass === 'string' && acc.pass.startsWith('scryptc$') ? sessionUtil.kdfParams(acc.pass) : null;
+  return real || sessionUtil.dummyKdfParams(name, process.env.ADMIN_ACCOUNTS_B64 || process.env.ADMIN_SECRET || '');
+}
+
+/**
+ * user/pass を検証してアカウントを返す（平文/scrypt/scryptc 対応・無効アカウントは拒否）。
+ * proof（ブラウザが scrypt で作った鍵）があり、アカウントが scryptc$ ならそれで照合する（サーバーの計算は軽い）。
+ * scryptc$ のアカウントは proof があればパスワードでのサーバー計算をしない（Cloudflare 無料プランの処理時間対策）。
+ */
+export function verifyCredentials(user, pass, proof) {
+  if (!user || (!pass && !proof)) return null;
   for (const a of loadAccounts()) {
-    if (a.user === String(user) && a.enabled !== false &&
-        sessionUtil.verifyPassword(String(pass), a.pass, { allowPlaintext: allowPlaintext() })) {
+    if (a.user !== String(user) || a.enabled === false) continue;
+    const clientKdf = typeof a.pass === 'string' && a.pass.startsWith('scryptc$');
+    if (clientKdf && proof) {
+      if (sessionUtil.verifyProof(String(proof), a.pass)) return a;
+      continue;
+    }
+    if (pass && sessionUtil.verifyPassword(String(pass), a.pass, { allowPlaintext: allowPlaintext() })) {
       // 平文のまま保存されたパスワードで認証が通った場合は警告する。
       // 設定を読める人（デプロイ設定の閲覧者・漏洩時）にパスワードそのものが渡るため、
       // scrypt ハッシュへ移行して LEGACY_PLAINTEXT_PASSWORDS=false にすべき状態。
-      if (!plaintextWarned && typeof a.pass === 'string' && !a.pass.startsWith('scrypt$')) {
+      if (!plaintextWarned && typeof a.pass === 'string' && !/^scryptc?\$/.test(a.pass)) {
         plaintextWarned = true;
         console.warn('[security] 平文パスワードのアカウントで認証されました。'
           + ' scrypt ハッシュへ移行し LEGACY_PLAINTEXT_PASSWORDS=false を設定してください。');

@@ -5,8 +5,6 @@ import '@fontsource-variable/noto-sans-jp';
 import '@fontsource-variable/noto-serif-jp';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import { inject as injectAnalytics } from '@vercel/analytics';
-import { injectSpeedInsights } from '@vercel/speed-insights';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import { installHScrollFade } from './utils/hscrollFade';
@@ -17,10 +15,9 @@ import { reloadOnServiceWorkerUpdate } from './utils/swUpdate';
 // ─── グローバルスタイル（公開/運営で共通） ──────────────────────
 injectGlobalStyles();
 
-// ─── 計測（Vercel Analytics / Speed Insights。ダッシュボードで有効化が必要） ──
-// 実ユーザーの Core Web Vitals とアクセス動向を取得（Cookie不使用・プライバシー配慮型）
-injectAnalytics();
-injectSpeedInsights();
+// ─── 計測 ──────────────────────────────────────────────
+// アクセス解析は使っていない（2026-12-19 の Cloudflare 移行で Vercel Analytics / Speed Insights を廃止。
+// 使い始めるときはプライバシーポリシーの改定と LEGAL_VERSION の更新が必要）
 
 // vite-plugin-pwa が registerType:'autoUpdate' で SW を自動登録するため手動登録は不要
 
