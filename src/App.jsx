@@ -17,6 +17,7 @@ import { themeColorFor, manifestPathFor, appleTouchIconFor, splashColorFor } fro
 import { decideDomainNotice, isLegacyHost, NOTICE_KEY, NOTICE_VERSION } from '../shared/domainNotice.cjs';
 import { jstTodayStr } from './utils/date';
 import { usePushSubscribed } from './hooks/usePushSubscribed';
+import { refreshPushKeyIfRotated } from './hooks/usePushNotification';
 import { useFavoriteWatch } from './hooks/useFavoriteWatch';
 import { setBadgeCount } from './utils/appBadge';
 import SideNav from './components/SideNav';
@@ -567,6 +568,12 @@ export default function App({ operator = false }) {
   // アプリを閉じている間は Service Worker が push のたびに +1 しており、
   // ここで実際の未読件数に入れ直す（既読にすれば消える）。
   const pushSubscribed = usePushSubscribed();
+  // 通知の鍵が作り直されていたら、通知をオンにしている端末を新しい鍵で登録し直す（起動時に1回。運営者は対象外）
+  useEffect(() => {
+    if (operator || pushSubscribed !== true) return;
+    refreshPushKeyIfRotated();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [operator, pushSubscribed === true]);
   // 「お気に入りの変更・中止を通知」がオンなら、お気に入りのイベントIDを通知の宛先と結び付ける
   useFavoriteWatch(favorites);
   useEffect(() => {

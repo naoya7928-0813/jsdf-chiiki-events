@@ -8,7 +8,7 @@
 // - IPごとのレートリミット（購読の大量登録・総当たり解除の抑止）
 import { Redis } from '@upstash/redis';
 import { checkOrigin, isValidPushEndpoint, rateLimit } from './_security.js';
-import { clearWatchList } from './_push.js';
+import { clearWatchList, replaceWatchList, watchingKey, vapidKeyId } from './_push.js';
 import { normalizePushFilter } from '../shared/pushFilter.cjs';
 
 const redis = new Redis({
@@ -52,7 +52,12 @@ export default async function handler(req, res) {
         p256dh: String(subscription.keys?.p256dh || '').slice(0, 256),
         auth:   String(subscription.keys?.auth   || '').slice(0, 64),
       },
+      // どの VAPID 鍵で作った購読か（公開鍵の識別子）。鍵を作り直したとき、古い鍵の購読を見分けて消すため
+      vk: vapidKeyId(),
     };
+    // 同じ端末の以前の購読（鍵の作り直し・購読の更新で endpoint が変わった）。新しい購読を保存したら消す
+    const oldEp = typeof req.body?.oldEndpoint === 'string' && isValidPushEndpoint(req.body.oldEndpoint)
+      && req.body.oldEndpoint !== subscription.endpoint ? req.body.oldEndpoint : null;
     // 新着通知の地域・種目の絞り込み（既知の値だけ。空＝すべて。shared/pushFilter.cjs）
     //   filter を送ってきた → その値で上書き（空なら絞り込みなし）
     //   送ってこない（Service Worker の購読更新など） → 同じ／以前の endpoint に保存済みの絞り込みを引き継ぐ
@@ -60,14 +65,12 @@ export default async function handler(req, res) {
     if (req.body && Object.prototype.hasOwnProperty.call(req.body, 'filter')) {
       filter = normalizePushFilter(req.body.filter);
     } else {
-      const oldEp = typeof req.body?.oldEndpoint === 'string' && isValidPushEndpoint(req.body.oldEndpoint) ? req.body.oldEndpoint : null;
       try {
         for (const ep of [subscription.endpoint, oldEp].filter(Boolean)) {
           const raw = await redis.hget(KEY, ep);
           const prev = typeof raw === 'string' ? JSON.parse(raw) : raw;
           if (prev && prev.filter) { filter = normalizePushFilter(prev.filter); break; }
         }
-        if (oldEp && oldEp !== subscription.endpoint) await redis.hdel(KEY, oldEp);
       } catch { /* 引き継げなければ絞り込みなし（全件届く＝取りこぼさない側） */ }
     }
     if (filter) clean.filter = filter;
@@ -76,6 +79,15 @@ export default async function handler(req, res) {
     }
     try {
       await redis.hset(KEY, { [clean.endpoint]: JSON.stringify(clean) });
+      if (oldEp) {
+        await redis.hdel(KEY, oldEp).catch(() => {});
+        // お気に入りの見守りは新しい endpoint へ移す（Service Worker の購読更新は localStorage を読めず、登録し直せない）
+        try {
+          const ids = ((await redis.smembers(watchingKey(oldEp))) || []).map(String);
+          if (ids.length) await replaceWatchList(clean.endpoint, ids);
+        } catch { /* 移せなければ、次に画面を開いたときに登録し直される */ }
+        await clearWatchList(oldEp).catch(() => {});
+      }
       return res.status(200).json({ ok: true });
     } catch (err) {
       console.error('[subscribe] POST error', err);

@@ -12,6 +12,7 @@
  *   unsubscribe() – 購読解除
  */
 import { useState, useEffect, useCallback } from 'react';
+import { urlBase64ToUint8Array, sameServerKey } from '../utils/pushKey';
 
 // ── ブラウザ判定ユーティリティ ────────────────────────────────
 function detectEnv() {
@@ -66,11 +67,47 @@ function savePushFilter(f) {
   try { localStorage.setItem(FILTER_KEY, JSON.stringify(f)); } catch { /* 保存できない環境 */ }
 }
 
-function urlBase64ToUint8Array(base64String) {
-  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-  const base64   = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-  const rawData  = atob(base64);
-  return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
+/**
+ * 通知の公開鍵（VAPID）が作り直されていたら、今の購読を新しい鍵で作り直す（アプリ起動時に1回）。
+ * 2026-12-19 の Cloudflare 移行で鍵を作り直した。古い鍵の購読には届かないため、
+ * 通知をオンにしていた人がアプリを開いたときに、操作なしで登録し直す（許可は済んでいるのでダイアログは出ない）。
+ * 通知をオンにしていない人・判断できない環境では何もしない（サーバーへも問い合わせない）。
+ * @returns {Promise<'unsupported'|'off'|'offline'|'unknown'|'current'|'refreshed'|'failed'>}
+ */
+export async function refreshPushKeyIfRotated() {
+  try {
+    if (!detectEnv().supported) return 'unsupported';
+    if (Notification.permission !== 'granted') return 'off';
+    if (navigator.onLine === false) return 'offline';
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub) return 'off';
+    const usedKey = sub.options && sub.options.applicationServerKey;
+    if (!usedKey) return 'unknown';
+    const keyRes = await fetch('/api/subscribe');
+    if (!keyRes.ok) return 'failed';
+    const { publicKey } = await keyRes.json();
+    if (sameServerKey(usedKey, publicKey) !== false) return 'current';
+
+    const oldEndpoint = sub.endpoint;
+    await sub.unsubscribe().catch(() => {});
+    let next;
+    try {
+      next = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey) });
+    } catch {
+      emitPushChange(false);   // 作り直せなかった（古い購読は届かないので、オフとして扱う）
+      return 'failed';
+    }
+    const saveRes = await fetch('/api/subscribe', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ subscription: next.toJSON(), filter: loadPushFilter(), oldEndpoint }),
+    });
+    emitPushChange(true);   // 見守り（お気に入りの変更通知）も新しい宛先で登録し直される
+    return saveRes.ok ? 'refreshed' : 'failed';
+  } catch {
+    return 'failed';
+  }
 }
 
 export function usePushNotification() {

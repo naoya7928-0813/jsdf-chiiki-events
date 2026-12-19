@@ -683,6 +683,10 @@ OCRキャッシュ（ocr-cache.json）は誤ったタイトルを保持し続け
   ⚠️ 小分けに足す方式は描画済みカードも毎回描き直して却って遅い（実測）。スプラッシュ・近くの施設・大きさくらべ・カレンダーは遅延読込
 - 表示速度のラボ計測: `node scripts/measure-web-vitals.mjs <URL> / /list`（低速4G相当・CPU4倍遅延。改善前後の比較用。Speed Insights・Vercel Analytics は 2026-12-19 の Cloudflare 移行で廃止）
 - **プッシュ通知**: Web Push（`/api/subscribe` に購読を保存 → `/api/notify` で配信）。
+  - ⚠️ **VAPID 鍵は 2026-12-19 に作り直した**（Cloudflare 移行時。旧鍵は Vercel の Sensitive 設定で読めず控えも無かった）。
+    購読には鍵の識別子 `vk`（公開鍵の SHA-256 先頭16文字）を保存し、送信時に今の鍵でない購読は送らずに消す（`madeWithCurrentKey`）。
+    通知をオンにしている端末はアプリを開いたときに鍵を確かめ、違えば新しい鍵で登録し直す（`refreshPushKeyIfRotated`。許可ダイアログは出ない）。
+    **鍵を変えるとオンにしていた人の通知が届かなくなる**ので、むやみに変えないこと。連絡先は `VAPID_SUBJECT`→`VAPID_EMAIL`→サイトURL（`vapidSubject`）
   旧 ntfy.sh トピック方式（`NTFY_TOPIC` / NtfyGuideModal）はアプリ側では廃止済みで、
   ntfy は scrape.yml からの管理者・地域別通知にのみ残っている（`src/config.js` 冒頭の注記を参照）
   - 送信は commit → デプロイ → **公開サイトの events.json が今回の updatedAt を返すことを確認**（`scripts/wait-for-live-data.mjs`。

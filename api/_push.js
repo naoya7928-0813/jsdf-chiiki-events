@@ -10,6 +10,7 @@
 import webpush from 'web-push';
 import { createHash } from 'node:crypto';
 import { redis, isValidPushEndpoint } from './_security.js';
+import { siteUrl, DEFAULT_SITE_URL } from '../shared/siteUrl.cjs';
 
 export const SUBS_KEY = 'push:subscriptions';
 export const WATCH_TTL_SEC = 180 * 86400;
@@ -34,11 +35,40 @@ export function usableSubscription(raw) {
   return sub;
 }
 
+/**
+ * VAPID の連絡先（subject）。プッシュサービスが送り主に連絡するためのもので、mailto: か https: の URL。
+ * VAPID_SUBJECT → VAPID_EMAIL（mailto: を付ける）→ サイトの URL の順。
+ * 2026-12-19 の鍵の作り直しで、個人のメールアドレスを使わずに済むようサイトの URL を既定にした。
+ */
+export function vapidSubject(env = process.env) {
+  const subject = String(env.VAPID_SUBJECT || '').trim();
+  if (/^(mailto:|https:\/\/)/.test(subject)) return subject;
+  const email = String(env.VAPID_EMAIL || '').trim();
+  if (email) return /^(mailto:|https:\/\/)/.test(email) ? email : `mailto:${email}`;
+  const site = siteUrl(env);
+  return /^https:\/\//.test(site) ? site : DEFAULT_SITE_URL;   // http（ローカル検証）は受け付けられない
+}
+
+/**
+ * 公開鍵の識別子（公開鍵の SHA-256 の先頭16文字）。購読を保存するときに `vk` として残し、
+ * 送るときに今の鍵と違う（＝作り直す前の鍵で作った）購読は、送っても届かないので消す。
+ * `vk` の無い購読は 2026-12-19 の鍵の作り直しより前のもの（旧鍵）。
+ */
+export function vapidKeyId(publicKey = process.env.VAPID_PUBLIC_KEY) {
+  const k = String(publicKey || '').trim().replace(/=+$/, '');
+  return k ? createHash('sha256').update(k).digest('hex').slice(0, 16) : '';
+}
+
+/** 購読が今の公開鍵で作られたものか */
+export function madeWithCurrentKey(sub, keyId = vapidKeyId()) {
+  return !!keyId && !!sub && sub.vk === keyId;
+}
+
 /** VAPID が設定されていれば webpush を構成して true */
-export function configureVapid() {
-  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_EMAIL } = process.env;
-  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !VAPID_EMAIL) return false;
-  webpush.setVapidDetails(`mailto:${VAPID_EMAIL}`, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+export function configureVapid(env = process.env) {
+  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = env;
+  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return false;
+  webpush.setVapidDetails(vapidSubject(env), VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
   return true;
 }
 
@@ -89,12 +119,14 @@ export async function sendToWatchers(eventId, payload) {
   const subs = await redis.hmget(SUBS_KEY, ...endpoints);
   const list = Array.isArray(subs) ? subs : endpoints.map(e => (subs ? subs[e] : null));
   const body = JSON.stringify({ icon: '/icons/icon-192.png', ...payload });
+  const keyId = vapidKeyId();
   let sent = 0, failed = 0;
   const stale = [];
   await Promise.allSettled(endpoints.map(async (ep, i) => {
     const raw = list[i];
     const sub = raw ? usableSubscription(raw) : null;
     if (!sub) { stale.push(ep); return; }   // 購読が既に無い（解除済み）か、送信に使えない不正な値
+    if (!madeWithCurrentKey(sub, keyId)) { stale.push(ep); return; }   // 作り直す前の鍵の購読（送っても届かない）
     try {
       await webpush.sendNotification(sub, body, { TTL: 86400 });
       sent++;

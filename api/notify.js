@@ -12,7 +12,7 @@ import webpush from 'web-push';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { Redis } from '@upstash/redis';
 import { rateLimit } from './_security.js';
-import { usableSubscription, clearWatchList } from './_push.js';
+import { usableSubscription, clearWatchList, configureVapid, vapidKeyId, madeWithCurrentKey } from './_push.js';
 import { sanitizeNewEvents, buildPushPayload } from '../shared/pushFilter.cjs';
 import { PREFECTURE_TO_REGION } from '../src/data/regionMap.js';
 
@@ -55,11 +55,10 @@ export default async function handler(req, res) {
   const after = typeof req.body?.after === 'string' ? req.body.after.slice(0, 2048) : '';
 
   // ── VAPID 設定 ────────────────────────────────────────────
-  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_EMAIL } = process.env;
-  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !VAPID_EMAIL) {
+  if (!configureVapid()) {
     return res.status(500).json({ error: 'VAPID env vars not configured' });
   }
-  webpush.setVapidDetails(`mailto:${VAPID_EMAIL}`, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+  const keyId = vapidKeyId();
 
   // ── 全購読者取得 ──────────────────────────────────────────
   let allSubs;
@@ -104,11 +103,15 @@ export default async function handler(req, res) {
   const start = after ? fields.findIndex(f => f > after) : 0;
   const slice = start < 0 ? [] : (limit ? fields.slice(start, start + limit) : fields.slice(start));
   const next = limit && start >= 0 && start + limit < fields.length ? slice[slice.length - 1] : null;
+  let oldKey = 0;
   for (const field of slice) {
     const raw = allSubs[field];
     const sub = usableSubscription(raw);
-    if (sub) subs.push(sub);
-    else invalidFields.push(field);
+    if (!sub) invalidFields.push(field);
+    // 作り直す前の VAPID 鍵で作った購読は、送っても届かない（プッシュサービスが拒否する）ので消す。
+    // 利用者がアプリを開けば、新しい鍵で自動的に登録し直される（src/hooks/usePushNotification.js）
+    else if (!madeWithCurrentKey(sub, keyId)) { invalidFields.push(field); oldKey++; }
+    else subs.push(sub);
   }
 
   // ── 並列送信（410 Gone → 自動削除） ──────────────────────
@@ -144,7 +147,7 @@ export default async function handler(req, res) {
   }
 
   return res.status(200).json({
-    sent, failed, skipped, removed: staleEndpoints.length, invalid: invalidFields.length,
+    sent, failed, skipped, removed: staleEndpoints.length, invalid: invalidFields.length - oldKey, oldKey,
     total: fields.length, next,
   });
 }

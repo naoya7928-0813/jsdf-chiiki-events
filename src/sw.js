@@ -5,6 +5,7 @@ import { ExpirationPlugin } from 'workbox-expiration';
 // ホーム画面アイコンの未読バッジ。アプリを閉じている間はここでしか更新できない
 // （件数は IndexedDB でアプリ側と共有する）。
 import { incrementBadgeCount, clearBadgeCount } from './utils/appBadge.js';
+import { urlBase64ToUint8Array } from './utils/pushKey.js';
 
 // ── 即時更新（古いバンドルが残り続けて新機能が出ない問題を防ぐ） ──
 // skipWaiting + clients.claim で新しい SW を待たせず即有効化する。
@@ -162,14 +163,25 @@ self.addEventListener('notificationclick', event => {
 });
 
 // ── プッシュ購読取消し通知 ─────────────────────────────────────
+// ブラウザが作り直した購読（newSubscription）があればそれを、無ければ今の公開鍵で作り直して登録する。
+// 以前は公開鍵（applicationServerKey）を渡さずに subscribe しており、Chrome 等では必ず失敗していた。
 self.addEventListener('pushsubscriptionchange', event => {
-  event.waitUntil(
-    self.registration.pushManager.subscribe({ userVisibleOnly: true })
-      .then(sub => fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // 以前の endpoint を添えて、地域・種目の絞り込みをサーバー側で引き継ぐ（SW は localStorage を読めない）
-        body: JSON.stringify({ subscription: sub, oldEndpoint: event.oldSubscription && event.oldSubscription.endpoint }),
-      }))
-  );
+  event.waitUntil((async () => {
+    let sub = event.newSubscription;
+    if (!sub) {
+      const r = await fetch('/api/subscribe');
+      if (!r.ok) return;
+      const { publicKey } = await r.json();
+      sub = await self.registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey),
+      });
+    }
+    await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // 以前の endpoint を添えて、地域・種目の絞り込みと見守りをサーバー側で引き継ぐ（SW は localStorage を読めない）
+      body: JSON.stringify({ subscription: sub.toJSON(), oldEndpoint: event.oldSubscription && event.oldSubscription.endpoint }),
+    });
+  })().catch(() => {}));
 });

@@ -25,6 +25,8 @@ const vapid = webpush.generateVAPIDKeys();
 process.env.VAPID_PUBLIC_KEY = vapid.publicKey;
 process.env.VAPID_PRIVATE_KEY = vapid.privateKey;
 process.env.VAPID_EMAIL = 'test@example.invalid';
+// 今の鍵で作った購読（api/_push.js の vapidKeyId と同じ計算）
+const currentVk = () => require('node:crypto').createHash('sha256').update(vapid.publicKey.replace(/=+$/, '')).digest('hex').slice(0, 16);
 
 // 公開中の events.json（自動収集イベント）
 const SCRAPED = {
@@ -145,7 +147,7 @@ test('通知: 見守り登録した端末にだけ送る。根拠なしは拒否
   const endpoint = 'https://fcm.googleapis.com/fcm/send/test-endpoint-1';
   // 購読が無い宛先は見守り登録できない
   assert.equal((await call('../api/watch.js', 'POST', null, { endpoint, eventIds: [SCRAPED_ID] })).statusCode, 404);
-  fake.store.set('push:subscriptions', new Map([[endpoint, JSON.stringify({ endpoint, keys: { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM', auth: 'tBHItJI5svbpez7KI4CCXg' } })]]));
+  fake.store.set('push:subscriptions', new Map([[endpoint, JSON.stringify({ endpoint, vk: currentVk(), keys: { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM', auth: 'tBHItJI5svbpez7KI4CCXg' } })]]));
   const w = await call('../api/watch.js', 'POST', null, { endpoint, eventIds: [SCRAPED_ID, 'bad id!'] });
   assert.equal(w.statusCode, 400, '不正なIDは拒否');
   assert.equal((await call('../api/watch.js', 'POST', null, { endpoint, eventIds: [SCRAPED_ID] })).statusCode, 200);
@@ -198,7 +200,7 @@ test('延期（postponed）は公開APIを通る', async () => {
 
 test('通知の送信に失敗しても変更は保存され、重複防止の印を外して再送できる', async () => {
   const endpoint = 'https://fcm.googleapis.com/fcm/send/test-endpoint-2';
-  fake.store.set('push:subscriptions', new Map([[endpoint, JSON.stringify({ endpoint, keys: { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM', auth: 'tBHItJI5svbpez7KI4CCXg' } })]]));
+  fake.store.set('push:subscriptions', new Map([[endpoint, JSON.stringify({ endpoint, vk: currentVk(), keys: { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM', auth: 'tBHItJI5svbpez7KI4CCXg' } })]]));
   assert.equal((await call('../api/watch.js', 'POST', null, { endpoint, eventIds: [SCRAPED_ID] })).statusCode, 200);
   // 購読情報の読み出し（HMGET）だけを失敗させる
   const realFetch = globalThis.fetch;
