@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "limit": 30,
   "summary": {
-    "checked": 203,
-    "flagged": 9,
-    "attempted": 6,
+    "checked": 186,
+    "flagged": 5,
+    "attempted": 2,
     "corrected": 1,
-    "unverified": 4,
+    "unverified": 1,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,42 +16,42 @@
   },
   "corrections": [
     {
-      "id": "eh-office-20270109-e5hr3",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "id": "to-office-20270124-x88gv",
+      "pref": "tokyo",
+      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
       "reasons": [
         "タイトルが短すぎる"
       ],
       "changes": [
         {
           "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
+          "from": "説明会",
+          "to": "休日説明会"
         },
         {
-          "field": "endDate",
-          "from": null,
-          "to": "2027-01-11"
+          "field": "place",
+          "from": "自衛隊東京地方協力本部 府中分分駐所",
+          "to": "自衛隊東京地方協力本部 府中分駐所"
         },
         {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
+          "field": "address",
+          "from": "航空自衛隊府中基地内",
+          "to": "東京都（航空自衛隊府中基地内）"
+        },
+        {
+          "field": "time",
+          "from": "10:00～16:00",
+          "to": "10:00～12:00"
         },
         {
           "field": "tag",
           "from": null,
-          "to": "学生向け"
-        },
-        {
-          "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
+          "to": "要予約"
         },
         {
           "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
+          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
+          "to": "保護者の方だけの参加も可能です"
         }
       ]
     }

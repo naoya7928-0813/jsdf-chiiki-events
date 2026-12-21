@@ -1,6 +1,210 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "events": [
+    {
+      "id": "to-office-20261221-wmicy",
+      "pref": "tokyo",
+      "office": "",
+      "date": "2026-12-21",
+      "endDate": "",
+      "weekday": "月",
+      "title": "一般幹部候補生説明会",
+      "place": "高円寺募集案内所",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/kouenji/img/slider/kanbukouhosei.png",
+      "notes": "掲載元: 募集案内所・地域事務所\nお申し込み時にご希望の日時をお知らせください",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-16",
+      "weatherLocation": {
+        "latitude": 35.69,
+        "longitude": 139.692,
+        "label": "東京都",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-09T15:17:21.070+09:00"
+      },
+      "archivedAt": "2026-12-22"
+    },
+    {
+      "id": "to-office-20261221-ipnos",
+      "pref": "tokyo",
+      "office": "",
+      "date": "2026-12-21",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛隊職業説明会",
+      "place": "町田募集案内所",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/tokyo/machida/img/setumeikokuti_4.png",
+      "notes": "掲載元: 町田募集案内所\n事前予約制",
+      "ageRequirement": null,
+      "deadline": "12月25日（金）",
+      "deadlineDate": "2025-12-25",
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-14",
+      "weatherLocation": {
+        "latitude": 35.547,
+        "longitude": 139.439,
+        "label": "東京都町田市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-09T15:17:19.639+09:00"
+      },
+      "archivedAt": "2026-12-22"
+    },
+    {
+      "id": "ky-set-20261221-4irup",
+      "pref": "kyoto",
+      "office": "",
+      "date": "2026-12-21",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛官 就職・進学説明会",
+      "place": "事務所での説明会",
+      "address": "",
+      "time": "09:00～17:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kyoto/boshuka/jieikan/setsumeikai.html",
+      "notes": "担当: 京都募集案内所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-12-01",
+      "weatherLocation": {
+        "latitude": 35.021,
+        "longitude": 135.756,
+        "label": "京都府",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-11-04T10:54:31.796+09:00"
+      },
+      "archivedAt": "2026-12-22"
+    },
+    {
+      "id": "ky-set-20261221-nqr53",
+      "pref": "kyoto",
+      "office": "",
+      "date": "2026-12-21",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛官 就職・進学説明会",
+      "place": "河原町募集案内所",
+      "address": "",
+      "time": "10:00～16:00",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kyoto/boshuka/jieikan/setsumeikai.html",
+      "notes": "担当: 河原町募集案内所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-12-21",
+      "weatherLocation": {
+        "latitude": 35.021,
+        "longitude": 135.756,
+        "label": "京都府河原町",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-07-03T14:54:07.525+09:00"
+      },
+      "archivedAt": "2026-12-22"
+    },
+    {
+      "id": "ky-set-20261221-kuy2p",
+      "pref": "kyoto",
+      "office": "",
+      "date": "2026-12-21",
+      "endDate": "",
+      "weekday": "月",
+      "title": "自衛官 就職・進学説明会",
+      "place": "福知山地域事務所",
+      "address": "",
+      "time": "",
+      "category": "説明会",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kyoto/boshuka/jieikan/setsumeikai.html",
+      "notes": "担当: 福知山地域事務所",
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "",
+      "firstSeen": "2026-11-25",
+      "weatherLocation": {
+        "latitude": 35.297,
+        "longitude": 135.126,
+        "label": "京都府福知山市",
+        "accuracy": "venue",
+        "source": "gsi",
+        "geocodedAt": "2026-08-06T14:27:13.709+09:00"
+      },
+      "archivedAt": "2026-12-22"
+    },
+    {
+      "id": "ky-off-20261221-szfmn",
+      "pref": "kyoto",
+      "office": "",
+      "date": "2026-12-21",
+      "endDate": "",
+      "weekday": "月",
+      "title": "第7回 2等陸・海・空士",
+      "place": "",
+      "address": "",
+      "time": "",
+      "category": "広報活動",
+      "tag": "",
+      "url": "https://www.mod.go.jp/pco/kyoto/boshuka/jieikan/img/jikousei-r8-12-21.pdf",
+      "notes": null,
+      "ageRequirement": null,
+      "deadline": null,
+      "deadlineDate": null,
+      "status": "",
+      "statusReason": "",
+      "statusSource": "",
+      "statusUpdatedAt": "",
+      "source_type": "office_ocr",
+      "firstSeen": "2026-12-21",
+      "weatherLocation": {
+        "latitude": 35.021,
+        "longitude": 135.756,
+        "label": "京都府",
+        "accuracy": "prefecture",
+        "source": "gsi",
+        "geocodedAt": "2026-06-28T22:18:31.003+09:00"
+      },
+      "archivedAt": "2026-12-22"
+    },
     {
       "id": "to-office-20261220-rolxz",
       "pref": "tokyo",
@@ -33,7 +237,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-12T17:43:31.110+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261220-5n592",
@@ -67,7 +271,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-02T08:50:37.016+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "s-20261220-jrp2r",
@@ -101,7 +305,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-22T15:17:20.819+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261220-7bliv",
@@ -135,7 +339,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-10T07:35:13.933+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261220-9i8o8",
@@ -169,7 +373,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-10T07:35:14.660+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-off-20261220-391aa",
@@ -203,7 +407,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-10T07:35:15.825+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-off-20261220-6fai0",
@@ -237,7 +441,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-10T07:35:16.205+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ik-20261220-wkcp0",
@@ -271,7 +475,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-22T14:31:52.687+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ai-20261220-6720j",
@@ -305,7 +509,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-04T08:54:42.848+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ai-20261220-ybn9t",
@@ -339,7 +543,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T00:44:31.101+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-20261220-1",
@@ -373,7 +577,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hy-20261220-r2z9a",
@@ -407,7 +611,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:55:00.375+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hy-20261220-yzuup",
@@ -441,7 +645,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:54:38.633+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "em-20261220-54cx3",
@@ -475,7 +679,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-15T12:29:44.908+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ok-office-20261220-q4cpx",
@@ -498,7 +702,7 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-12-21",
+      "statusUpdatedAt": "2026-12-22",
       "source_type": "office_html",
       "firstSeen": "2026-12-03",
       "weatherLocation": {
@@ -509,7 +713,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-04T10:54:32.134+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hi-20261220-pni3h",
@@ -543,7 +747,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ym-20261220-b4ltx",
@@ -577,7 +781,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-08T16:56:17.374+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ng-20261220-4tlac",
@@ -611,7 +815,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-26T18:54:18.693+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ks-20261220-50vlp",
@@ -645,7 +849,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-10T19:05:57.341+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261219-gn5dz",
@@ -668,7 +872,7 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "ocr",
-      "statusUpdatedAt": "2026-12-21",
+      "statusUpdatedAt": "2026-12-22",
       "source_type": "office_ocr",
       "firstSeen": "2026-10-23",
       "weatherLocation": {
@@ -679,7 +883,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-23T08:54:01.513+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "sa-office-20261219-ndplq",
@@ -713,7 +917,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-28T16:14:17.922+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ib-20261219-zictf",
@@ -747,7 +951,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-06T17:22:50.078+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ib-office-20261219-37b4m",
@@ -781,7 +985,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-01T19:35:55.768+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261219-ago9h",
@@ -815,7 +1019,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-10T07:35:15.052+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261219-jfmzp",
@@ -849,7 +1053,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-12T20:45:29.431+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ai-20261219-1tezd",
@@ -883,7 +1087,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-04T08:54:42.848+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ai-20261219-sufi9",
@@ -917,7 +1121,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-18T08:05:18.470+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ai-20261219-60cu3",
@@ -951,7 +1155,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-14T00:44:31.101+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-20261219-1",
@@ -985,7 +1189,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hy-20261219-dowgr",
@@ -1019,7 +1223,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-05T08:54:38.633+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ok-20261219-j9kig",
@@ -1053,7 +1257,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-28T10:00:16.538+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hi-20261219-9yxyb",
@@ -1076,7 +1280,7 @@
       "status": "cancelled",
       "statusReason": "中止告知",
       "statusSource": "html",
-      "statusUpdatedAt": "2026-12-21",
+      "statusUpdatedAt": "2026-12-22",
       "source_type": "",
       "firstSeen": "2026-11-25",
       "weatherLocation": {
@@ -1087,7 +1291,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-16T01:10:25.819+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ym-20261219-7ehlc",
@@ -1121,7 +1325,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-20T11:58:11.106+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ym-20261219-h0o9h",
@@ -1155,7 +1359,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-07T18:53:30.254+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261218-mxlfs",
@@ -1178,7 +1382,7 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "ocr",
-      "statusUpdatedAt": "2026-12-21",
+      "statusUpdatedAt": "2026-12-22",
       "source_type": "office_ocr",
       "firstSeen": "2026-12-08",
       "weatherLocation": {
@@ -1189,7 +1393,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-20T22:00:42.715+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-20261218-1",
@@ -1223,7 +1427,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-office-20261218-yyecr",
@@ -1257,7 +1461,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-office-20261218-y91fd",
@@ -1291,7 +1495,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "os-office-20261218-qr3tw",
@@ -1325,7 +1529,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-03T18:08:44.294+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hi-office-20261218-4ci8q",
@@ -1359,7 +1563,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.248+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "fu-off-20261217-5cn47",
@@ -1393,7 +1597,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-07T16:28:39.224+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "gu-off-20261217-6chnl",
@@ -1427,7 +1631,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-26T13:03:28.075+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "sh-office-20261217-vwg9b",
@@ -1461,7 +1665,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-07T10:07:36.345+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "os-office-20261217-jprmw",
@@ -1495,7 +1699,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-13T23:50:36.024+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ko-20261217-os7s6",
@@ -1529,7 +1733,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-05T17:25:15.778+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-20261216-v4v2n",
@@ -1563,7 +1767,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:09.635+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "k-20261216-3vi8g",
@@ -1597,7 +1801,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-24T19:45:01.754+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ai-20261216-rs355",
@@ -1631,7 +1835,7 @@
         "source": "gsi",
         "geocodedAt": "2026-10-04T08:54:42.848+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-office-20261216-1vbry",
@@ -1665,7 +1869,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-20261216-2",
@@ -1699,7 +1903,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "mi-office-20261216-t4o4r",
@@ -1733,7 +1937,7 @@
         "source": "gsi",
         "geocodedAt": "2026-07-13T07:58:32.830+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "hi-20261216-tl8cj",
@@ -1767,7 +1971,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-05T02:29:14.897+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ka-office-20261215-nfu33",
@@ -1801,7 +2005,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-08T21:26:47.232+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "verified-kanagawa-kawasaki-hw-20261215",
@@ -1827,7 +2031,7 @@
       "statusUpdatedAt": "",
       "source_type": "verified_source",
       "firstSeen": "2026-12-08",
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "to-office-20261215-nzatu",
@@ -1850,7 +2054,7 @@
       "status": "closed",
       "statusReason": "締切日経過",
       "statusSource": "ocr",
-      "statusUpdatedAt": "2026-12-21",
+      "statusUpdatedAt": "2026-12-22",
       "source_type": "office_ocr",
       "firstSeen": "2026-11-24",
       "weatherLocation": {
@@ -1861,7 +2065,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-04T00:38:36.793+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ok-office-20261215-e5aa1",
@@ -1895,7 +2099,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.000+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ka-office-20261214-1kbl8",
@@ -1929,7 +2133,7 @@
         "source": "gsi",
         "geocodedAt": "2026-12-08T21:26:46.873+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "verified-kanagawa-yokosuka-hw-20261214",
@@ -1955,7 +2159,7 @@
       "statusUpdatedAt": "",
       "source_type": "verified_source",
       "firstSeen": "2026-12-08",
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ky-set-20261214-35m07",
@@ -1981,7 +2185,7 @@
       "statusUpdatedAt": "",
       "source_type": "",
       "firstSeen": "2026-12-01",
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "ok-office-20261214-atjbt",
@@ -2015,7 +2219,7 @@
         "source": "gsi",
         "geocodedAt": "2026-06-28T22:18:36.000+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "oi-office-20261214-9rx7t",
@@ -2049,7 +2253,7 @@
         "source": "gsi",
         "geocodedAt": "2026-11-19T01:59:14.879+09:00"
       },
-      "archivedAt": "2026-12-21"
+      "archivedAt": "2026-12-22"
     },
     {
       "id": "iw-office-20261213-88gok",
