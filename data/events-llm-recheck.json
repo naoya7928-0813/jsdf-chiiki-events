@@ -1,55 +1,20 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "limit": 30,
   "summary": {
-    "checked": 229,
-    "flagged": 11,
-    "attempted": 7,
-    "corrected": 4,
-    "unverified": 3,
+    "checked": 193,
+    "flagged": 5,
+    "attempted": 2,
+    "corrected": 1,
+    "unverified": 1,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
-    "skippedNotEligible": 4,
+    "skippedNotEligible": 3,
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
   "corrections": [
-    {
-      "id": "to-office-20270124-x88gv",
-      "pref": "tokyo",
-      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
-      "reasons": [
-        "タイトルが短すぎる"
-      ],
-      "changes": [
-        {
-          "field": "title",
-          "from": "説明会",
-          "to": "休日説明会"
-        },
-        {
-          "field": "place",
-          "from": "自衛隊東京地方協力本部 府中分分駐所",
-          "to": "自衛隊東京地方協力本部 府中分駐所"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "要予約"
-        },
-        {
-          "field": "deadline",
-          "from": "1月22日（金）",
-          "to": null
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
-          "to": "保護者の方だけの参加も可能です"
-        }
-      ]
-    },
     {
       "id": "eh-office-20270109-e5hr3",
       "pref": "ehime",
@@ -89,62 +54,12 @@
           "to": "試験日は1月9日～11日のうち1日を指定されます"
         }
       ]
-    },
-    {
-      "id": "eh-off-20270109-tmghl",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "notes",
-          "from": "日時、場所については、変更する場合があります。",
-          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270123-516jb",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "tag",
-          "from": "学生向け",
-          "to": null
-        },
-        {
-          "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
-        }
-      ]
     }
   ],
   "skipped": [
     {
       "id": "to-office-20270123-87pdg",
       "pref": "tokyo",
-      "reason": "not_eligible"
-    },
-    {
-      "id": "mi-20261220-1",
-      "pref": "mie",
       "reason": "not_eligible"
     },
     {
