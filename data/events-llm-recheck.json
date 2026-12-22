@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-22",
   "limit": 30,
   "summary": {
-    "checked": 201,
+    "checked": 196,
     "flagged": 9,
     "attempted": 6,
-    "corrected": 3,
-    "unverified": 3,
+    "corrected": 2,
+    "unverified": 4,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,87 +16,77 @@
   },
   "corrections": [
     {
-      "id": "eh-office-20270109-e5hr3",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "id": "to-office-20270124-x88gv",
+      "pref": "tokyo",
+      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
       "reasons": [
         "タイトルが短すぎる"
       ],
       "changes": [
         {
           "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
+          "from": "説明会",
+          "to": "休日説明会"
         },
         {
-          "field": "endDate",
+          "field": "address",
           "from": null,
-          "to": "2027-01-11"
+          "to": "東京都府中市（航空自衛隊府中基地内）"
         },
         {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
+          "field": "time",
+          "from": null,
+          "to": "10:00～12:00"
         },
         {
           "field": "tag",
           "from": null,
-          "to": "学生向け"
+          "to": "要予約"
         },
         {
           "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270109-tmghl",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "notes",
-          "from": "日時、場所については、変更する場合があります。",
-          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270123-516jb",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "tag",
-          "from": "学生向け",
+          "from": "1月22日（金）",
           "to": null
         },
         {
           "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
+          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
+          "to": "保護者の方だけの参加も可能です"
+        }
+      ]
+    },
+    {
+      "id": "gu-off-20270124-l60jf",
+      "pref": "gunma",
+      "source": "https://www.mod.go.jp/pco/gunma/sozai_setumei/20270124-1.pdf",
+      "reasons": [
+        "イベント語が無く非イベントの兆候がある"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "防衛省・自衛隊群馬地方協力本部",
+          "to": "一般幹部候補生・幹部候補曹説明会"
+        },
+        {
+          "field": "place",
+          "from": null,
+          "to": "前橋プラザ元気21"
+        },
+        {
+          "field": "address",
+          "from": null,
+          "to": "前橋プラザ元気21（5階学習室）"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "説明会"
+        },
+        {
+          "field": "ageRequirement",
+          "from": null,
+          "to": "自衛隊に興味のある方、受験を検討されている方、保護者、教諭等"
         }
       ]
     }
