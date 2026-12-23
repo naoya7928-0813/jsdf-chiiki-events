@@ -2,7 +2,7 @@
   "updatedAt": "2026-12-23",
   "limit": 30,
   "summary": {
-    "checked": 197,
+    "checked": 192,
     "flagged": 8,
     "attempted": 5,
     "corrected": 2,
@@ -16,47 +16,77 @@
   },
   "corrections": [
     {
-      "id": "eh-off-20270109-tmghl",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
+      "id": "to-office-20270124-x88gv",
+      "pref": "tokyo",
+      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
       "reasons": [
-        "日付がタイトルになっている"
+        "タイトルが短すぎる"
       ],
       "changes": [
         {
+          "field": "title",
+          "from": "説明会",
+          "to": "休日説明会"
+        },
+        {
           "field": "address",
           "from": null,
-          "to": "松山市南梅本町乙115番地"
+          "to": "航空自衛隊府中基地内"
+        },
+        {
+          "field": "time",
+          "from": null,
+          "to": "10:00～16:00"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "要予約"
         },
         {
           "field": "notes",
-          "from": "日時、場所については、変更する場合があります。",
-          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
+          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
+          "to": "保護者の方だけの参加も可能です"
         }
       ]
     },
     {
-      "id": "eh-off-20270123-516jb",
+      "id": "eh-office-20270109-e5hr3",
       "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
+      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
       "reasons": [
-        "日付がタイトルになっている"
+        "タイトルが短すぎる"
       ],
       "changes": [
         {
-          "field": "address",
+          "field": "title",
+          "from": "ちらし",
+          "to": "陸上自衛隊高等工科学校生徒募集"
+        },
+        {
+          "field": "endDate",
           "from": null,
-          "to": "松山市南梅本町乙115番地"
+          "to": "2027-01-11"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "採用イベント"
         },
         {
           "field": "tag",
-          "from": "学生向け",
-          "to": null
+          "from": null,
+          "to": "学生向け"
+        },
+        {
+          "field": "deadline",
+          "from": null,
+          "to": "11月27日（金）"
         },
         {
           "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": "試験日は1月9日～11日のうち1日を指定されます"
         }
       ]
     }
