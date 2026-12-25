@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-25",
-  "count": 5,
+  "count": 9,
   "events": [
     {
       "id": "as-off-20270128-tr87l",
@@ -27,40 +27,88 @@
       "reason": "日付がタイトルになっている"
     },
     {
-      "id": "eh-off-20270301-6s6yc",
-      "pref": "ehime",
-      "date": "2027-03-01",
+      "id": "fu-off-20261225-wnrrv",
+      "pref": "fukushima",
+      "date": "2026-12-25",
       "endDate": "",
-      "title": "平和を、仕事に甘る。",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/ehime/recruit/img/r8annai.png",
+      "title": "自衛隊福島地方協力本部",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/d_result/081225-3.pdf",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-25",
       "reason": "イベント語が無く非イベントの兆候がある"
     },
     {
-      "id": "ka-off-20270128-d6sn5",
-      "pref": "kagawa",
-      "date": "2027-01-28",
+      "id": "fu-off-20261225-wnrrv",
+      "pref": "fukushima",
+      "date": "2026-12-25",
       "endDate": "",
-      "title": "令和8年度自衛官等募集案内はこちら",
+      "title": "自衛隊福島地方協力本部",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/d_result/081225-2.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-25",
+      "reason": "イベント語が無く非イベントの兆候がある"
+    },
+    {
+      "id": "fu-off-20261225-wnrrv",
+      "pref": "fukushima",
+      "date": "2026-12-25",
+      "endDate": "",
+      "title": "自衛隊福島地方協力本部",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/d_result/081225-3.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-25",
+      "reason": "イベント語が無く非イベントの兆候がある"
+    },
+    {
+      "id": "fu-off-20261225-wnrrv",
+      "pref": "fukushima",
+      "date": "2026-12-25",
+      "endDate": "",
+      "title": "自衛隊福島地方協力本部",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/d_result/081225-2.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-25",
+      "reason": "イベント語が無く非イベントの兆候がある"
+    },
+    {
+      "id": "fu-off-20261225-wnrrv",
+      "pref": "fukushima",
+      "date": "2026-12-25",
+      "endDate": "",
+      "title": "自衛隊福島地方協力本部",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/d_result/081225-3.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-25",
+      "reason": "イベント語が無く非イベントの兆候がある"
+    },
+    {
+      "id": "fu-off-20261225-wnrrv",
+      "pref": "fukushima",
+      "date": "2026-12-25",
+      "endDate": "",
+      "title": "自衛隊福島地方協力本部",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/fukushima/d_result/081225-2.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2026-12-25",
+      "reason": "イベント語が無く非イベントの兆候がある"
+    },
+    {
+      "id": "ai-office-20270411-44e7n",
+      "pref": "aichi",
+      "date": "2027-04-11",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用案内 ＋",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
+      "url": "https://www.mod.go.jp/pco/aichi/event/r8saiyouannai.jpg",
       "source_type": "office_ocr",
       "quarantinedAt": "2026-12-25",
       "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "ka-off-20270128-vovto",
-      "pref": "kagoshima",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "平和を、仕事にする。",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagoshima/img/jieikan/recruit/2026recruitment-map.jpg",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-25",
-      "reason": "イベント語が無く非イベントの兆候がある"
     }
   ]
 }
