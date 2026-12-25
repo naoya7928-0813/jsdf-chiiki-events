@@ -2,15 +2,15 @@
   "updatedAt": "2026-12-25",
   "limit": 30,
   "summary": {
-    "checked": 201,
-    "flagged": 11,
+    "checked": 200,
+    "flagged": 12,
     "attempted": 8,
-    "corrected": 4,
-    "unverified": 4,
+    "corrected": 3,
+    "unverified": 5,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
-    "skippedNotEligible": 3,
+    "skippedNotEligible": 4,
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
@@ -61,47 +61,7 @@
         {
           "field": "notes",
           "from": "掲載元: 募集案内所・地域事務所",
-          "to": "保護者の参加も可能"
-        }
-      ]
-    },
-    {
-      "id": "eh-office-20270109-e5hr3",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
-      "reasons": [
-        "タイトルが短すぎる"
-      ],
-      "changes": [
-        {
-          "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
-        },
-        {
-          "field": "endDate",
-          "from": null,
-          "to": "2027-01-11"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "学生向け"
-        },
-        {
-          "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
+          "to": null
         }
       ]
     },
@@ -154,6 +114,11 @@
   "skipped": [
     {
       "id": "to-office-20270123-87pdg",
+      "pref": "tokyo",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "to-office-20270124-lzirw",
       "pref": "tokyo",
       "reason": "not_eligible"
     },
