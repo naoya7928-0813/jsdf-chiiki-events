@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-27",
   "limit": 30,
   "summary": {
-    "checked": 187,
-    "flagged": 7,
-    "attempted": 4,
-    "corrected": 3,
-    "unverified": 1,
+    "checked": 192,
+    "flagged": 11,
+    "attempted": 8,
+    "corrected": 5,
+    "unverified": 3,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,37 +16,92 @@
   },
   "corrections": [
     {
-      "id": "to-office-20270124-x88gv",
-      "pref": "tokyo",
-      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
+      "id": "ib-office-20270124-eio8i",
+      "pref": "ibaraki",
+      "source": "https://www.mod.go.jp/pco/ibaraki/jimusho/img/mito/20270124satellite.jpg",
       "reasons": [
-        "タイトルが短すぎる"
+        "イベント語が無く非イベントの兆候がある"
       ],
       "changes": [
         {
           "field": "title",
-          "from": "説明会",
-          "to": "休日説明会"
+          "from": "なろうと思う。",
+          "to": "自衛官採用説明会"
+        },
+        {
+          "field": "place",
+          "from": null,
+          "to": "水戸サテライトオフィス"
         },
         {
           "field": "address",
           "from": null,
-          "to": "東京都府中市（航空自衛隊府中基地内）"
+          "to": "水戸駅ビル エクセル本館4階"
         },
         {
           "field": "time",
           "from": null,
-          "to": "10:00～12:00"
+          "to": "10:30"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "説明会"
         },
         {
           "field": "tag",
           "from": null,
-          "to": "要予約"
+          "to": "入場無料"
         },
         {
           "field": "notes",
-          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
-          "to": "保護者の方だけの参加も可能です"
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": null
+        }
+      ]
+    },
+    {
+      "id": "ib-office-20270124-eio8i",
+      "pref": "ibaraki",
+      "source": "https://www.mod.go.jp/pco/ibaraki/jimusho/img/mito/20270124satellite.jpg",
+      "reasons": [
+        "イベント語が無く非イベントの兆候がある"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "なろうと思う。",
+          "to": "自衛官採用説明会"
+        },
+        {
+          "field": "place",
+          "from": "水戸募集案内所",
+          "to": "水戸サテライトオフィス"
+        },
+        {
+          "field": "address",
+          "from": null,
+          "to": "水戸駅ビル エクセル本館4階"
+        },
+        {
+          "field": "time",
+          "from": null,
+          "to": "10:30"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "説明会"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "入場無料"
+        },
+        {
+          "field": "notes",
+          "from": "掲載元: 水戸募集案内所",
+          "to": null
         }
       ]
     },
@@ -101,42 +156,47 @@
       ]
     },
     {
-      "id": "eh-office-20270109-e5hr3",
+      "id": "eh-off-20270109-tmghl",
       "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
       "reasons": [
-        "タイトルが短すぎる"
+        "日付がタイトルになっている"
       ],
       "changes": [
         {
-          "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
-        },
-        {
-          "field": "endDate",
+          "field": "address",
           "from": null,
-          "to": "2027-01-11"
-        },
-        {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "学生向け"
-        },
-        {
-          "field": "deadline",
-          "from": null,
-          "to": "11月27日（金）"
+          "to": "松山市南梅本町乙115番地"
         },
         {
           "field": "notes",
-          "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
+          "from": "日時、場所については、変更する場合があります。",
+          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
+        }
+      ]
+    },
+    {
+      "id": "eh-off-20270123-516jb",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
+      "reasons": [
+        "日付がタイトルになっている"
+      ],
+      "changes": [
+        {
+          "field": "address",
+          "from": null,
+          "to": "松山市南梅本町乙115番地"
+        },
+        {
+          "field": "tag",
+          "from": "学生向け",
+          "to": null
+        },
+        {
+          "field": "notes",
+          "from": "昼食は各自用意。受験票・筆記具持参。",
+          "to": "試験会場は志願者数により変更になる場合があります。"
         }
       ]
     }
