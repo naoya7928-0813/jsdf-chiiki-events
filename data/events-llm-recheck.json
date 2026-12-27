@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "limit": 30,
   "summary": {
-    "checked": 189,
-    "flagged": 10,
-    "attempted": 7,
-    "corrected": 3,
+    "checked": 184,
+    "flagged": 7,
+    "attempted": 4,
+    "corrected": 1,
     "unverified": 3,
     "noSource": 0,
     "overBudget": 0,
@@ -16,27 +16,32 @@
   },
   "corrections": [
     {
-      "id": "eh-office-20270109-e5hr3",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "id": "to-office-20270206-n52la",
+      "pref": "tochigi",
+      "source": "https://www.mod.go.jp/pco/tochigi/doc/recruit/oyama_goudousetsumeikai_0206.pdf",
       "reasons": [
-        "タイトルが短すぎる"
+        "タイトルが長すぎる（説明文・別イベントの混入）"
       ],
       "changes": [
         {
           "field": "title",
-          "from": "ちらし",
-          "to": "陸上自衛隊高等工科学校生徒募集"
+          "from": "警察・消防・自衛隊 合同説明会 小山市立生涯学習センター えるるOYAMA（小山市中央町3-7-1ロブレ6階） 応募リン",
+          "to": "警察・消防・自衛隊 合同説明会"
         },
         {
-          "field": "endDate",
+          "field": "place",
           "from": null,
-          "to": "2027-01-11"
+          "to": "小山市立生涯学習センターえるるＯＹＡＭＡ"
         },
         {
-          "field": "category",
-          "from": "広報活動",
-          "to": "採用イベント"
+          "field": "address",
+          "from": null,
+          "to": "小山市中央町3-7-1ロブレ6階"
+        },
+        {
+          "field": "time",
+          "from": null,
+          "to": "10:00～12:30"
         },
         {
           "field": "tag",
@@ -44,59 +49,19 @@
           "to": "学生向け"
         },
         {
+          "field": "ageRequirement",
+          "from": null,
+          "to": "高校1年生以上"
+        },
+        {
           "field": "deadline",
           "from": null,
-          "to": "11月27日（金）"
+          "to": "2月5日（金）"
         },
         {
           "field": "notes",
           "from": "掲載元: 募集案内所・地域事務所",
-          "to": "試験日は1月9日～11日のうち1日を指定されます"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270109-tmghl",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "notes",
-          "from": "日時、場所については、変更する場合があります。",
-          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
-        }
-      ]
-    },
-    {
-      "id": "eh-off-20270123-516jb",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
-      "reasons": [
-        "日付がタイトルになっている"
-      ],
-      "changes": [
-        {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
-        },
-        {
-          "field": "tag",
-          "from": "学生向け",
           "to": null
-        },
-        {
-          "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
         }
       ]
     }
