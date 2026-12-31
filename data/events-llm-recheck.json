@@ -1,55 +1,20 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "limit": 30,
   "summary": {
-    "checked": 175,
-    "flagged": 11,
+    "checked": 474,
+    "flagged": 47,
     "attempted": 8,
-    "corrected": 4,
-    "unverified": 4,
+    "corrected": 3,
+    "unverified": 5,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
-    "skippedNotEligible": 3,
+    "skippedNotEligible": 39,
     "skippedProviderUnavailable": 0,
     "skippedCutoff": 0
   },
   "corrections": [
-    {
-      "id": "to-office-20270124-x88gv",
-      "pref": "tokyo",
-      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
-      "reasons": [
-        "タイトルが短すぎる"
-      ],
-      "changes": [
-        {
-          "field": "title",
-          "from": "説明会",
-          "to": "休日説明会"
-        },
-        {
-          "field": "address",
-          "from": null,
-          "to": "府中市（航空自衛隊府中基地内）"
-        },
-        {
-          "field": "time",
-          "from": null,
-          "to": "10:00～12:00"
-        },
-        {
-          "field": "tag",
-          "from": null,
-          "to": "要予約"
-        },
-        {
-          "field": "notes",
-          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
-          "to": "保護者の方だけの参加も可能です"
-        }
-      ]
-    },
     {
       "id": "to-office-20270206-n52la",
       "pref": "tochigi",
@@ -79,9 +44,14 @@
           "to": "10:00～12:30"
         },
         {
+          "field": "tag",
+          "from": null,
+          "to": "個別"
+        },
+        {
           "field": "ageRequirement",
           "from": null,
-          "to": "高校1年生以上（保護者の参加も可能）"
+          "to": "高校1年生以上"
         },
         {
           "field": "deadline",
@@ -96,52 +66,92 @@
       ]
     },
     {
-      "id": "eh-off-20270109-tmghl",
+      "id": "eh-office-20270109-e5hr3",
       "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/02_soukousei3niji.pdf",
+      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
       "reasons": [
-        "日付がタイトルになっている"
+        "タイトルが短すぎる"
       ],
       "changes": [
         {
-          "field": "address",
+          "field": "title",
+          "from": "ちらし",
+          "to": "陸上自衛隊高等工科学校生徒募集"
+        },
+        {
+          "field": "endDate",
           "from": null,
-          "to": "松山市南梅本町乙115番地"
+          "to": "2027-01-11"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "採用イベント"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "学生向け"
+        },
+        {
+          "field": "deadline",
+          "from": null,
+          "to": "11月27日（金）"
         },
         {
           "field": "notes",
-          "from": "日時、場所については、変更する場合があります。",
-          "to": "受検票・1次試験合格通知書・筆記具等を持参。"
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": "試験日は1月9日～11日のうち1日を指定されます"
         }
       ]
     },
     {
-      "id": "eh-off-20270123-516jb",
-      "pref": "ehime",
-      "source": "https://www.mod.go.jp/pco/ehime/recruit/img/jukenannai/09_seito.pdf",
+      "id": "ya-office-20271102-mbv55",
+      "pref": "yamaguchi",
+      "source": "https://www.mod.go.jp/pco/yamaguchi/event_20261219syu.pdf",
       "reasons": [
-        "日付がタイトルになっている"
+        "タイトルが長すぎる（説明文・別イベントの混入）"
       ],
       "changes": [
         {
-          "field": "address",
-          "from": null,
-          "to": "松山市南梅本町乙115番地"
+          "field": "title",
+          "from": "車両展示（tトラック、tトラック） ・ガチャガチャ（山口地本オリジナルデザインの缶バッチなど） ・自衛官制服の体験試着",
+          "to": "第42回 周南冬のツリーまつり Tree Festival The Christmas"
         },
         {
-          "field": "tag",
-          "from": "学生向け",
-          "to": null
+          "field": "date",
+          "from": "2027-11-02",
+          "to": "2026-12-19"
+        },
+        {
+          "field": "place",
+          "from": null,
+          "to": "御幸通"
+        },
+        {
+          "field": "time",
+          "from": null,
+          "to": "11:50～19:30"
+        },
+        {
+          "field": "category",
+          "from": "体験",
+          "to": "地域参加"
         },
         {
           "field": "notes",
-          "from": "昼食は各自用意。受験票・筆記具持参。",
-          "to": "試験会場は志願者数により変更になる場合があります。"
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": "自衛隊ブースは車両展示、制服試着などを実施（12:00～18:30）"
         }
       ]
     }
   ],
   "skipped": [
+    {
+      "id": "ka-office-20270701-b6pvf",
+      "pref": "kanagawa",
+      "reason": "not_eligible"
+    },
     {
       "id": "to-office-20270123-87pdg",
       "pref": "tokyo",
@@ -153,8 +163,183 @@
       "reason": "not_eligible"
     },
     {
+      "id": "sa-office-20270301-6j8rw",
+      "pref": "saitama",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "sa-office-20270301-vwhym",
+      "pref": "saitama",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "sa-office-20270201-hh52e",
+      "pref": "saitama",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "sa-office-20270301-5h8c9",
+      "pref": "saitama",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "sa-office-20270701-9h2nz",
+      "pref": "saitama",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "sa-office-20270122-dgt1l",
+      "pref": "saitama",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270811-o8ldi",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270811-vtynx",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270809-uk97p",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270809-50w1e",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270809-o3ilp",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270809-0n4ue",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270805-hm7q8",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270804-7reem",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270803-5nwai",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270712-2uaj8",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270712-5g46c",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270709-2xa1d",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270706-kfvub",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270610-ylgu6",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270712-s0ooi",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270712-c8lmw",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270803-7854b",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270712-kd0ep",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270712-raf3u",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270711-f3nci",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270711-v4zdj",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270806-qjvxi",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270709-k7mov",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270709-iv8yh",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "gu-office-20270610-rl82m",
+      "pref": "gunma",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "ai-office-20270102-tq4da",
+      "pref": "aichi",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "os-office-20270214-9s5be",
+      "pref": "osaka",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "os-office-20270120-nowjh",
+      "pref": "osaka",
+      "reason": "not_eligible"
+    },
+    {
       "id": "em-20270226-5oqvl",
       "pref": "ehime",
+      "reason": "not_eligible"
+    },
+    {
+      "id": "mi-office-20270611-hf91j",
+      "pref": "miyazaki",
       "reason": "not_eligible"
     }
   ]

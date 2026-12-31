@@ -1,30 +1,66 @@
 {
-  "updatedAt": "2026-12-31",
-  "count": 3,
+  "updatedAt": "2027-01-01",
+  "count": 6,
   "events": [
     {
-      "id": "eh-off-20270301-6s6yc",
-      "pref": "ehime",
-      "date": "2027-03-01",
-      "endDate": "",
-      "title": "平和を、仕事に甘る。",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/ehime/recruit/img/r8annai.png",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-31",
-      "reason": "イベント語が無く非イベントの兆候がある"
-    },
-    {
-      "id": "ka-off-20270128-d6sn5",
-      "pref": "kagawa",
+      "id": "as-off-20270128-tr87l",
+      "pref": "asahikawa",
       "date": "2027-01-28",
       "endDate": "",
-      "title": "令和8年度自衛官等募集案内はこちら",
+      "title": "令和8年度自衛官等採用試験予定表",
       "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-31",
+      "quarantinedAt": "2027-01-01",
       "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "as-off-20270128-i34vl",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-01",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "ka-office-20270701-b6pvf",
+      "pref": "kanagawa",
+      "date": "2027-07-01",
+      "endDate": "",
+      "title": "「自衛官募集中」横断幕と懸垂幕を設置",
+      "place": "",
+      "url": "https://www.mod.go.jp/pco/kanagawa/mado/yokosuka/yokosuka.html",
+      "source_type": "office_html",
+      "quarantinedAt": "2027-01-01",
+      "reason": ""
+    },
+    {
+      "id": "ka-office-20280401-fjur8",
+      "pref": "kagoshima",
+      "date": "2028-04-01",
+      "endDate": "",
+      "title": "自衛官の俸給月額の引き上げについて",
+      "place": "2士（高校",
+      "url": "https://www.mod.go.jp/pco/kagoshima/img/information/2024kyuyo-up_info.jpg",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-01",
+      "reason": "案内文の見出しでイベント名でない可能性"
+    },
+    {
+      "id": "ka-off-20280401-5gdjf",
+      "pref": "kagoshima",
+      "date": "2028-04-01",
+      "endDate": "",
+      "title": "自衛官の俸給月額の引き上げについて",
+      "place": "2士（高校",
+      "url": "https://www.mod.go.jp/pco/kagoshima/img/information/2024kyuyo-up_info.jpg",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-01",
+      "reason": "案内文の見出しでイベント名でない可能性"
     },
     {
       "id": "ka-off-20270128-vovto",
@@ -35,7 +71,7 @@
       "place": "防衛大学",
       "url": "https://www.mod.go.jp/pco/kagoshima/img/jieikan/recruit/2026recruitment-map.jpg",
       "source_type": "office_ocr",
-      "quarantinedAt": "2026-12-31",
+      "quarantinedAt": "2027-01-01",
       "reason": "イベント語が無く非イベントの兆候がある"
     }
   ]
