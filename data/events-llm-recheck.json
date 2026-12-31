@@ -2,11 +2,11 @@
   "updatedAt": "2026-12-31",
   "limit": 30,
   "summary": {
-    "checked": 174,
-    "flagged": 9,
-    "attempted": 6,
-    "corrected": 1,
-    "unverified": 3,
+    "checked": 172,
+    "flagged": 8,
+    "attempted": 5,
+    "corrected": 3,
+    "unverified": 2,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -15,6 +15,46 @@
     "skippedCutoff": 0
   },
   "corrections": [
+    {
+      "id": "to-office-20270124-x88gv",
+      "pref": "tokyo",
+      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
+      "reasons": [
+        "タイトルが短すぎる"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "説明会",
+          "to": "休日説明会"
+        },
+        {
+          "field": "place",
+          "from": "自衛隊東京地方協力本部 府中分分駐所",
+          "to": "自衛隊東京地方協力本部 府中分駐所"
+        },
+        {
+          "field": "address",
+          "from": "航空自衛隊府中基地内",
+          "to": "府中分駐所（航空自衛隊府中基地内）"
+        },
+        {
+          "field": "time",
+          "from": "10:00～12:00",
+          "to": "10:00～16:00"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "要予約"
+        },
+        {
+          "field": "notes",
+          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
+          "to": "第1部：10:00～12:00、第2部：14:00～16:00。保護者の方だけの参加も可能です。"
+        }
+      ]
+    },
     {
       "id": "to-office-20270206-n52la",
       "pref": "tochigi",
@@ -51,7 +91,7 @@
         {
           "field": "ageRequirement",
           "from": null,
-          "to": "高校1年生以上"
+          "to": "高校1年生以上（保護者の参加も可能）"
         },
         {
           "field": "deadline",
@@ -61,7 +101,47 @@
         {
           "field": "notes",
           "from": "掲載元: 募集案内所・地域事務所",
-          "to": null
+          "to": "一部 10:00～12:30（受付09:30～）、二部 14:00～16:30（受付13:30～）"
+        }
+      ]
+    },
+    {
+      "id": "eh-office-20270109-e5hr3",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "reasons": [
+        "タイトルが短すぎる"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "ちらし",
+          "to": "陸上自衛隊高等工科学校生徒募集"
+        },
+        {
+          "field": "endDate",
+          "from": null,
+          "to": "2027-01-11"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "採用イベント"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "学生向け"
+        },
+        {
+          "field": "deadline",
+          "from": null,
+          "to": "11月27日（金）"
+        },
+        {
+          "field": "notes",
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": "試験日は1月9日～11日のうち1日を指定されます"
         }
       ]
     }
