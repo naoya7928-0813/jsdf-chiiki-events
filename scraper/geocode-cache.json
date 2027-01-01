@@ -9151,6 +9151,14 @@
     "source": "gsi",
     "geocodedAt": "2026-12-31T17:19:15.827+09:00"
   },
+  "tokyo|府中市(航空自衛隊府中基地内)|自衛隊東京地方協力本部 府中分駐所(航空自衛隊府中基地内)": {
+    "latitude": 35.669,
+    "longitude": 139.478,
+    "label": "東京都府中市",
+    "accuracy": "address",
+    "source": "gsi",
+    "geocodedAt": "2027-01-01T17:40:59.677+09:00"
+  },
   "tokyo|東京都(航空自衛隊府中基地内)|自衛隊東京地方協力本部 府中分分駐所": {
     "latitude": 35.69,
     "longitude": 139.692,
@@ -10030,6 +10038,14 @@
     "accuracy": "venue",
     "source": "gsi",
     "geocodedAt": "2026-10-14T15:23:18.299+09:00"
+  },
+  "yamaguchi||ハローワーク周南": {
+    "latitude": 34.186,
+    "longitude": 131.471,
+    "label": "山口県",
+    "accuracy": "venue",
+    "source": "gsi",
+    "geocodedAt": "2027-01-01T17:41:00.416+09:00"
   },
   "yamaguchi||ハローワーク徳山": {
     "latitude": 34.186,

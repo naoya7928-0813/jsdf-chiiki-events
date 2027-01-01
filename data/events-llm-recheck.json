@@ -2,11 +2,11 @@
   "updatedAt": "2027-01-01",
   "limit": 30,
   "summary": {
-    "checked": 525,
-    "flagged": 48,
-    "attempted": 8,
-    "corrected": 3,
-    "unverified": 5,
+    "checked": 516,
+    "flagged": 53,
+    "attempted": 13,
+    "corrected": 5,
+    "unverified": 7,
     "noSource": 0,
     "overBudget": 0,
     "skippedNoSource": 0,
@@ -16,32 +16,62 @@
   },
   "corrections": [
     {
-      "id": "to-office-20270206-n52la",
-      "pref": "tochigi",
-      "source": "https://www.mod.go.jp/pco/tochigi/doc/recruit/oyama_goudousetsumeikai_0206.pdf",
+      "id": "to-office-20270124-x88gv",
+      "pref": "tokyo",
+      "source": "https://www.mod.go.jp/pco/tokyo/fuchu/img/0124_kyuujitu.png",
       "reasons": [
-        "タイトルが長すぎる（説明文・別イベントの混入）"
+        "タイトルが短すぎる"
       ],
       "changes": [
         {
           "field": "title",
-          "from": "警察・消防・自衛隊 合同説明会 小山市立生涯学習センター えるるOYAMA（小山市中央町3-7-1ロブレ6階） 応募リン",
-          "to": "警察・消防・自衛隊 合同説明会"
+          "from": "説明会",
+          "to": "休日説明会"
         },
         {
           "field": "place",
-          "from": null,
-          "to": "小山市立生涯学習センターえるるＯＹＡＭＡ"
-        },
-        {
-          "field": "address",
-          "from": null,
-          "to": "小山市中央町3-7-1ロブレ6階"
+          "from": "自衛隊東京地方協力本部府中分駐所",
+          "to": "自衛隊東京地方協力本部 府中分駐所（航空自衛隊府中基地内）"
         },
         {
           "field": "time",
           "from": null,
-          "to": "10:00～12:30"
+          "to": "10:00～12:00"
+        },
+        {
+          "field": "tag",
+          "from": null,
+          "to": "要予約"
+        },
+        {
+          "field": "notes",
+          "from": "掲載元: 府中分駐所\n保護者の方だけの参加も可能です",
+          "to": "保護者の方だけの参加も可能です"
+        }
+      ]
+    },
+    {
+      "id": "eh-office-20270109-e5hr3",
+      "pref": "ehime",
+      "source": "https://www.mod.go.jp/pco/ehime/event/2026/kotokoka1.jpg",
+      "reasons": [
+        "タイトルが短すぎる"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "ちらし",
+          "to": "陸上自衛隊高等工科学校生徒募集"
+        },
+        {
+          "field": "endDate",
+          "from": null,
+          "to": "2027-01-11"
+        },
+        {
+          "field": "category",
+          "from": "広報活動",
+          "to": "採用イベント"
         },
         {
           "field": "tag",
@@ -49,19 +79,14 @@
           "to": "学生向け"
         },
         {
-          "field": "ageRequirement",
-          "from": null,
-          "to": "高校1年生以上"
-        },
-        {
           "field": "deadline",
           "from": null,
-          "to": "2月5日（金）"
+          "to": "11月27日（金）"
         },
         {
           "field": "notes",
           "from": "掲載元: 募集案内所・地域事務所",
-          "to": null
+          "to": "試験日は1月9日～11日のうち1日を指定されます"
         }
       ]
     },
@@ -107,6 +132,46 @@
           "field": "notes",
           "from": "昼食は各自用意。受験票・筆記具持参。",
           "to": "試験会場は志願者数により変更になる場合があります。"
+        }
+      ]
+    },
+    {
+      "id": "ya-office-20271102-mbv55",
+      "pref": "yamaguchi",
+      "source": "https://www.mod.go.jp/pco/yamaguchi/event_20261219syu.pdf",
+      "reasons": [
+        "タイトルが長すぎる（説明文・別イベントの混入）"
+      ],
+      "changes": [
+        {
+          "field": "title",
+          "from": "車両展示（tトラック、tトラック） ・ガチャガチャ（山口地本オリジナルデザインの缶バッチなど） ・自衛官制服の体験試着",
+          "to": "第42回 周南冬のツリーまつり Tree Festival The Christmas"
+        },
+        {
+          "field": "date",
+          "from": "2027-11-02",
+          "to": "2026-12-19"
+        },
+        {
+          "field": "place",
+          "from": null,
+          "to": "御幸通"
+        },
+        {
+          "field": "time",
+          "from": null,
+          "to": "11:50～19:30"
+        },
+        {
+          "field": "category",
+          "from": "体験",
+          "to": "地域参加"
+        },
+        {
+          "field": "notes",
+          "from": "掲載元: 募集案内所・地域事務所",
+          "to": "自衛隊ブース（車両展示、制服試着など）12:00～18:30"
         }
       ]
     }
