@@ -1,7 +1,31 @@
 {
   "updatedAt": "2027-01-02",
-  "count": 12,
+  "count": 7,
   "events": [
+    {
+      "id": "as-off-20270128-tr87l",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-02",
+      "reason": "日付がタイトルになっている"
+    },
+    {
+      "id": "as-off-20270128-i34vl",
+      "pref": "asahikawa",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "令和8年度自衛官等採用試験予定表",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/asahikawa/01_recruit/r8_nitteihyou.pdf",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-02",
+      "reason": "日付がタイトルになっている"
+    },
     {
       "id": "ka-office-20270701-b6pvf",
       "pref": "kanagawa",
@@ -13,102 +37,6 @@
       "source_type": "office_html",
       "quarantinedAt": "2027-01-02",
       "reason": ""
-    },
-    {
-      "id": "mi-off-20270128-u7giv",
-      "pref": "mie",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等採用案内はこちら",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/mie/wp2023/wp-content/uploads/2026/03/993bddd5b6bcef70f2d6fd26a4da7d58.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2027-01-02",
-      "reason": "日付がタイトルになっている"
-    },
-    {
-      "id": "hy-office-20270918-cgza9",
-      "pref": "hyogo",
-      "date": "2027-09-18",
-      "endDate": "",
-      "title": "第28回：放送「週末自衛官になってみませんか？」予備自衛官",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20260918FMmikkixi.mp3",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
-    },
-    {
-      "id": "hy-office-20270821-7yzmy",
-      "pref": "hyogo",
-      "date": "2027-08-21",
-      "endDate": "",
-      "title": "第27回：放送「自衛官の処遇や生活環境について」",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20260821FMmikkixi.wav",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
-    },
-    {
-      "id": "hy-office-20270619-1toev",
-      "pref": "hyogo",
-      "date": "2027-06-19",
-      "endDate": "",
-      "title": "第25回：放送「自衛隊採用広報最盛期！いろんな採用コースについて」",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20260619FMmikkixi.wav",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
-    },
-    {
-      "id": "hy-office-20271017-6cuuf",
-      "pref": "hyogo",
-      "date": "2027-10-17",
-      "endDate": "",
-      "title": "第19回：放送「自衛官の生活環境や待遇について💡💡」",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20251017FMmikkixi.wav",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
-    },
-    {
-      "id": "hy-office-20270808-syim4",
-      "pref": "hyogo",
-      "date": "2027-08-08",
-      "endDate": "",
-      "title": "第17回：放送「女性海上自衛官 政寛円来3曹降臨👼🏻」",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20250808FMmikkixi.wav",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
-    },
-    {
-      "id": "hy-office-20270516-hmhh7",
-      "pref": "hyogo",
-      "date": "2027-05-16",
-      "endDate": "",
-      "title": "第14回：放送「多種多様な採用種目について💡」",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20250516FMmikkixi.mp3",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
-    },
-    {
-      "id": "hy-office-20271011-tysy2",
-      "pref": "hyogo",
-      "date": "2027-10-11",
-      "endDate": "",
-      "title": "第7回：放送「自衛官って休みあるん？あります！！」",
-      "place": "",
-      "url": "https://www.mod.go.jp/pco/hyogo/jimusyo/radio/20241011FMmikkixi.wav",
-      "source_type": "office_html",
-      "quarantinedAt": "2027-01-02",
-      "reason": "非イベント文書の疑い"
     },
     {
       "id": "eh-off-20270301-6s6yc",
@@ -123,18 +51,6 @@
       "reason": "イベント語が無く非イベントの兆候がある"
     },
     {
-      "id": "ka-off-20270128-d6sn5",
-      "pref": "kagawa",
-      "date": "2027-01-28",
-      "endDate": "",
-      "title": "令和8年度自衛官等募集案内はこちら",
-      "place": "防衛大学",
-      "url": "https://www.mod.go.jp/pco/kagawa/R8saiyouanai.pdf",
-      "source_type": "office_ocr",
-      "quarantinedAt": "2027-01-02",
-      "reason": "日付がタイトルになっている"
-    },
-    {
       "id": "ka-office-20280401-fjur8",
       "pref": "kagoshima",
       "date": "2028-04-01",
@@ -145,6 +61,30 @@
       "source_type": "office_ocr",
       "quarantinedAt": "2027-01-02",
       "reason": "案内文の見出しでイベント名でない可能性"
+    },
+    {
+      "id": "ka-off-20280401-5gdjf",
+      "pref": "kagoshima",
+      "date": "2028-04-01",
+      "endDate": "",
+      "title": "自衛官の俸給月額の引き上げについて",
+      "place": "2士（高校",
+      "url": "https://www.mod.go.jp/pco/kagoshima/img/information/2024kyuyo-up_info.jpg",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-02",
+      "reason": "案内文の見出しでイベント名でない可能性"
+    },
+    {
+      "id": "ka-off-20270128-vovto",
+      "pref": "kagoshima",
+      "date": "2027-01-28",
+      "endDate": "",
+      "title": "平和を、仕事にする。",
+      "place": "防衛大学",
+      "url": "https://www.mod.go.jp/pco/kagoshima/img/jieikan/recruit/2026recruitment-map.jpg",
+      "source_type": "office_ocr",
+      "quarantinedAt": "2027-01-02",
+      "reason": "イベント語が無く非イベントの兆候がある"
     }
   ]
 }
